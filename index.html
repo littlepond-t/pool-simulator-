@@ -2011,7 +2011,7 @@ body.v6-mode-spectator #scoreBoard.show{grid-column:1/4!important;grid-row:2!imp
 <section class="noJsCard">
 <b>このプレビューではゲームを実行できません</b>
 <p>iPhoneの添付ファイル表示・クイックルックではJavaScriptが停止するため、盤面もボタンも動きません。SafariまたはGitHub Pagesの公開URLで開いてください。</p>
-<small>REAL POOL SIMULATOR · BILLIARDS LABO · Version 8.62.0</small>
+<small>REAL POOL SIMULATOR · BILLIARDS LABO · Version 8.63.0</small>
 </section>
 </div>
 </noscript>
@@ -2031,7 +2031,7 @@ body.v6-mode-spectator #scoreBoard.show{grid-column:1/4!important;grid-row:2!imp
 <div class="runtimeGateLogo">REAL POOL SIMULATOR</div>
 <h1>BILLIARDS LABO</h1>
 <p class="splashProducer">produced by littlepond</p>
-<p class="splashVersion">Version 8.62.0</p>
+<p class="splashVersion">Version 8.63.0</p>
 </section>
 </div>
 <script data-v6-source="scripts/00-boot-diagnostics.js">
@@ -2078,7 +2078,7 @@ body.v6-mode-spectator #scoreBoard.show{grid-column:1/4!important;grid-row:2!imp
 <div class="brandTitles">
 <h1>REAL POOL SIMULATOR</h1>
 <h2>BILLIARDS LABO</h2>
-<div class="brandMeta"><span>produced by littlepond</span><b>Ver. 8.62.0</b></div>
+<div class="brandMeta"><span>produced by littlepond</span><b>Ver. 8.63.0</b></div>
 </div>
 <div class="brandActions">
 <button aria-label="使い方" id="btnBrandHelp" type="button"><i>?</i><span>ヘルプ</span></button>
@@ -2111,7 +2111,7 @@ body.v6-mode-spectator #scoreBoard.show{grid-column:1/4!important;grid-row:2!imp
 </div>
 </div>
 <div id="proHud">
-<span id="proBadge">REAL POOL SIMULATOR <small>v8.62.0 · BILLIARDS LABO</small></span>
+<span id="proBadge">REAL POOL SIMULATOR <small>v8.63.0 · BILLIARDS LABO</small></span>
 <span aria-label="REAL ENGINE 6 稼働中" id="engineStatus" role="status"><i></i><b>REAL ENGINE 6</b><small>IMPACT · SPIN · POCKET · STRATEGY</small></span>
 <span class="hudLabel">GAME</span>
 <select aria-label="ゲーム種目" class="hudSelect" id="gameSelect">
@@ -2369,7 +2369,7 @@ body.v6-mode-spectator #scoreBoard.show{grid-column:1/4!important;grid-row:2!imp
 </div>
 </div>
 <div class="mobileHelp">普段は、①的球をタップ ②入れたいポケットをタップ ③スピードを決めてショット。空クッションやセーフティは盤面をなぞって自由に狙えます。手球はフリーボール時だけ直接動かせます。</div>
-<div class="appCredit"><b>REAL POOL SIMULATOR · Version 8.62.0</b><span>BILLIARDS LABO · produced by littlepond</span></div>
+<div class="appCredit"><b>REAL POOL SIMULATOR · Version 8.63.0</b><span>BILLIARDS LABO · produced by littlepond</span></div>
 </section>
 </div>
 <div aria-hidden="true" class="drawer" id="proShotDrawer">
@@ -2478,7 +2478,7 @@ body.v6-mode-spectator #scoreBoard.show{grid-column:1/4!important;grid-row:2!imp
 <div class="settingRow"><label>乱数シード</label><input id="seedInput" type="number" value="20260711"/></div>
 <div class="settingRow"><label>予測線</label><select id="guideMode"><option value="full">全軌道</option><option value="contact">接触まで</option><option value="none">非表示</option></select></div>
 </div>
-<div class="appCredit"><b>REAL POOL SIMULATOR · Version 8.62.0</b><span>BILLIARDS LABO · produced by littlepond</span></div>
+<div class="appCredit"><b>REAL POOL SIMULATOR · Version 8.63.0</b><span>BILLIARDS LABO · produced by littlepond</span></div>
 <div class="drawerActions"><button id="btnEnvStandard" type="button">競技標準・予測一致へ戻す</button><button class="primary" data-close="labDrawer" type="button">適用して閉じる</button></div>
 </section>
 </div>
@@ -15771,7 +15771,7 @@ if(typeof module!=='undefined')module.exports=RULES_DOMAIN;
 // DOM、描画、乱数、試合進行から独立したV6の意思決定契約。
 // AI、コーチ、実行直前監査、Node回帰試験は同じ判定を共有する。
 const STRATEGY_DOMAIN=(()=>{
-  const VERSION='8.62.0',MINIMUM_PLANNING_WINDOW=3;
+  const VERSION='8.63.0',MINIMUM_PLANNING_WINDOW=3;
   // 「理想値」は候補順位、「上限値」は物理的に不自然な線だけを落とす。
   // v6.0 は理想値をそのまま絶対上限にしていたため、合法で展開の良い線まで
   // 全滅し、弱い緊急ブレイクへ落ちることがあった。
@@ -27859,7 +27859,7 @@ globalThis.__BILLIARD_EXACT_ATTACK_WIDTH_CERTIFICATES__ = Object.freeze({
 'use strict';
 const D2R = Math.PI / 180, R2D = 180 / Math.PI;
 const $ = id => document.getElementById(id);
-const APP_VERSION='8.62.0';
+const APP_VERSION='8.63.0';
 const SUSPENDED_PLAY_MODES=Object.freeze(['lesson','puzzle']);
 const CLOTH_THEMES={
   blue:{label:'トーナメントブルー',cloth:'#1d6aa8',cushion:'#18598f'},
@@ -34577,9 +34577,11 @@ async function fujiyamaOpeningShotPromise(balls,prm,ids,token,onProgress,deadlin
   // Commit only guard-clear slices. If a sleeping ball is reached, retry
   // the current slice with it included, preserving every earlier exact slice.
   // Restarting the entire shot for each contact starved dense middle games.
-  let component=balls.filter(b=>involved.has(b.id)),elapsed=0,events=[],travel=0,stopped=false;
+  let component=balls.filter(b=>involved.has(b.id)),elapsed=0,events=[],travel=0,stopped=false,sliceStart=-Infinity;
   while(elapsed<13){
-    await new Promise(resolve=>setTimeout(resolve,0));
+    // 0.1秒分ごとに毎回手放すと、1本（同期なら約50ms）が描画待ちで2〜3秒に伸びていた。
+    // 画面の応答に要る分だけ（約10ms働いたら）手放す。
+    if(performance.now()-sliceStart>=10){await new Promise(resolve=>setTimeout(resolve,0));sliceStart=performance.now();}
     if(token!==Coach.token||performance.now()>=deadline)return done(null,token!==Coach.token?'cancelled':'deadline');
     const guards=active.filter(b=>!involved.has(b.id)),
       part=CO.sim(component,prm,Math.min(.1,13-elapsed),PH.DT,
@@ -35967,15 +35969,28 @@ async function planFujiyamaTurnSpectrumCooperative(balls=S.balls,options={}){
   // centre attack and the opening press-kill as production-resolution rescue
   // seeds rather than returning an empty plan.
   if(!seeds.length){seeds.push(...families.attack.slice(0,2),...families.development.slice(0,1),...families.position.slice(0,1));}
-  const exact=[...goals,...positionFloors];aiTelemetryPhase(4,'FUJIYAMA 上位意図を1/600秒で監査',seeds.length);
+  const exact=[...goals,...positionFloors],legalFloor=[];aiTelemetryPhase(4,'FUJIYAMA 上位意図を1/600秒で監査',seeds.length);
+  // 本番分解能で1本も確かめられていない時だけ、上位の意図を確かめる時間を少し延ばす
+  // （空の答えを返して初めからやり直すより、ずっと早く撞ける）。
+  const seedDeadline=()=>exact.length||legalFloor.length?deadline:deadline+2600;
   for(let i=0;i<seeds.length;i++){
-    if(!alive()||(expired(1100)&&exact.length))break;const task=seeds[i],sim=await fujiyamaOpeningShotPromise(working,task.prm,
-      [task.seed?.targetId??task.route?.targetId??8],token,null,deadline);if(!alive())return [];if(!sim)break;
+    if(!alive()||(expired(1100)&&exact.length)||performance.now()>=seedDeadline())break;const task=seeds[i],sim=await fujiyamaOpeningShotPromise(working,task.prm,
+      [task.seed?.targetId??task.route?.targetId??8],token,null,seedDeadline());if(!alive())return [];if(!sim)break;
     const candidate=fujiyamaCooperativeCandidate(working,sim,task,turn,legalIds);if(candidate)exact.push({...candidate,
       liveFastCertified:true,certifiedSimulation:sim,certifiedStateKey:aiPhysicsStateKey(working),
       physicsVerified:true,liveEnvironmentVerified:true,responsiveCertificate:true,robust:.20,confidence:.20,verifiedTrials:1});
+    else if(!legalFloor.length){
+      // 粗い刻みで見た意図が1/600秒では外れた。この本番の1本が合法な展開なら、撞く線として残しておく
+      // （以前は全部外れると空の答えを返し、初めから3秒＋監査の再探索をして1打15秒以上待たせていた）。
+      const seed={targetId:task.seed?.targetId??task.route?.targetId??8,lineAim:task.prm.aim,prm:task.prm},
+        r=fujiyamaAttackCandidate(working,sim,seed,turn,legalIds)||fujiyamaPositionCandidate(working,sim,seed,turn,legalIds);
+      if(r&&fujiyamaPlanIntentMatches(r,fujiyamaShotOutcome(working,sim,turn,legalIds)))legalFloor.push({...r,robust:.20,confidence:.20,verifiedTrials:1,
+        cooperativeSearch:true,physicsVerified:true,liveEnvironmentVerified:true,liveFastCertified:true,responsiveCertificate:true,
+        certifiedSimulation:sim,certifiedStateKey:aiPhysicsStateKey(working),
+        ...(placement?{ballInHandPlacement:placement,fujiyamaCuePlacement:[placement.x,placement.y]}:{})});}
     options.onProgress?.(.48+.22*(i+1)/Math.max(1,seeds.length),'候補の意図と合法性を実球監査');
   }
+  if(!exact.length&&legalFloor.length)exact.push(...legalFloor);
   liveTrace.exact=exact.map(r=>({kind:r.kind,id:r.targetId,priority:r.decisionPriority}));
   if(!exact.length){
     // Use the remaining clock for a small yielding recovery, before falling
@@ -35997,6 +36012,7 @@ async function planFujiyamaTurnSpectrumCooperative(balls=S.balls,options={}){
       }
     }
   }
+  aiAuditTrace('fuji-exact',[coarse.length,seeds.length,exact.length,legalFloor.length,Math.round(performance.now()-started),Math.round(deadline-started)]);
   if(!exact.length)return [];exact.sort(fujiyamaDecisionCompare);const verified=[];
   for(let i=0;i<Math.min(3,exact.length);i++){
     if(!alive()||(expired(35)&&verified.length))break;const center=exact[i],task=center._cooperativeTask;if(!task){verified.push(center);continue;}let ok=1,attempted=1;
@@ -40354,7 +40370,9 @@ function aiPlanKairun(){
       (p.underpowered&&p.progress===p.needCount?'（3球目の到達余力不足）':'')}):null;
 }
 let aiWatchdogMeta=null,hiddenAIWatchdog=null;
+function aiAuditTrace(ev,extra){try{if(window.__aiTrace)window.__aiTrace.push([Math.round(performance.now()),ev,MATCH.aiToken,Coach.token,Coach.fujiyamaSearchLive??null,extra??null]);}catch(_){}}
 function runAIWatchdog(token,actor){
+  aiAuditTrace('watchdog',[token,AI_RUNTIME_CONTROL.watchdogStage||0,MATCH.aiBusy]);
   if(token!==MATCH.aiToken||MATCH.turn!==actor||!MATCH.aiBusy)return;
   // The first watchdog only asks the active cooperative search to commit its
   // best certified line.  Calling the old synchronous emergency tree here
@@ -40363,6 +40381,10 @@ function runAIWatchdog(token,actor){
     AI_RUNTIME_CONTROL.watchdogStage=1;requestAIQuickDecision('watchdog');
     armAIWatchdog(token,actor,Math.min(1950,Math.max(1050,aiThinkingBudget()*.44)));return;
   }
+  // FUJIYAMA の本探索が最後の実球監査（1/600秒）をまだ進めている時に、初めから
+  // 3秒の再探索をやり直すと待ちが15秒を超えていた。進んでいる本探索の答えを待つ方が早い。
+  if(Coach.forAI&&Coach.fujiyamaSearchLive&&Coach.fujiyamaSearchLive===Coach.token&&
+    performance.now()-(AI_SEARCH_TELEMETRY.started||performance.now())<9500){armAIWatchdog(token,actor,700);return;}
   if(launchCooperativeAIRecovery(token,actor,'watchdog'))return;
   const cached=cachedAIRecoveryPlan();cancelCoach(true);executeAIPlan(cached,token,true,actor);
 }
@@ -49477,7 +49499,7 @@ function cachedAIRecoveryPlan(){
   if(tournamentLiveSafetyCommitAllowed(safety,attack))return safety;
   return null;
 }
-function launchCooperativeAIRecovery(token,actor,reason='deadline'){
+function launchCooperativeAIRecovery(token,actor,reason='deadline'){aiAuditTrace('recovery',reason);
   if(token!==MATCH.aiToken||MATCH.turn!==actor||!MATCH.aiBusy||AI_RUNTIME_CONTROL.recoveryActive)return false;
   AI_RUNTIME_CONTROL.recoveryActive=true;clearAIWatchdog();cancelCoach(true);
   const opening=!!(S.rules&&S.rules.broken===false),game=S.rules?.game,
@@ -50173,7 +50195,7 @@ function executeAIPlan(plan,token,recovered=false,actor=MATCH.turn){
   if(!recovered&&plan&&!plan.proReadDone&&proReadApplies(plan,actor)){
     proShotSelect(plan,actor,token).then(p=>executeAIPlan({...(p||plan),proReadDone:true},token,false,actor),
       ()=>executeAIPlan({...plan,proReadDone:true},token,false,actor));return;}
-  if(!plan)plan=cachedAIRecoveryPlan();
+  if(!plan){aiAuditTrace('exec-null');plan=cachedAIRecoveryPlan();}
   if(!plan&&!recovered&&launchCooperativeAIRecovery(token,actor,'empty-plan'))return;
   if(S.rules?.ballInHand){
     const guaranteed=verifiedAIPlacementCommit(plan,actor);
@@ -57097,15 +57119,15 @@ function coachFujiyamaThink(options={}){
     // UI応答性を守り、AI観戦・対戦では局面の全分岐を最後まで比較する。
     maxMs=Math.max(320,Math.min(requested,elite?18000:fast?1100:1550)),now=performance.now(),deadline=Math.min(Coach.deadline||now+maxMs,now+maxMs);
   $('advMsg').innerHTML='🎓 FUJIYAMA専用解析 — 得点・ゴール前の敵球排除・手球封鎖・戦略的自殺点・直線ジャンプ・バンク・捻りを同一物理で比較中…';
-  if(elite&&!options._cooperativeFujiyamaResolved){const token=Coach.token;Coach.disciplineSearchToken=token;
+  if(elite&&!options._cooperativeFujiyamaResolved){const token=Coach.token;Coach.disciplineSearchToken=token;Coach.fujiyamaSearchLive=token;
     planFujiyamaTurnSpectrumCooperative(S.balls,{token,turn:MATCH.turn,deadline,
       onProgress:(p,label)=>{if(token!==Coach.token)return;aiTelemetryPhase(Math.min(4,Math.max(1,AI_SEARCH_TELEMETRY.phaseIndex)),label||'FUJIYAMA実球解析');
         if($('advMsg'))$('advMsg').innerHTML='🎓 '+(label||'得点・排除・育成・守備を解析中')+'… '+Math.round(p*100)+'%';}})
-      .then(recs=>{if(token!==Coach.token||!Coach.forAI)return;coachFujiyamaThink({...options,
+      .then(recs=>{if(Coach.fujiyamaSearchLive===token)Coach.fujiyamaSearchLive=null;if(token!==Coach.token||!Coach.forAI)return;coachFujiyamaThink({...options,
         _cooperativeFujiyamaResolved:true,_cooperativeFujiyamaRecs:recs});})
-      .catch(err=>{console.error('FUJIYAMA cooperative coach error',err);if(token!==Coach.token||!Coach.forAI)return;
+      .catch(err=>{if(Coach.fujiyamaSearchLive===token)Coach.fujiyamaSearchLive=null;console.error('FUJIYAMA cooperative coach error',err);if(token!==Coach.token||!Coach.forAI)return;
         coachFujiyamaThink({...options,_cooperativeFujiyamaResolved:true,_cooperativeFujiyamaRecs:[]});});return;}
-  let recs=options._cooperativeFujiyamaRecs||[];
+  let recs=options._cooperativeFujiyamaRecs||[];if(elite)aiAuditTrace('fuji-recs',[recs.length,recs[0]?.kind||null]);
   if(!elite)try{recs=planFujiyamaTurnSpectrum(S.balls,{fast,maxMs,deadline,
       ...(Coach.humanCueLock?{_placementResolved:true,_fixedPlacement:{x:Coach.humanCueLock.x,y:Coach.humanCueLock.y,humanFixed:true}}:{})});}
   catch(err){console.error('FUJIYAMA coach error',err);recs=[];}
@@ -74127,7 +74149,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 <script data-v6-source="scripts/16-nine-world-class-test.js">
 (function(){
   const api=window.BILLIARD_LAB_TEST_API,core=window.__api;if(!api||!core)return;
-  api.version='8.62.0';
+  api.version='8.63.0';
   api.nineWorldClassDecisionGate=async function(){
     const saved={balls:core.S.balls,rules:core.S.rules,turn:core.MATCH.turn,mode:core.MATCH.mode,opp:core.MATCH.opponent,tempo:core.MATCH.matchTempo};
     const cases=[
