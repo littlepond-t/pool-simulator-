@@ -2011,7 +2011,7 @@ body.v6-mode-spectator #scoreBoard.show{grid-column:1/4!important;grid-row:2!imp
 <section class="noJsCard">
 <b>このプレビューではゲームを実行できません</b>
 <p>iPhoneの添付ファイル表示・クイックルックではJavaScriptが停止するため、盤面もボタンも動きません。SafariまたはGitHub Pagesの公開URLで開いてください。</p>
-<small>REAL POOL SIMULATOR · BILLIARDS LABO · Version 8.59.0</small>
+<small>REAL POOL SIMULATOR · BILLIARDS LABO · Version 8.60.0</small>
 </section>
 </div>
 </noscript>
@@ -2031,7 +2031,7 @@ body.v6-mode-spectator #scoreBoard.show{grid-column:1/4!important;grid-row:2!imp
 <div class="runtimeGateLogo">REAL POOL SIMULATOR</div>
 <h1>BILLIARDS LABO</h1>
 <p class="splashProducer">produced by littlepond</p>
-<p class="splashVersion">Version 8.59.0</p>
+<p class="splashVersion">Version 8.60.0</p>
 </section>
 </div>
 <script data-v6-source="scripts/00-boot-diagnostics.js">
@@ -2078,7 +2078,7 @@ body.v6-mode-spectator #scoreBoard.show{grid-column:1/4!important;grid-row:2!imp
 <div class="brandTitles">
 <h1>REAL POOL SIMULATOR</h1>
 <h2>BILLIARDS LABO</h2>
-<div class="brandMeta"><span>produced by littlepond</span><b>Ver. 8.59.0</b></div>
+<div class="brandMeta"><span>produced by littlepond</span><b>Ver. 8.60.0</b></div>
 </div>
 <div class="brandActions">
 <button aria-label="使い方" id="btnBrandHelp" type="button"><i>?</i><span>ヘルプ</span></button>
@@ -2111,7 +2111,7 @@ body.v6-mode-spectator #scoreBoard.show{grid-column:1/4!important;grid-row:2!imp
 </div>
 </div>
 <div id="proHud">
-<span id="proBadge">REAL POOL SIMULATOR <small>v8.59.0 · BILLIARDS LABO</small></span>
+<span id="proBadge">REAL POOL SIMULATOR <small>v8.60.0 · BILLIARDS LABO</small></span>
 <span aria-label="REAL ENGINE 6 稼働中" id="engineStatus" role="status"><i></i><b>REAL ENGINE 6</b><small>IMPACT · SPIN · POCKET · STRATEGY</small></span>
 <span class="hudLabel">GAME</span>
 <select aria-label="ゲーム種目" class="hudSelect" id="gameSelect">
@@ -2369,7 +2369,7 @@ body.v6-mode-spectator #scoreBoard.show{grid-column:1/4!important;grid-row:2!imp
 </div>
 </div>
 <div class="mobileHelp">普段は、①的球をタップ ②入れたいポケットをタップ ③スピードを決めてショット。空クッションやセーフティは盤面をなぞって自由に狙えます。手球はフリーボール時だけ直接動かせます。</div>
-<div class="appCredit"><b>REAL POOL SIMULATOR · Version 8.59.0</b><span>BILLIARDS LABO · produced by littlepond</span></div>
+<div class="appCredit"><b>REAL POOL SIMULATOR · Version 8.60.0</b><span>BILLIARDS LABO · produced by littlepond</span></div>
 </section>
 </div>
 <div aria-hidden="true" class="drawer" id="proShotDrawer">
@@ -2478,7 +2478,7 @@ body.v6-mode-spectator #scoreBoard.show{grid-column:1/4!important;grid-row:2!imp
 <div class="settingRow"><label>乱数シード</label><input id="seedInput" type="number" value="20260711"/></div>
 <div class="settingRow"><label>予測線</label><select id="guideMode"><option value="full">全軌道</option><option value="contact">接触まで</option><option value="none">非表示</option></select></div>
 </div>
-<div class="appCredit"><b>REAL POOL SIMULATOR · Version 8.59.0</b><span>BILLIARDS LABO · produced by littlepond</span></div>
+<div class="appCredit"><b>REAL POOL SIMULATOR · Version 8.60.0</b><span>BILLIARDS LABO · produced by littlepond</span></div>
 <div class="drawerActions"><button id="btnEnvStandard" type="button">競技標準・予測一致へ戻す</button><button class="primary" data-close="labDrawer" type="button">適用して閉じる</button></div>
 </section>
 </div>
@@ -15771,7 +15771,7 @@ if(typeof module!=='undefined')module.exports=RULES_DOMAIN;
 // DOM、描画、乱数、試合進行から独立したV6の意思決定契約。
 // AI、コーチ、実行直前監査、Node回帰試験は同じ判定を共有する。
 const STRATEGY_DOMAIN=(()=>{
-  const VERSION='8.59.0',MINIMUM_PLANNING_WINDOW=3;
+  const VERSION='8.60.0',MINIMUM_PLANNING_WINDOW=3;
   // 「理想値」は候補順位、「上限値」は物理的に不自然な線だけを落とす。
   // v6.0 は理想値をそのまま絶対上限にしていたため、合法で展開の良い線まで
   // 全滅し、弱い緊急ブレイクへ落ちることがあった。
@@ -27859,7 +27859,7 @@ globalThis.__BILLIARD_EXACT_ATTACK_WIDTH_CERTIFICATES__ = Object.freeze({
 'use strict';
 const D2R = Math.PI / 180, R2D = 180 / Math.PI;
 const $ = id => document.getElementById(id);
-const APP_VERSION='8.59.0';
+const APP_VERSION='8.60.0';
 const SUSPENDED_PLAY_MODES=Object.freeze(['lesson','puzzle']);
 const CLOTH_THEMES={
   blue:{label:'トーナメントブルー',cloth:'#1d6aa8',cushion:'#18598f'},
@@ -30379,8 +30379,8 @@ async function proReadImagination(balls,actor,legalNow,deadline,yieldFn){
         const perp=Math.abs(rx*dy-ry*dx);if(perp>=2*PH.R)continue;const tt=t-Math.sqrt(4*PH.R*PH.R-perp*perp);if(tt<bt){bt=tt;best=b.id;}}
       const tx=dx>0?(PH.HX-cp[0])/dx:dx<0?(-PH.HX-cp[0])/dx:Infinity,ty=dy>0?(PH.HY-cp[1])/dy:dy<0?(-PH.HY-cp[1])/dy:Infinity;
       return bt<Math.min(tx,ty)?best:'rail';},
-    stroke=(st,deg)=>({speed:st.speed,aim:deg*D2R,elev:0,tipX:0,tipY:st.tipY,pivotLen:S.pivot,shaftKey:ENV.shaftKey}),
-    classify=sim=>{const ev=sim?.events||[],fin=sim?.final||[],q=fin.find(b=>b.id===0);if(!q||q.pocketed||q.off)return null;
+    stroke=(st,deg)=>({speed:st.speed,aim:deg*D2R,elev:(st.elevDeg||0)*D2R,tipX:st.tipX||0,tipY:st.tipY,pivotLen:S.pivot,shaftKey:ENV.shaftKey}),
+    classify=(sim,bending=false)=>{const ev=sim?.events||[],fin=sim?.final||[],q=fin.find(b=>b.id===0);if(!q||q.pocketed||q.off)return null;
       const A=analyzeRunEvents(ev);if(A.firstC==null||!legalNow.includes(A.firstC))return null;
       const potted=fin.filter(b=>b.id!==0&&b.pocketed&&!balls.find(x=>x.id===b.id&&x.pocketed)).map(b=>b.id);if(!potted.length)return null;
       const tid=game==='nine'?potted[0]:potted.find(id=>legalNow.includes(id)||game==='eight'&&legalNow.includes(A.firstC)&&id!==8);
@@ -30389,7 +30389,7 @@ async function proReadImagination(balls,actor,legalNow,deadline,yieldFn){
         pocketEv=ev.find(e=>e.type==='pocket'&&e.id===tid),pi=ev.indexOf(pocketEv),
         objRails=ev.slice(0,pi<0?ev.length:pi).filter(e=>e.type==='cushion'&&(e.id===tid||e.a===tid)).length,
         balls2=ev.slice(0,pi<0?ev.length:pi).filter(e=>e.type==='ball').length;
-      const direct=kickRails===0&&objRails===0&&balls2<=1&&A.firstC===tid;if(direct)return null;
+      const direct=kickRails===0&&objRails===0&&balls2<=1&&A.firstC===tid;if(direct&&!bending)return null;
       const parts=[];if(kickRails)parts.push(kickRails+'クッションのキック');if(A.firstC!==tid)parts.push(balls2>1?'コンビ／キャノン':'コンビ');
       else if(balls2>1)parts.push('キス・キャノン');if(objRails)parts.push(objRails+'クッションのバンク');
       return {tid,pocketKey:pocketEv?.pocketKey,label:parts.join('＋')||'変化球'};};
@@ -30405,20 +30405,41 @@ async function proReadImagination(balls,actor,legalNow,deadline,yieldFn){
       if(prev)found.push(prev);prev={key:r.key,st,hits:[deg],c:r.c};}
     if(prev)found.push(prev);
     if(performance.now()>deadline)break;}
+  // 回り込む・越える：的球への真っ直ぐな線が他の球で塞がれている時は、ジャンプ（越える）と、
+  // 押しカーブ・引きカーブ・マッセ（曲げて回り込む）を的球の方向の周りだけで撞いてみる。
+  for(const id of legalNow.slice(0,2)){if(performance.now()>deadline)break;
+    const ob=balls.find(b=>b.id===id&&!b.pocketed&&!b.off);if(!ob)continue;
+    const dir=Math.atan2(ob.p[1]-cp[1],ob.p[0]-cp[0])*R2D,blocked=firstOnRay(dir)!==id;if(!blocked)continue;
+    const bends=[
+      {speed:3.6,tipY:-.10,elevDeg:26,label:'ジャンプ',span:4,step:.5},
+      {speed:4.3,tipY:-.10,elevDeg:32,label:'ジャンプ（高め）',span:4,step:.5},
+      {speed:2.2,tipY:.30,tipX:.35,elevDeg:12,label:'押しカーブ（右捻り）',span:22,step:2},
+      {speed:2.2,tipY:.30,tipX:-.35,elevDeg:12,label:'押しカーブ（左捻り）',span:22,step:2},
+      {speed:2.4,tipY:-.32,tipX:.35,elevDeg:12,label:'引きカーブ（右捻り）',span:22,step:2},
+      {speed:2.4,tipY:-.32,tipX:-.35,elevDeg:12,label:'引きカーブ（左捻り）',span:22,step:2},
+      {speed:1.7,tipY:-.20,tipX:.45,elevDeg:55,label:'マッセ（右）',span:30,step:2.5},
+      {speed:1.7,tipY:-.20,tipX:-.45,elevDeg:55,label:'マッセ（左）',span:30,step:2.5}];
+    for(const st of bends){const res=[];
+      for(let d=-st.span;d<=st.span;d+=st.step){if(performance.now()>deadline)break;await yieldFn?.();
+        const c=classify(quick(stroke(st,dir+d)),true);if(c)res.push({deg:dir+d,key:c.tid+'|'+c.pocketKey,c});}
+      let prev=null;for(const r of res){if(prev&&prev.key===r.key&&r.deg-prev.hits[prev.hits.length-1]<=st.step*2.01){prev.hits.push(r.deg);continue;}
+        if(prev)found.push(prev);prev={key:r.key,st,hits:[r.deg],c:{...r.c,label:st.label+(r.c.label&&r.c.label!=='変化球'?'＋'+r.c.label:'')}};}
+      if(prev)found.push(prev);}}
   // 本番の物理で詰める：見つかった塊の中央の周り ±1°を0.25°刻みで撞き、連続して入る幅の中央を選ぶ
   const out=[];found.sort((a,b)=>b.hits.length-a.hits.length);
   const seen=new Set();
   for(const f of found){if(performance.now()>deadline||out.length>=3)break;const fk=f.c.tid+'|'+f.c.pocketKey;if(seen.has(fk))continue;
     const mid=f.hits[Math.floor(f.hits.length/2)];let run=[],best=[];
     for(let j=-3;j<=3;j++){if(performance.now()>deadline)break;await yieldFn?.();
-      const deg=mid+j*.25,sim=proReadSimulate(balls,stroke(f.st,deg)),c=classify(sim);
+      const deg=mid+j*.25,sim=proReadSimulate(balls,stroke(f.st,deg)),c=classify(sim,!!f.st.elevDeg);
       if(c&&c.tid===f.c.tid&&c.pocketKey===f.c.pocketKey){run.push(deg);if(run.length>best.length)best=run.slice();}else run=[];}
     if(!best.length)continue;
-    const deg=best[Math.floor(best.length/2)],prm=stroke(f.st,deg),sim=proReadSimulate(balls,prm),c=classify(sim);if(!c)continue;seen.add(fk);
+    const deg=best[Math.floor(best.length/2)],prm=stroke(f.st,deg),sim=proReadSimulate(balls,prm),c0=classify(sim,!!f.st.elevDeg);if(!c0)continue;seen.add(fk);
+    const c={...c0,label:f.st.elevDeg?f.c.label:c0.label};
     const pk=POCKETS.find(p=>pocketKey(p)===c.pocketKey);
     out.push({kind:'pot',imagination:true,bank:/バンク/.test(c.label),tid:c.tid,ball:c.tid,potId:c.tid,targetId:c.tid,pk,pkN:pk?CO.pkName(pk):'',
       pocket:c.pocketKey,prm,physicsVerified:true,robust:Math.min(1,best.length/6),confidence:Math.min(1,best.length/6),
-      proReadStroke:c.label+'（'+f.st.label+'）',routeLabel:c.label,proReadCandidate:true,center:proReadOutcome({tid:c.tid},balls,sim,actor,legalNow)});}
+      proReadStroke:f.st.elevDeg?c.label:c.label+'（'+f.st.label+'）',routeLabel:c.label,proReadCandidate:true,center:proReadOutcome({tid:c.tid},balls,sim,actor,legalNow)});}
   return out;
 }
 function proReadLabel(c){
@@ -74033,7 +74054,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 <script data-v6-source="scripts/16-nine-world-class-test.js">
 (function(){
   const api=window.BILLIARD_LAB_TEST_API,core=window.__api;if(!api||!core)return;
-  api.version='8.59.0';
+  api.version='8.60.0';
   api.nineWorldClassDecisionGate=async function(){
     const saved={balls:core.S.balls,rules:core.S.rules,turn:core.MATCH.turn,mode:core.MATCH.mode,opp:core.MATCH.opponent,tempo:core.MATCH.matchTempo};
     const cases=[
