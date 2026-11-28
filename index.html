@@ -1864,7 +1864,7 @@ body.v6-mode-spectator #scoreBoard.show{grid-column:1/4!important;grid-row:2!imp
 #p0Name[data-grade]::after,#p1Name[data-grade]::after{content:attr(data-grade);margin-left:6px;padding:0 5px;border:1px solid rgba(214,180,106,.55);border-radius:6px;font-size:.72em;font-weight:700;color:#e8cf8f;vertical-align:1px;white-space:nowrap}
 </style>
 <style data-v8545-phone-landscape>
-/* v8.58.4 スマホ横向き（高さ520px以下）の最終層。
+/* v8.59.0 スマホ横向き（高さ520px以下）の最終層。
    旧層は保持し、ここで確定させる。盤面は左列に最大、右列は上から
    得点板（常時表示）→ AI思考・案内 → 操作盤／観戦時はショット振り返り。
    旧層では得点板と新ラックが盤面の下に隠れ、狙い欄が82px枠で切れ、
@@ -1989,7 +1989,7 @@ body.v6-mode-spectator #scoreBoard.show{grid-column:1/4!important;grid-row:2!imp
     width:var(--v8545-side-in)!important;max-width:none!important;height:100px!important;max-height:100px!important;margin:0!important;transform:none!important}
 }
 
-/* v8.58.4 縦向き：AI推奨ボタン（例「ブレイク 成功—%・勝率30%」）の2行目が42px枠から落ちていた */
+/* v8.59.0 縦向き：AI推奨ボタン（例「ブレイク 成功—%・勝率30%」）の2行目が42px枠から落ちていた */
 @media (max-width:1024px) and (orientation:portrait) and (min-height:521px){
   html body #app .qcChoice{overflow:hidden!important;line-height:1.08!important;padding-top:2px!important;padding-bottom:2px!important}
   html body #app .qcChoice *{line-height:1.08!important}
@@ -2011,7 +2011,7 @@ body.v6-mode-spectator #scoreBoard.show{grid-column:1/4!important;grid-row:2!imp
 <section class="noJsCard">
 <b>このプレビューではゲームを実行できません</b>
 <p>iPhoneの添付ファイル表示・クイックルックではJavaScriptが停止するため、盤面もボタンも動きません。SafariまたはGitHub Pagesの公開URLで開いてください。</p>
-<small>REAL POOL SIMULATOR · BILLIARDS LABO · Version 8.58.4</small>
+<small>REAL POOL SIMULATOR · BILLIARDS LABO · Version 8.59.0</small>
 </section>
 </div>
 </noscript>
@@ -2031,7 +2031,7 @@ body.v6-mode-spectator #scoreBoard.show{grid-column:1/4!important;grid-row:2!imp
 <div class="runtimeGateLogo">REAL POOL SIMULATOR</div>
 <h1>BILLIARDS LABO</h1>
 <p class="splashProducer">produced by littlepond</p>
-<p class="splashVersion">Version 8.58.4</p>
+<p class="splashVersion">Version 8.59.0</p>
 </section>
 </div>
 <script data-v6-source="scripts/00-boot-diagnostics.js">
@@ -2078,7 +2078,7 @@ body.v6-mode-spectator #scoreBoard.show{grid-column:1/4!important;grid-row:2!imp
 <div class="brandTitles">
 <h1>REAL POOL SIMULATOR</h1>
 <h2>BILLIARDS LABO</h2>
-<div class="brandMeta"><span>produced by littlepond</span><b>Ver. 8.58.4</b></div>
+<div class="brandMeta"><span>produced by littlepond</span><b>Ver. 8.59.0</b></div>
 </div>
 <div class="brandActions">
 <button aria-label="使い方" id="btnBrandHelp" type="button"><i>?</i><span>ヘルプ</span></button>
@@ -2111,7 +2111,7 @@ body.v6-mode-spectator #scoreBoard.show{grid-column:1/4!important;grid-row:2!imp
 </div>
 </div>
 <div id="proHud">
-<span id="proBadge">REAL POOL SIMULATOR <small>v8.58.4 · BILLIARDS LABO</small></span>
+<span id="proBadge">REAL POOL SIMULATOR <small>v8.59.0 · BILLIARDS LABO</small></span>
 <span aria-label="REAL ENGINE 6 稼働中" id="engineStatus" role="status"><i></i><b>REAL ENGINE 6</b><small>IMPACT · SPIN · POCKET · STRATEGY</small></span>
 <span class="hudLabel">GAME</span>
 <select aria-label="ゲーム種目" class="hudSelect" id="gameSelect">
@@ -2369,7 +2369,7 @@ body.v6-mode-spectator #scoreBoard.show{grid-column:1/4!important;grid-row:2!imp
 </div>
 </div>
 <div class="mobileHelp">普段は、①的球をタップ ②入れたいポケットをタップ ③スピードを決めてショット。空クッションやセーフティは盤面をなぞって自由に狙えます。手球はフリーボール時だけ直接動かせます。</div>
-<div class="appCredit"><b>REAL POOL SIMULATOR · Version 8.58.4</b><span>BILLIARDS LABO · produced by littlepond</span></div>
+<div class="appCredit"><b>REAL POOL SIMULATOR · Version 8.59.0</b><span>BILLIARDS LABO · produced by littlepond</span></div>
 </section>
 </div>
 <div aria-hidden="true" class="drawer" id="proShotDrawer">
@@ -2478,7 +2478,7 @@ body.v6-mode-spectator #scoreBoard.show{grid-column:1/4!important;grid-row:2!imp
 <div class="settingRow"><label>乱数シード</label><input id="seedInput" type="number" value="20260711"/></div>
 <div class="settingRow"><label>予測線</label><select id="guideMode"><option value="full">全軌道</option><option value="contact">接触まで</option><option value="none">非表示</option></select></div>
 </div>
-<div class="appCredit"><b>REAL POOL SIMULATOR · Version 8.58.4</b><span>BILLIARDS LABO · produced by littlepond</span></div>
+<div class="appCredit"><b>REAL POOL SIMULATOR · Version 8.59.0</b><span>BILLIARDS LABO · produced by littlepond</span></div>
 <div class="drawerActions"><button id="btnEnvStandard" type="button">競技標準・予測一致へ戻す</button><button class="primary" data-close="labDrawer" type="button">適用して閉じる</button></div>
 </section>
 </div>
@@ -15771,7 +15771,7 @@ if(typeof module!=='undefined')module.exports=RULES_DOMAIN;
 // DOM、描画、乱数、試合進行から独立したV6の意思決定契約。
 // AI、コーチ、実行直前監査、Node回帰試験は同じ判定を共有する。
 const STRATEGY_DOMAIN=(()=>{
-  const VERSION='8.58.4',MINIMUM_PLANNING_WINDOW=3;
+  const VERSION='8.59.0',MINIMUM_PLANNING_WINDOW=3;
   // 「理想値」は候補順位、「上限値」は物理的に不自然な線だけを落とす。
   // v6.0 は理想値をそのまま絶対上限にしていたため、合法で展開の良い線まで
   // 全滅し、弱い緊急ブレイクへ落ちることがあった。
@@ -27859,7 +27859,7 @@ globalThis.__BILLIARD_EXACT_ATTACK_WIDTH_CERTIFICATES__ = Object.freeze({
 'use strict';
 const D2R = Math.PI / 180, R2D = 180 / Math.PI;
 const $ = id => document.getElementById(id);
-const APP_VERSION='8.58.4';
+const APP_VERSION='8.59.0';
 const SUSPENDED_PLAY_MODES=Object.freeze(['lesson','puzzle']);
 const CLOTH_THEMES={
   blue:{label:'トーナメントブルー',cloth:'#1d6aa8',cushion:'#18598f'},
@@ -30092,7 +30092,7 @@ function gradeAwareRobust(r,role,options={}){
 // 入り・手球の止まり（ゾーン）・相手に残る球を、ラックの持ち分（0〜1）で比べる。
 // 理論値の撞き手には使わない（理論値は従来の判断と同一）。
 // ===================================================================
-const PRO_READ={enabled:true,samples:6,maxMs:1600,phoneMaxMs:2600,switchMargin:.035,last:null};
+const PRO_READ={enabled:true,samples:6,maxMs:1600,phoneMaxMs:2600,switchMargin:.035,imagination:true,imagineMs:2600,imaginePhoneMs:3800,last:null};
 function proReadRand(seed){let a=seed>>>0;const next=()=>{a=(a+0x6D2B79F5)>>>0;let t=a;t=Math.imul(t^(t>>>15),t|1);
   t^=t+Math.imul(t^(t>>>7),t|61);return((t^(t>>>14))>>>0)/4294967296;};let spare=null;
   return {next,normal(){if(spare!=null){const v=spare;spare=null;return v;}let u=0,v=0;while(u<=1e-12)u=next();v=next();
@@ -30200,6 +30200,7 @@ function aiIntentLine(plan,game,text=''){
   if(plan.kind==='kick'||plan.escape||plan.kind==='escape-contain')return '守り：クッションを使って、相手に入れさせない配置へ';
   if(plan.kind==='safety'||plan.safety)return plan.cashThenLockFollowup?'守り：入れた後の続き — 相手に入れさせない配置へ':
     '守り：入れても続かない／入りが薄いので、相手に入れさせない配置へ';
+  if(plan.imagination)return '勝負：'+(plan.routeLabel||'変化球')+'で入れに行く'+(make!=null?'（入り'+pct(make)+'%）':'');
   if(plan.comboVia!=null||plan.pocketCombination)return '攻め：コンビで入れる'+(make!=null?'（入り'+pct(make)+'%）':'');
   if(plan.bank||plan.kind==='bank')return '勝負：バンクで入れに行く'+(make!=null?'（入り'+pct(make)+'%）':'');
   if(plan.pendingLock||plan.cashThenLock||/POT→LOCK|先に得点/.test(plan.planLabel||''))return '攻め：まず入れて、次は守りも視野';
@@ -30364,6 +30365,62 @@ function proReadBankCandidates(balls,actor,legalNow,deadline){
   }
   return out;
 }
+// 想像力：型を決めずに手球を全方向へ撞いてみて、キック・バンク・キャノン・キス・コンビ・何クッションでも、
+// 物理で合法に入る線を洗い出す。粗い刻み（時間刻み2倍・2°刻み）で候補を探し、見つかった線だけ本番の物理で
+// ±0.75°を0.25°刻みに詰めて、入る幅の中央を撞く（同じ的球・同じポケットは1本だけ）。直接の素直な入れは別の候補で読むので、ここでは「直接以外」だけを残す。
+async function proReadImagination(balls,actor,legalNow,deadline,yieldFn){
+  const cue=balls.find(b=>b.id===0&&!b.pocketed&&!b.off);if(!cue||!legalNow.length)return [];
+  const game=proReadGame(),strokes=[{speed:2.1,tipY:0,label:'中押し'},{speed:3.1,tipY:-.18,label:'強め・止め'}],
+    quick=prm=>simulateShot(balls,prm,{maxT:3.2,dt:PH.DT*3,pathMode:'none'}),
+    // 手球の真っ直ぐな線が最初に当たる球が合法でない狙いは、撞くまでもなくファウルなので飛ばす
+    others=balls.filter(b=>b.id!==0&&!b.pocketed&&!b.off),cp=[cue.p[0],cue.p[1]],
+    firstOnRay=deg=>{const dx=Math.cos(deg*D2R),dy=Math.sin(deg*D2R);let best=null,bt=Infinity;
+      for(const b of others){const rx=b.p[0]-cp[0],ry=b.p[1]-cp[1],t=rx*dx+ry*dy;if(t<=0)continue;
+        const perp=Math.abs(rx*dy-ry*dx);if(perp>=2*PH.R)continue;const tt=t-Math.sqrt(4*PH.R*PH.R-perp*perp);if(tt<bt){bt=tt;best=b.id;}}
+      const tx=dx>0?(PH.HX-cp[0])/dx:dx<0?(-PH.HX-cp[0])/dx:Infinity,ty=dy>0?(PH.HY-cp[1])/dy:dy<0?(-PH.HY-cp[1])/dy:Infinity;
+      return bt<Math.min(tx,ty)?best:'rail';},
+    stroke=(st,deg)=>({speed:st.speed,aim:deg*D2R,elev:0,tipX:0,tipY:st.tipY,pivotLen:S.pivot,shaftKey:ENV.shaftKey}),
+    classify=sim=>{const ev=sim?.events||[],fin=sim?.final||[],q=fin.find(b=>b.id===0);if(!q||q.pocketed||q.off)return null;
+      const A=analyzeRunEvents(ev);if(A.firstC==null||!legalNow.includes(A.firstC))return null;
+      const potted=fin.filter(b=>b.id!==0&&b.pocketed&&!balls.find(x=>x.id===b.id&&x.pocketed)).map(b=>b.id);if(!potted.length)return null;
+      const tid=game==='nine'?potted[0]:potted.find(id=>legalNow.includes(id)||game==='eight'&&legalNow.includes(A.firstC)&&id!==8);
+      if(tid==null||game==='eight'&&potted.includes(8))return null;
+      const firstBall=ev.findIndex(e=>e.type==='ball'),kickRails=ev.slice(0,firstBall<0?ev.length:firstBall).filter(e=>e.type==='cushion').length,
+        pocketEv=ev.find(e=>e.type==='pocket'&&e.id===tid),pi=ev.indexOf(pocketEv),
+        objRails=ev.slice(0,pi<0?ev.length:pi).filter(e=>e.type==='cushion'&&(e.id===tid||e.a===tid)).length,
+        balls2=ev.slice(0,pi<0?ev.length:pi).filter(e=>e.type==='ball').length;
+      const direct=kickRails===0&&objRails===0&&balls2<=1&&A.firstC===tid;if(direct)return null;
+      const parts=[];if(kickRails)parts.push(kickRails+'クッションのキック');if(A.firstC!==tid)parts.push(balls2>1?'コンビ／キャノン':'コンビ');
+      else if(balls2>1)parts.push('キス・キャノン');if(objRails)parts.push(objRails+'クッションのバンク');
+      return {tid,pocketKey:pocketEv?.pocketKey,label:parts.join('＋')||'変化球'};};
+  // 狙いは 8°→4°→2°の順に埋めていく（時間が尽きても全方向を均等に見られる）。
+  const order=[];for(const step of [8,4,2])for(let d=0;d<360;d+=step)if(!order.includes(d))order.push(d);
+  const found=[];
+  for(const st of strokes){const res=new Map();
+    for(const deg of order){if(performance.now()>deadline)break;await yieldFn?.();
+      const first=firstOnRay(deg);if(first!=null&&first!=='rail'&&!legalNow.includes(first))continue;
+      const c=classify(quick(stroke(st,deg)));if(c)res.set(deg,{key:c.tid+'|'+c.pocketKey+'|'+c.label,c});}
+    let prev=null;for(const deg of [...res.keys()].sort((x,y)=>x-y)){const r=res.get(deg);
+      if(prev&&prev.key===r.key&&deg-prev.hits[prev.hits.length-1]<=4){prev.hits.push(deg);continue;}
+      if(prev)found.push(prev);prev={key:r.key,st,hits:[deg],c:r.c};}
+    if(prev)found.push(prev);
+    if(performance.now()>deadline)break;}
+  // 本番の物理で詰める：見つかった塊の中央の周り ±1°を0.25°刻みで撞き、連続して入る幅の中央を選ぶ
+  const out=[];found.sort((a,b)=>b.hits.length-a.hits.length);
+  const seen=new Set();
+  for(const f of found){if(performance.now()>deadline||out.length>=3)break;const fk=f.c.tid+'|'+f.c.pocketKey;if(seen.has(fk))continue;
+    const mid=f.hits[Math.floor(f.hits.length/2)];let run=[],best=[];
+    for(let j=-3;j<=3;j++){if(performance.now()>deadline)break;await yieldFn?.();
+      const deg=mid+j*.25,sim=proReadSimulate(balls,stroke(f.st,deg)),c=classify(sim);
+      if(c&&c.tid===f.c.tid&&c.pocketKey===f.c.pocketKey){run.push(deg);if(run.length>best.length)best=run.slice();}else run=[];}
+    if(!best.length)continue;
+    const deg=best[Math.floor(best.length/2)],prm=stroke(f.st,deg),sim=proReadSimulate(balls,prm),c=classify(sim);if(!c)continue;seen.add(fk);
+    const pk=POCKETS.find(p=>pocketKey(p)===c.pocketKey);
+    out.push({kind:'pot',imagination:true,bank:/バンク/.test(c.label),tid:c.tid,ball:c.tid,potId:c.tid,targetId:c.tid,pk,pkN:pk?CO.pkName(pk):'',
+      pocket:c.pocketKey,prm,physicsVerified:true,robust:Math.min(1,best.length/6),confidence:Math.min(1,best.length/6),
+      proReadStroke:c.label+'（'+f.st.label+'）',routeLabel:c.label,proReadCandidate:true,center:proReadOutcome({tid:c.tid},balls,sim,actor,legalNow)});}
+  return out;
+}
 function proReadLabel(c){
   if(c.proReadCandidate)return c.tid+'番を'+c.pkN+'へ・'+c.proReadStroke;
   if(c.kind==='pot')return (c.tid??c.ball)+'番'+(c.pkN?'を'+c.pkN+'へ':'');
@@ -30411,6 +30468,18 @@ async function proShotSelect(plan,actor,token){
       let safe=null;try{safe=quickLiveSeriousSafetyPlan(balls,actor,{maxMs:Math.min(700,Math.max(360,deadline-performance.now()-200))});}catch(_){safe=null;}
       if(safe?.prm&&alive()){safe={...safe,kind:safe.kind||'safety',safety:true,prm:{...safe.prm,shaftKey:shaft}};
         const r=await proReadEvaluate(safe,balls,actor,legalNow,rand,PRO_READ.samples,yieldFn);scored.push({c:safe,r,own:false});}
+    }
+    // 想像力：素直な攻めで6割超が見えない時だけ、型にない線（キック・バンク・キャノン・キス・コンビ）を全方向から探す。
+    // 難しい局面ではプロも考える時間を使うので、ここだけ別に時間を取る。
+    if(Math.max(...scored.map(x=>x.r.eq))<.62&&alive()&&PRO_READ.imagination){
+      AI_SEARCH_TELEMETRY.phase='プロの読み：想像力 — 全方向の線（キック・バンク・キャノン・キス）を探索';updateAIThinking();
+      const imagineUntil=performance.now()+(phone?PRO_READ.imaginePhoneMs:PRO_READ.imagineMs);
+      let ideas=[];try{ideas=await proReadImagination(balls,actor,legalNow,imagineUntil,yieldFn);}catch(_){ideas=[];}
+      if(proReadGame()==='straight'&&ideas.length){try{const cue=S.balls.find(b=>b.id===0),rolePlan=straightPatternContext(S.balls,cue?[cue.p[0],cue.p[1]]:null);
+        ideas=ideas.filter(c=>!straightEndPatternCandidateViolation(c,S.balls,rolePlan));}catch(_){ideas=[];}}
+      ideas.sort((a,b)=>b.center.eq-a.center.eq);
+      for(const c of ideas.slice(0,3)){if(!alive()||performance.now()>imagineUntil+900)break;
+        const cc={...c,prm:{...c.prm,shaftKey:shaft}},r=await proReadEvaluate(cc,balls,actor,legalNow,rand,PRO_READ.samples,yieldFn);scored.push({c:cc,r,own:false});}
     }
     if(!alive())return plan;
     scored.sort((a,b)=>(b.r.eq+(b.own?PRO_READ.switchMargin:0))-(a.r.eq+(a.own?PRO_READ.switchMargin:0)));
@@ -64484,7 +64553,7 @@ requestAnimationFrame(() => {
 });
 
 // テスト用フック
-window.__api = { S, PH, ENV, MATCH, POCKETS, CO, proReadBestMake, proReadFollowUpQuality, proReadRotationFoulReplyQ, proReadBankCandidates, coachBank, coachKick, coachSpecial, coachThink, coachSafety,
+window.__api = { S, PH, ENV, MATCH, POCKETS, CO, proReadBestMake, proReadFollowUpQuality, proReadRotationFoulReplyQ, proReadBankCandidates, proReadImagination, coachBank, coachKick, coachSpecial, coachThink, coachSafety,
   tournamentBreakProfileAim,breakContinuationFutureIds,tournamentBreakOpeningQuality,tournamentBreakRouteIds,tournamentBreakPostSpotState,breakEightGroupRoutes,kairunOpeningGather,simulateShotWithSparseComponentCertificate,
   aiPhysicsStateKey,ANTI_CONCESSION_POLICY_VERSION,tournamentLegalTargetSignature,
   tournamentIntentionalFoulLastResortProof,tournamentIntentionalFoulProofMatches,
@@ -73964,7 +74033,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 <script data-v6-source="scripts/16-nine-world-class-test.js">
 (function(){
   const api=window.BILLIARD_LAB_TEST_API,core=window.__api;if(!api||!core)return;
-  api.version='8.58.4';
+  api.version='8.59.0';
   api.nineWorldClassDecisionGate=async function(){
     const saved={balls:core.S.balls,rules:core.S.rules,turn:core.MATCH.turn,mode:core.MATCH.mode,opp:core.MATCH.opponent,tempo:core.MATCH.matchTempo};
     const cases=[
