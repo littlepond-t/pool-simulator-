@@ -1971,7 +1971,7 @@ body.v6-mode-spectator #scoreBoard.show{grid-column:1/4!important;grid-row:2!imp
   html body:not(.v6-mode-spectator) #app #advisor #quickCoach .qcLead{flex:1 1 120px!important;min-width:0!important;max-width:none!important;overflow:hidden!important}
   html body:not(.v6-mode-spectator) #app #advisor #quickCoach .qcCount{display:none!important}
   html body:not(.v6-mode-spectator) #app #advisor #quickCoach .qcChoice{height:42px!important;min-height:42px!important;max-width:150px!important}
-  /* 撞点・キュー設定は背が高いので、そのタブを開いている間だけコーチ欄を畳む */
+  /* 撞点・構えは背が高いので、そのタブを開いている間だけコーチ欄を畳む */
   html body:not(.v6-mode-spectator) #app:has(#deck[data-pane="tip"],#deck[data-pane="cue"],#deck[data-pane="power"]) #advisor{display:none!important}
   html body:not(.v6-mode-spectator):not(.v6-mode-puzzle):not(.v6-mode-lesson) #app:has(#deck[data-pane="tip"],#deck[data-pane="cue"],#deck[data-pane="power"]) #deck{
     height:calc(100dvh - var(--v8545-hdr) - var(--v8545-score) - 2 * var(--v8545-gap))!important;
@@ -2000,6 +2000,13 @@ body.v6-mode-spectator #scoreBoard.show{grid-column:1/4!important;grid-row:2!imp
 }
 </style>
 
+<style data-v869-one-menu>
+/* 入口はメニュー1つ：上の「⚙設定」は出さない（中身はメニュー →「台と道具」へ） */
+html body #app #brandHeader .brandActions #btnBrandSettings,html body #app #brandHeader #btnBrandSettings,html body #btnBrandSettings{display:none!important}
+.mobileMenuNote{margin:8px 2px 0;color:#9fb3ab;font-size:12px;line-height:1.5}
+html body #mobileMenuDrawer .drawerHead{min-height:0!important;height:auto!important;padding-bottom:8px!important;margin-bottom:0!important}
+html body #mobileMenuDrawer .drawerHead>div{min-height:0!important}
+</style>
 <style data-v845-suspended-modes>
 /* Temporarily withdrawn; retain source and progress for future redesign. */
 #btnProShots,#proShotDrawer,#puzzleAnswersDrawer,#ldeck,#puzzlePanel,
@@ -2012,7 +2019,7 @@ body.v6-mode-spectator #scoreBoard.show{grid-column:1/4!important;grid-row:2!imp
 <section class="noJsCard">
 <b>このプレビューではゲームを実行できません</b>
 <p>iPhoneの添付ファイル表示・クイックルックではJavaScriptが停止するため、盤面もボタンも動きません。SafariまたはGitHub Pagesの公開URLで開いてください。</p>
-<small>REAL POOL SIMULATOR · BILLIARDS LABO · Version 8.68.0</small>
+<small>REAL POOL SIMULATOR · BILLIARDS LABO · Version 8.69.0</small>
 </section>
 </div>
 </noscript>
@@ -2032,7 +2039,7 @@ body.v6-mode-spectator #scoreBoard.show{grid-column:1/4!important;grid-row:2!imp
 <div class="runtimeGateLogo">REAL POOL SIMULATOR</div>
 <h1>BILLIARDS LABO</h1>
 <p class="splashProducer">produced by littlepond</p>
-<p class="splashVersion">Version 8.68.0</p>
+<p class="splashVersion">Version 8.69.0</p>
 </section>
 </div>
 <script data-v6-source="scripts/00-boot-diagnostics.js">
@@ -2079,10 +2086,10 @@ body.v6-mode-spectator #scoreBoard.show{grid-column:1/4!important;grid-row:2!imp
 <div class="brandTitles">
 <h1>REAL POOL SIMULATOR</h1>
 <h2>BILLIARDS LABO</h2>
-<div class="brandMeta"><span>produced by littlepond</span><b>Ver. 8.68.0</b></div>
+<div class="brandMeta"><span>produced by littlepond</span><b>Ver. 8.69.0</b></div>
 </div>
 <div class="brandActions">
-<button aria-label="使い方" id="btnBrandHelp" type="button"><i>?</i><span>ヘルプ</span></button>
+<button aria-label="使い方" id="btnBrandHelp" type="button"><i>?</i><span>使い方</span></button>
 <button aria-label="環境設定" id="btnBrandSettings" type="button"><i>⚙</i><span>設定</span></button>
 </div>
 </header>
@@ -2101,7 +2108,7 @@ body.v6-mode-spectator #scoreBoard.show{grid-column:1/4!important;grid-row:2!imp
 </div>
 <div class="tools">
 <button id="btnHowTo">使い方</button>
-<button id="btnLab">環境</button>
+<button id="btnLab">台と道具</button>
 <button id="btnRules">ルール</button>
 <button id="btnProShots" hidden disabled aria-hidden="true" tabindex="-1">世界の名ショット</button>
 <button id="btnPlace">配置</button>
@@ -2112,7 +2119,7 @@ body.v6-mode-spectator #scoreBoard.show{grid-column:1/4!important;grid-row:2!imp
 </div>
 </div>
 <div id="proHud">
-<span id="proBadge">REAL POOL SIMULATOR <small>v8.68.0 · BILLIARDS LABO</small></span>
+<span id="proBadge">REAL POOL SIMULATOR <small>v8.69.0 · BILLIARDS LABO</small></span>
 <span aria-label="REAL ENGINE 6 稼働中" id="engineStatus" role="status"><i></i><b>REAL ENGINE 6</b><small>IMPACT · SPIN · POCKET · STRATEGY</small></span>
 <span class="hudLabel">GAME</span>
 <select aria-label="ゲーム種目" class="hudSelect" id="gameSelect">
@@ -2140,7 +2147,7 @@ body.v6-mode-spectator #scoreBoard.show{grid-column:1/4!important;grid-row:2!imp
 </select>
 </div>
 <button class="hudBtn" id="btnNewRack">新ラック</button>
-<button aria-haspopup="dialog" aria-label="対戦設定を開く" class="hudBtn" id="btnMatchSetup" type="button">設定</button>
+<button aria-haspopup="dialog" aria-label="試合の設定を開く" class="hudBtn" id="btnMatchSetup" type="button">試合設定</button>
 <button aria-pressed="false" class="hudBtn cyan" id="btnSpectatorPause" type="button">一時停止</button>
 <button class="hudBtn cyan" id="btnCall">コール</button>
 <button class="hudBtn" disabled="" id="btnPushOut">プッシュアウト</button>
@@ -2239,7 +2246,7 @@ body.v6-mode-spectator #scoreBoard.show{grid-column:1/4!important;grid-row:2!imp
 <button aria-selected="true" class="on" data-pane-button="aim" role="tab" type="button"><i>⌖</i><span>狙い</span></button>
 <button aria-selected="false" data-pane-button="tip" role="tab" type="button"><i>⊙</i><span>撞点</span></button>
 <button aria-selected="false" data-pane-button="power" role="tab" type="button"><i>◴</i><span>スピード</span></button>
-<button aria-selected="false" data-pane-button="cue" role="tab" type="button"><i>╱</i><span>キュー設定</span></button>
+<button aria-selected="false" data-pane-button="cue" role="tab" type="button"><i>╱</i><span>構え</span></button>
 </div>
 <div id="mid">
 <section aria-label="狙い調整" class="shotPane" id="shotPaneAim">
@@ -2298,9 +2305,9 @@ body.v6-mode-spectator #scoreBoard.show{grid-column:1/4!important;grid-row:2!imp
 </div>
 <div aria-hidden="true" id="speedJog"><button data-speed-jog="-0.1" type="button">−0.1</button><span>微調整</span><button data-speed-jog="0.1" type="button">＋0.1</button></div>
 </section>
-<button aria-expanded="false" id="btnAdvancedShot" style="display:none" type="button"><span>キュー設定</span><i>⌄</i></button>
-<section aria-label="キュー設定" class="shotPane" id="shotPaneCue">
-<div class="paneTitle"><b>キュー設定</b><span>角度とブリッジ長をショットごとに指定</span></div>
+<button aria-expanded="false" id="btnAdvancedShot" style="display:none" type="button"><span>構え</span><i>⌄</i></button>
+<section aria-label="構え" class="shotPane" id="shotPaneCue">
+<div class="paneTitle"><b>構え</b><span>キューの角度とブリッジの長さをショットごとに指定</span></div>
 <div id="cueSetupGrid">
 <div class="controlBlock angleBlock">
 <label>キュー角度 <output class="mono" id="elvOut">0°</output></label>
@@ -2349,8 +2356,8 @@ body.v6-mode-spectator #scoreBoard.show{grid-column:1/4!important;grid-row:2!imp
 </div>
 <div aria-hidden="true" class="drawer" id="mobileMenuDrawer">
 <section aria-label="スマートフォン操作メニュー" aria-modal="true" class="drawerPanel" role="dialog">
-<div class="drawerHead"><div><div class="drawerEyebrow">QUICK CONTROLS</div><div class="drawerTitle">操作メニュー</div></div><button aria-label="閉じる" class="drawerClose" data-close="mobileMenuDrawer">×</button></div>
-<div class="mobileMenuGroup"><h3>視点</h3>
+<div class="drawerHead"><div><div class="drawerTitle">メニュー</div></div><button aria-label="閉じる" class="drawerClose" data-close="mobileMenuDrawer">×</button></div>
+<div class="mobileMenuGroup"><h3>見え方</h3>
 <div class="mobileMenuGrid">
 <button data-mobile-view="top" type="button">俯瞰</button>
 <button data-mobile-view="player" type="button">プレイヤー</button>
@@ -2359,18 +2366,24 @@ body.v6-mode-spectator #scoreBoard.show{grid-column:1/4!important;grid-row:2!imp
 </div>
 <div class="mobileMenuGroup"><h3>プレイ</h3>
 <div class="mobileMenuGrid">
-<button data-mobile-target="btnHowTo" type="button">使い方</button>
 <button data-mobile-target="btnPlace" type="button">球を配置</button>
 <button data-mobile-target="btnSlow" type="button">スロー</button>
 <button data-mobile-target="btnUndo" type="button">一手戻す</button>
 <button data-mobile-target="btnRedo" type="button">やり直す</button>
 <button data-mobile-target="btnReset" type="button">リセット</button>
-<button data-mobile-target="btnLab" type="button">環境設定</button>
+<button data-mobile-target="btnHowTo" type="button">使い方</button>
+</div>
+</div>
+<div class="mobileMenuGroup"><h3>設定</h3>
+<div class="mobileMenuGrid">
+<button data-mobile-target="btnMatchSetup" type="button">試合の設定</button>
+<button data-mobile-target="btnLab" type="button">台と道具</button>
 <button data-mobile-target="btnRules" type="button">競技ルール</button>
 </div>
+<p class="mobileMenuNote">試合の設定＝相手・腕前・ルールの細かい決まり／台と道具＝ラシャ・ポケット・球・キュー・あなたの腕前</p>
 </div>
 <div class="mobileHelp">普段は、①的球をタップ ②入れたいポケットをタップ ③スピードを決めてショット。空クッションやセーフティは盤面をなぞって自由に狙えます。手球はフリーボール時だけ直接動かせます。</div>
-<div class="appCredit"><b>REAL POOL SIMULATOR · Version 8.68.0</b><span>BILLIARDS LABO · produced by littlepond</span></div>
+<div class="appCredit"><b>REAL POOL SIMULATOR · Version 8.69.0</b><span>BILLIARDS LABO · produced by littlepond</span></div>
 </section>
 </div>
 <div aria-hidden="true" class="drawer" id="proShotDrawer">
@@ -2405,8 +2418,8 @@ body.v6-mode-spectator #scoreBoard.show{grid-column:1/4!important;grid-row:2!imp
 </section>
 </div>
 <div aria-hidden="true" class="modalLayer" id="matchSetupModal">
-<section aria-label="対戦設定" aria-modal="true" class="modalCard" role="dialog">
-<h3 id="matchSetupTitle">対戦設定</h3>
+<section aria-label="試合の設定" aria-modal="true" class="modalCard" role="dialog">
+<h3 id="matchSetupTitle">試合の設定</h3>
 <p id="matchSetupLead">対戦相手、試合形式、コーチの出し方を選びます。QUICK AUTOなら毎球の最善手を自動で構え、解説画面を開きません。</p>
 <div id="spectatorProfileNote"><b>AI STRATEGY LAB</b><span>AIプレイヤー1・AIプレイヤー2とも現在は開発・検証中です。同じ探索条件で、違うのは判断の評価軸と、設定した腕前（段位）です。</span></div>
 <div class="modalGrid">
@@ -2450,8 +2463,8 @@ body.v6-mode-spectator #scoreBoard.show{grid-column:1/4!important;grid-row:2!imp
 </section>
 </div>
 <div aria-hidden="true" class="drawer" id="labDrawer">
-<section aria-label="実球環境設定" aria-modal="true" class="drawerPanel" role="dialog">
-<div class="drawerHead"><div><div class="drawerEyebrow">REAL-WORLD CALIBRATION</div><div class="drawerTitle">テーブル・用具・人間差</div></div><button class="drawerClose" data-close="labDrawer">×</button></div>
+<section aria-label="台と道具" aria-modal="true" class="drawerPanel" role="dialog">
+<div class="drawerHead"><div><div class="drawerTitle">台と道具</div></div><button class="drawerClose" data-close="labDrawer">×</button></div>
 <div class="settingMeta">デフォルトは「コーチ予測＝実球」の競技標準です。環境を変えると、下の差分表示に転がり・クッション・ポケット・実行誤差への影響が即時に出ます。</div>
 <div class="drawerScrollHint">↕ 上下にスワイプして全設定を表示</div>
 <div aria-live="polite" class="envImpact" id="envImpact"><strong>COACH MATCH · 予測一致 ON</strong><span>競技標準からの変化を計算中…</span></div>
@@ -2479,7 +2492,7 @@ body.v6-mode-spectator #scoreBoard.show{grid-column:1/4!important;grid-row:2!imp
 <div class="settingRow"><label>乱数シード</label><input id="seedInput" type="number" value="20260711"/></div>
 <div class="settingRow"><label>予測線</label><select id="guideMode"><option value="full">全軌道</option><option value="contact">接触まで</option><option value="none">非表示</option></select></div>
 </div>
-<div class="appCredit"><b>REAL POOL SIMULATOR · Version 8.68.0</b><span>BILLIARDS LABO · produced by littlepond</span></div>
+<div class="appCredit"><b>REAL POOL SIMULATOR · Version 8.69.0</b><span>BILLIARDS LABO · produced by littlepond</span></div>
 <div class="drawerActions"><button id="btnEnvStandard" type="button">競技標準・予測一致へ戻す</button><button class="primary" data-close="labDrawer" type="button">適用して閉じる</button></div>
 </section>
 </div>
@@ -15772,7 +15785,7 @@ if(typeof module!=='undefined')module.exports=RULES_DOMAIN;
 // DOM、描画、乱数、試合進行から独立したV6の意思決定契約。
 // AI、コーチ、実行直前監査、Node回帰試験は同じ判定を共有する。
 const STRATEGY_DOMAIN=(()=>{
-  const VERSION='8.68.0',MINIMUM_PLANNING_WINDOW=3;
+  const VERSION='8.69.0',MINIMUM_PLANNING_WINDOW=3;
   // 「理想値」は候補順位、「上限値」は物理的に不自然な線だけを落とす。
   // v6.0 は理想値をそのまま絶対上限にしていたため、合法で展開の良い線まで
   // 全滅し、弱い緊急ブレイクへ落ちることがあった。
@@ -27860,7 +27873,7 @@ globalThis.__BILLIARD_EXACT_ATTACK_WIDTH_CERTIFICATES__ = Object.freeze({
 'use strict';
 const D2R = Math.PI / 180, R2D = 180 / Math.PI;
 const $ = id => document.getElementById(id);
-const APP_VERSION='8.68.0';
+const APP_VERSION='8.69.0';
 const SUSPENDED_PLAY_MODES=Object.freeze(['lesson','puzzle']);
 const CLOTH_THEMES={
   blue:{label:'トーナメントブルー',cloth:'#1d6aa8',cushion:'#18598f'},
@@ -64438,7 +64451,7 @@ function syncMatchSetupModal() {
   race.innerHTML = $('raceSelect').innerHTML;
   opponent.value = $('opponentSelect').value;
   race.value = $('raceSelect').value;
-  $('matchSetupTitle').textContent=spectator?'AI ARENA 観戦設定':'対戦設定';
+  $('matchSetupTitle').textContent=spectator?'試合の設定（AI観戦）':'試合の設定';
   $('matchSetupLead').textContent=spectator?'AIプレイヤー1とAIプレイヤー2の戦型を選びます。腕前（段位）も選べ、読みは同じ探索、撞きは段位どおりにぶれます。':'対戦相手、試合形式、コーチの出し方を選びます。QUICK AUTOなら毎球の最善手を自動で構え、解説画面を開きません。';
   $('spectatorProfileNote').classList.toggle('show',spectator);
   $('opponentSetupRow').style.display=spectator?'none':'';$('coachSetupRow').style.display=spectator?'none':'';
@@ -74543,7 +74556,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 <script data-v6-source="scripts/16-nine-world-class-test.js">
 (function(){
   const api=window.BILLIARD_LAB_TEST_API,core=window.__api;if(!api||!core)return;
-  api.version='8.68.0';
+  api.version='8.69.0';
   api.nineWorldClassDecisionGate=async function(){
     const saved={balls:core.S.balls,rules:core.S.rules,turn:core.MATCH.turn,mode:core.MATCH.mode,opp:core.MATCH.opponent,tempo:core.MATCH.matchTempo};
     const cases=[
