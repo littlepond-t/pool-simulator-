@@ -2148,6 +2148,8 @@ html body.tableMax #app #sideCol #advisor #quickCoach:not(.show){display:none!im
 html body.tableMax #app #sideCol #shotReviewDock{position:static!important;inset:auto!important;left:auto!important;right:auto!important;top:auto!important;bottom:auto!important;transform:none!important;
   width:auto!important;max-width:100%!important;min-width:0!important;margin:0!important;flex:0 0 auto!important;max-height:84px!important;overflow:hidden!important;box-sizing:border-box!important}
 html body.tableMax #app #sideCol #shotReviewDock *{max-width:100%!important;min-width:0!important}
+/* 自分で撞く画面（フリー・対戦）では操作を優先し、ふり返りの帯は出さない（一手戻すはメニュー）。観戦では出す */
+html body.tableMax:not(.v6-mode-spectator) #app #sideCol #shotReviewDock{display:none!important}
 html body.tableMax #app #sideCol #shotReviewDock{display:grid!important;grid-template-columns:34px minmax(0,1fr) 34px!important;gap:4px!important;align-items:center!important;padding:5px!important;max-height:64px!important}
 html body.tableMax #app #sideCol #shotReviewDock .shotReviewNav{width:34px!important;height:34px!important;min-width:0!important;padding:0!important;font-size:14px!important}
 html body.tableMax #app #sideCol #shotReviewDock .shotReviewNav span{display:none!important}
@@ -2245,7 +2247,7 @@ html body #mobileMenuDrawer .drawerHead>div{min-height:0!important}
 <section class="noJsCard">
 <b>このプレビューではゲームを実行できません</b>
 <p>iPhoneの添付ファイル表示・クイックルックではJavaScriptが停止するため、盤面もボタンも動きません。SafariまたはGitHub Pagesの公開URLで開いてください。</p>
-<small>REAL POOL SIMULATOR · BILLIARDS LABO · Version 8.74.0</small>
+<small>REAL POOL SIMULATOR · BILLIARDS LABO · Version 8.75.0</small>
 </section>
 </div>
 </noscript>
@@ -2265,7 +2267,7 @@ html body #mobileMenuDrawer .drawerHead>div{min-height:0!important}
 <div class="runtimeGateLogo">REAL POOL SIMULATOR</div>
 <h1>BILLIARDS LABO</h1>
 <p class="splashProducer">produced by littlepond</p>
-<p class="splashVersion">Version 8.74.0</p>
+<p class="splashVersion">Version 8.75.0</p>
 </section>
 </div>
 <script data-v6-source="scripts/00-boot-diagnostics.js">
@@ -2312,7 +2314,7 @@ html body #mobileMenuDrawer .drawerHead>div{min-height:0!important}
 <div class="brandTitles">
 <h1>REAL POOL SIMULATOR</h1>
 <h2>BILLIARDS LABO</h2>
-<div class="brandMeta"><span>produced by littlepond</span><b>Ver. 8.74.0</b></div>
+<div class="brandMeta"><span>produced by littlepond</span><b>Ver. 8.75.0</b></div>
 </div>
 <div class="brandActions">
 <button aria-label="使い方" id="btnBrandHelp" type="button"><i>?</i><span>使い方</span></button>
@@ -2345,7 +2347,7 @@ html body #mobileMenuDrawer .drawerHead>div{min-height:0!important}
 </div>
 </div>
 <div id="proHud">
-<span id="proBadge">REAL POOL SIMULATOR <small>v8.74.0 · BILLIARDS LABO</small></span>
+<span id="proBadge">REAL POOL SIMULATOR <small>v8.75.0 · BILLIARDS LABO</small></span>
 <span aria-label="REAL ENGINE 6 稼働中" id="engineStatus" role="status"><i></i><b>REAL ENGINE 6</b><small>IMPACT · SPIN · POCKET · STRATEGY</small></span>
 <span class="hudLabel">GAME</span>
 <select aria-label="ゲーム種目" class="hudSelect" id="gameSelect">
@@ -2378,7 +2380,7 @@ html body #mobileMenuDrawer .drawerHead>div{min-height:0!important}
 <button class="hudBtn cyan" id="btnCall">コール</button>
 <button class="hudBtn" disabled="" id="btnPushOut">プッシュアウト</button>
 <div id="scoreBoard">
-<div class="playerPlate turn" id="p0Plate"><span id="p0Name">YOU</span><strong id="p0Score">0</strong><i id="p0Fouls"></i><small class="ballGroupLabel" id="p0BallGroup" hidden></small></div>
+<div class="playerPlate turn" id="p0Plate"><span id="p0Name">あなた</span><strong id="p0Score">0</strong><i id="p0Fouls"></i><small class="ballGroupLabel" id="p0BallGroup" hidden></small></div>
 <div id="gameStateWrap"><span id="gameState">BREAK</span><select aria-label="ローテーション目標点" id="rotationTargetQuick"><option value="120">120点</option><option value="180">180点</option><option value="240">240点</option><option value="300">300点</option></select></div>
 <div class="playerPlate" id="p1Plate"><span id="p1Name">AIプレイヤー2</span><strong id="p1Score">0</strong><i id="p1Fouls"></i><small class="ballGroupLabel" id="p1BallGroup" hidden></small></div>
 </div>
@@ -2609,7 +2611,7 @@ html body #mobileMenuDrawer .drawerHead>div{min-height:0!important}
 <p class="mobileMenuNote">試合の設定＝相手・腕前・ルールの細かい決まり／台と道具＝ラシャ・ポケット・球・キュー・あなたの腕前</p>
 </div>
 <div class="mobileHelp">普段は、①的球をタップ ②入れたいポケットをタップ ③スピードを決めてショット。空クッションやセーフティは盤面をなぞって自由に狙えます。手球はフリーボール時だけ直接動かせます。</div>
-<div class="appCredit"><b>REAL POOL SIMULATOR · Version 8.74.0</b><span>BILLIARDS LABO · produced by littlepond</span></div>
+<div class="appCredit"><b>REAL POOL SIMULATOR · Version 8.75.0</b><span>BILLIARDS LABO · produced by littlepond</span></div>
 </section>
 </div>
 <div aria-hidden="true" class="drawer" id="proShotDrawer">
@@ -2683,7 +2685,7 @@ html body #mobileMenuDrawer .drawerHead>div{min-height:0!important}
 <label id="fujiyamaP0HandicapRow">YOU 勝利球数<select aria-label="YOUのFUJIYAMA勝利球数" id="mobileFujiyamaP0Handicap"><option>4</option><option>5</option><option>6</option><option selected="">7</option></select></label>
 <label id="fujiyamaP1HandicapRow">相手 勝利球数<select aria-label="相手のFUJIYAMA勝利球数" id="mobileFujiyamaP1Handicap"><option>4</option><option>5</option><option>6</option><option selected="">7</option></select></label>
 <label id="fujiyamaSideRow">YOUの自陣<select aria-label="YOUのFUJIYAMA自陣" id="mobileFujiyamaSide"><option selected="" value="low">ヘッド側・ローボール</option><option value="high">フット側・ハイボール</option></select></label>
-<label id="fujiyamaFirstRow">先攻<select aria-label="FUJIYAMA先攻" id="mobileFujiyamaFirst"><option selected="" value="0">YOU</option><option value="1">相手</option></select></label>
+<label id="fujiyamaFirstRow">先攻<select aria-label="FUJIYAMA先攻" id="mobileFujiyamaFirst"><option selected="" value="0">あなた</option><option value="1">相手</option></select></label>
 </div>
 <div class="modalActions"><button data-close="matchSetupModal">取消</button><button class="primary" id="btnApplyMatchSetup">適用</button></div>
 </section>
@@ -2718,7 +2720,7 @@ html body #mobileMenuDrawer .drawerHead>div{min-height:0!important}
 <div class="settingRow"><label>乱数シード</label><input id="seedInput" type="number" value="20260711"/></div>
 <div class="settingRow"><label>予測線</label><select id="guideMode"><option value="full">全軌道</option><option value="contact">接触まで</option><option value="none">非表示</option></select></div>
 </div>
-<div class="appCredit"><b>REAL POOL SIMULATOR · Version 8.74.0</b><span>BILLIARDS LABO · produced by littlepond</span></div>
+<div class="appCredit"><b>REAL POOL SIMULATOR · Version 8.75.0</b><span>BILLIARDS LABO · produced by littlepond</span></div>
 <div class="drawerActions"><button id="btnEnvStandard" type="button">競技標準・予測一致へ戻す</button><button class="primary" data-close="labDrawer" type="button">適用して閉じる</button></div>
 </section>
 </div>
@@ -16012,7 +16014,7 @@ if(typeof module!=='undefined')module.exports=RULES_DOMAIN;
 // DOM、描画、乱数、試合進行から独立したV6の意思決定契約。
 // AI、コーチ、実行直前監査、Node回帰試験は同じ判定を共有する。
 const STRATEGY_DOMAIN=(()=>{
-  const VERSION='8.74.0',MINIMUM_PLANNING_WINDOW=3;
+  const VERSION='8.75.0',MINIMUM_PLANNING_WINDOW=3;
   // 「理想値」は候補順位、「上限値」は物理的に不自然な線だけを落とす。
   // v6.0 は理想値をそのまま絶対上限にしていたため、合法で展開の良い線まで
   // 全滅し、弱い緊急ブレイクへ落ちることがあった。
@@ -16232,8 +16234,8 @@ const LESSONS = [
   balls:[{id:0,x:-.88,y:.22},{id:3,x:-.635,y:0},{id:11,x:.635,y:0},{id:1,x:.9525,y:0}],
   shots:[
     {prm:{speed:6,aim:-.09158677106011343,elev:0,tipX:.26,tipY:.08,pivotLen:.2},reset:true,
-      expect:{kairunStage:0},title:'STEP 2 — 黄→赤を当て、次を作る',
-      body:'初球だけは黄→赤の順です。この実走例は黄へ薄く入り、手球を赤へ送ります。ここで終わりではなく、次のSTEP 3「赤＋赤」が易しくなるよう赤2球の距離を縮めるのがカイルンの核心です。STEP 3では3球全部へ触れるとニセカイルン、STEP 5で初めて1点になります。'}
+      expect:{kairunStage:0},title:'ステップ 2 — 黄→赤を当て、次を作る',
+      body:'初球だけは黄→赤の順です。この実走例は黄へ薄く入り、手球を赤へ送ります。ここで終わりではなく、次のステップ 3「赤＋赤」が易しくなるよう赤2球の距離を縮めるのがカイルンの核心です。ステップ 3では3球全部へ触れるとニセカイルン、ステップ 5で初めて1点になります。'}
   ]
 },
 ];
@@ -16282,9 +16284,9 @@ const PRACTICAL_LESSON_GUIDES=Object.freeze({
     read:'カット誘発スロウ、ギア・アウトサイド、スカートとスワーブ。',
     success:'入球＋狙った側の停止。不要な捻りを減らし再現幅を残す。',transfer:'コンビ・薄球・穴前球の精度'},
   kairun:{order:11,tag:'KAIRUN',title:'カイルン｜2・3・5を一続きで作る',
-    goal:'今の接触だけでなく、次のSTEPが易しくなる球間と手球位置を作る。',
-    read:'接触順、3球目への到達速度、次STEPの赤球間隔と保険。',
-    success:'規定接触＋速度余力＋次STEPの直接線。単発成功で終わらない。',transfer:'カイルンの連続得点設計'}
+    goal:'今の接触だけでなく、次のステップが易しくなる球間と手球位置を作る。',
+    read:'接触順、3球目への到達速度、次ステップの赤球間隔と保険。',
+    success:'規定接触＋速度余力＋次ステップの直接線。単発成功で終わらない。',transfer:'カイルンの連続得点設計'}
 });
 const PRACTICAL_LESSONS=Object.freeze(LESSONS.map(lesson=>{
   const guide=PRACTICAL_LESSON_GUIDES[lesson.id]||{order:99,tag:lesson.tag,title:lesson.title,
@@ -28100,7 +28102,7 @@ globalThis.__BILLIARD_EXACT_ATTACK_WIDTH_CERTIFICATES__ = Object.freeze({
 'use strict';
 const D2R = Math.PI / 180, R2D = 180 / Math.PI;
 const $ = id => document.getElementById(id);
-const APP_VERSION='8.74.0';
+const APP_VERSION='8.75.0';
 const SUSPENDED_PLAY_MODES=Object.freeze(['lesson','puzzle']);
 const CLOTH_THEMES={
   blue:{label:'トーナメントブルー',cloth:'#1d6aa8',cushion:'#18598f'},
@@ -28135,7 +28137,7 @@ const S = {
 };
 const MATCH = {
   mode: 'free', opponent: 'pro', raceTo: 5, turn: 0,
-  names: ['YOU', 'AIプレイヤー2'], racks: [0, 0], points: [0, 0], fouls: [0, 0],
+  names: ['あなた', 'AIプレイヤー2'], racks: [0, 0], points: [0, 0], fouls: [0, 0],
   groups: [null, null], shotNo: 0, inning: 1, breaker: 0, aiBusy: false,
   call: { ball: null, pocket: null, safety: false },
   pushDeclared: false, rotationNoCall: false, rotationNoCallRule:'spot', rotationTarget:120, rotationRackAwarded:[], intentionalFoul: false,
@@ -28987,7 +28989,7 @@ function fujiyamaInsideHome(ball,turn=MATCH.turn){return !!ball&&fujiyamaInsideH
 function fujiyamaGoalKeys(turn=MATCH.turn){return fujiyamaSide(turn)==='low'?['tr','br']:['tl','bl'];}
 function fujiyamaGoalPocket(key,turn=MATCH.turn){return fujiyamaGoalKeys(turn).includes(key);}
 function fujiyamaCueHome(turn=MATCH.turn){return [fujiyamaSide(turn)==='low'?-.86:.86,0];}
-function fujiyamaSideLabel(turn=MATCH.turn){const low=fujiyamaSide(turn)==='low';return (groupBallColorsActive('fujiyama')?ballGroupLabel(low?'low':'high','fujiyama'):low?'LOW':'HIGH')+(low?'・ヘッド自陣 → 右2コーナー':'・フット自陣 → 左2コーナー');}
+function fujiyamaSideLabel(turn=MATCH.turn){const low=fujiyamaSide(turn)==='low';return (groupBallColorsActive('fujiyama')?ballGroupLabel(low?'low':'high','fujiyama'):low?'ロー（1〜7）':'ハイ（9〜15）')+(low?'・ヘッド自陣 → 右2コーナー':'・フット自陣 → 左2コーナー');}
 function fujiyamaGoalCount(turn=MATCH.turn){
   const own=new Set(fujiyamaOwnIds(turn));
   return Math.min(MATCH.fujiyamaHandicap[turn],S.balls.filter(b=>own.has(b.id)&&b.pocketed&&!b.off&&fujiyamaGoalPocket(b.pocketKey||pocketKey(b.pocket),turn)).length);
@@ -29815,7 +29817,7 @@ function updateShotReadout(){
 }
 function aiShotRole(plan){return plan?.escape?'escape':plan?.kind==='safety'?'safety':plan?.kind==='pushout'?'pushout':
   plan?.kind==='rotation-nocall'?'spot':plan?.kind==='intentional-foul'?'foul':plan?.kind==='pot'?'attack':'special';}
-function aiShotKindLabel(plan){const kind=plan?.kind||'';
+function aiShotKindLabel(plan){const kind=plan?.kind||'';if(plan?.escape&&!kind.includes('kick')&&!kind.includes('jump')&&kind!=='masse')return '脱出';
   // 見ている人向けの言葉は日本語にそろえる（英字の略語を出さない）
   if(plan?.cashThenLockFollowup)return '入れて守る（2打目）';
   if(plan?.cashThenLock)return '入れて守る（1打目）';
@@ -29904,7 +29906,7 @@ function showAIShotTelemetry(plan,actor=MATCH.turn){const card=$('aiShotPlan');i
     feasibility=plan.instantFeasibility?.verdict==='GO-DIRECT'?'瞬間GO':
       plan.instantFeasibility?.verdict==='NO-DIRECT'?'瞬間NO-DIRECT':
       plan.instantFeasibility?.verdict==='CONTEST-DIRECT'?'瞬間CONTEST':null,
-    proRoute=kairun?('STEP '+[2,3,5][S.rules.kairunStage||0]+' · '+
+    proRoute=kairun?('ステップ'+[2,3,5][S.rules.kairunStage||0]+' · '+
       (plan.order?.length?'接触 '+plan.order.map(id=>id+'番').join(' → '):'接触順を確認中')+
       (plan.kind==='kairun-attempt'?' · 得点線は未確定':'')):
       plan.proRackBrainVersion?[
@@ -29935,7 +29937,7 @@ function showAIShotTelemetry(plan,actor=MATCH.turn){const card=$('aiShotPlan');i
   $('aiShotCut').textContent=full!=null?full+'%':cut!=null?'cut '+cut.toFixed(1)+'°':'—';
   $('aiShotSpeed').textContent=(prm.speed||0).toFixed(1)+' m/s';$('aiShotElev').textContent=((prm.elev||0)*R2D).toFixed(1)+'°';
   const proStatus=kairun?((plan.verifiedFutureSteps||0)>0?
-      '続く'+plan.verifiedFutureSteps+' STEPの中心入力を実走確認 · 許容幅は未確認':'次STEPの成立は未確認'):
+      '続く'+plan.verifiedFutureSteps+' ステップの中心入力を実走確認 · 許容幅は未確認':'次ステップの成立は未確認'):
     plan.cashThenLockFollowup?'POT→LOCK 第2打 · 現配置で再監査済み':
     plan.cashThenLock?'POT→LOCK 第1打 · 得点して手番保持':
     plan.kind==='break'?'ブレイク合法性・取出し監査':
@@ -29945,7 +29947,7 @@ function showAIShotTelemetry(plan,actor=MATCH.turn){const card=$('aiShotPlan');i
   const arena=typeof worldClassArenaReport==='function'?worldClassArenaReport():null,
     arenaStatus=!kairun&&MATCH.mode==='spectator'&&arena?.decisions?
       ' · 攻'+arena.attacks+' 守'+arena.safeties+' 横'+arena.sideSpinRate+'% 連'+arena.longestRun:'';
-  $('aiShotRoute').textContent=route||'実球ルート';$('aiShotNext').textContent=(!kairun&&plan.proRackBrainVersion?'PRO RACK · ':'')+proStatus+arenaStatus;
+  $('aiShotRoute').textContent=route||'実球ルート';$('aiShotNext').textContent=(!kairun&&plan.proRackBrainVersion?'ラック全体の読み · ':'')+proStatus+arenaStatus;
   $('aiShotTipDot').style.left=(50+Math.max(-1,Math.min(1,prm.tipX||0))*38)+'%';
   $('aiShotTipDot').style.top=(50-Math.max(-1,Math.min(1,prm.tipY||0))*38)+'%';
   card.setAttribute('aria-hidden','false');document.body.classList.add('v6-ai-shot-plan');return true;
@@ -30295,14 +30297,14 @@ function buildAdvisor() {
         +(S.rules.game==='rotation'?' <em>|</em> '+MATCH.points[MATCH.turn]+' / '+MATCH.raceTo+'点':'')+' <em>|</em> ';
     } else if (S.rules.game === 'kairun') {
       const step = ['2: 黄＋赤','3: 赤＋赤','5: 3球全部'][S.rules.kairunStage || 0];
-      rulePfx = '【カイルン】STEP ' + step + ' <em>|</em> ' + MATCH.points[MATCH.turn] + '点 / 目標' + MATCH.raceTo + '点 <em>|</em> ';
+      rulePfx = '【カイルン】ステップ ' + step + ' <em>|</em> ' + MATCH.points[MATCH.turn] + '点 / 目標' + MATCH.raceTo + '点 <em>|</em> ';
     } else if(S.rules.game==='fujiyama'){
       const own=fujiyamaOwnIds(MATCH.turn).filter(id=>S.balls.some(b=>b.id===id&&!b.pocketed)).length;
       rulePfx='【FUJIYAMA '+(MATCH.fujiyamaRule==='osaka'?'大阪版':'公式版')+'】'+fujiyamaSideLabel(MATCH.turn)+' / 得点 '+MATCH.points[MATCH.turn]+'/'+MATCH.fujiyamaHandicap[MATCH.turn]+' / 自球残'+own+(MATCH.fujiyamaEightLocked?' / 8番連続不可':'')+bih+' <em>|</em> ';
     } else if(S.rules.game==='straight'){
       const ep=S.rules.straightEndPlan,role=straightEndPlanValid(ep,S.balls)?' / 役割固定 K'+ep.keyBall+'→B'+ep.breakBall:'';
       rulePfx='【14-1】'+(S.rules.broken?'コールショット':'オープニング')+' / 得点 '+MATCH.points[MATCH.turn]+'/'+MATCH.raceTo+
-        ' / RACK '+(S.rules.straightRackScored||0)+'/14'+role+bih+' <em>|</em> ';
+        ' / このラック '+(S.rules.straightRackScored||0)+'/14'+role+bih+' <em>|</em> ';
     } else {
       const g = S.rules.group;
       const alive = S.balls.filter(b => b.id !== 0 && !b.pocketed).map(b => b.id);
@@ -30324,7 +30326,7 @@ function buildAdvisor() {
     if (f.id === 0 || !f.pocketed) continue;
     msgs.push(f.off
       ? '<span class="w">⚠ ' + f.id + '番が場外に飛びます</span>'
-      : '<span class="g">◎ ' + f.id + '番 ' + pocketName(f.pocket) + 'ポケットIN予測</span>');
+      : '<span class="g">◎ ' + f.id + '番 ' + pocketName(f.pocket) + 'ポケットに入る予測</span>');
   }
   let apex = 0;
   for (const p of pr.paths[0]) apex = Math.max(apex, p[2] - PH.R);
@@ -30702,8 +30704,8 @@ function aiIntentLine(plan,game,text=''){
   if(plan.kind==='rotation-nocall'||plan.rotationNoCall)return '守り：ノーコールで入れて球を戻し、相手に難しく残す';
   if(game==='kairun'){const step=[2,3,5][plan.stage??S.rules?.kairunStage??0];
     if(plan.defensiveIntent)return '守り：得点は難しいので相手の初球を難しくする';
-    if(plan.kind==='kairun-attempt')return '勝負：確かな線が無いので、当たりの多い線で STEP '+step+' を狙う';
-    return step===5?'攻め：STEP 5 で仕留める':'攻め：STEP '+step+' を作って次へつなぐ';}
+    if(plan.kind==='kairun-attempt')return '勝負：確かな線が無いので、当たりの多い線でステップ'+step+'を狙う';
+    return step===5?'攻め：ステップ5で仕留める':'攻め：ステップ'+step+'を作って次へつなぐ';}
   // FUJIYAMA は「自球をゴールへ」「自球を前へ」「相手の得点線を消す」の3つで言う。
   if(game==='fujiyama'){const t=text||plan.planLabel||'';
     if(plan.escape||/脱出/.test(t))return '脱出：隠されているので、当てて逃げる';
@@ -31812,17 +31814,18 @@ function historyClone(value){
   try{return structuredClone(value);}catch(_){try{return JSON.parse(JSON.stringify(value));}catch(__){return undefined;}}
 }
 function shotReviewKind(plan){
+  // ふり返りに残す種類の言葉（見る人が読む言葉なので日本語）
   const kind=plan?.kind||'manual';
-  if(kind==='pot')return plan.cashThenLock?'POT → LOCK':'ATTACK';
-  if(kind==='break')return 'BREAK';
-  if(kind==='safety')return plan.cashThenLockFollowup?'LOCK STEP 2':'SAFETY';
-  if(kind==='pushout')return 'PUSH OUT';
-  if(kind==='intentional-foul')return 'TACTICAL FOUL';
-  if(kind==='rotation-nocall')return 'NO CALL';
+  if(kind==='pot')return plan.cashThenLock?'入れて守る':'攻め';
+  if(kind==='break')return 'ブレイク';
+  if(kind==='safety')return plan.cashThenLockFollowup?'入れて守る（2打目）':'セーフティ';
+  if(kind==='pushout')return 'プッシュアウト';
+  if(kind==='intentional-foul')return '作戦のファウル';
+  if(kind==='rotation-nocall')return 'ノーコール';
   if(kind.startsWith('fujiyama'))return 'FUJIYAMA';
-  if(kind.startsWith('kairun'))return 'KAIRUN';
-  if(plan?.escape)return plan.potId?'ESCAPE ATTACK':'ESCAPE';
-  return kind==='manual'?'PLAYER SHOT':kind.toUpperCase();
+  if(kind.startsWith('kairun'))return 'カイルン';
+  if(plan?.escape)return plan.potId?'脱出して入れる':'脱出';
+  return kind==='manual'?'あなたの一打':(typeof coachKindName==='function'?coachKindName(plan):kind);
 }
 function buildShotReview(fromAI=false,plan=null){
 // 選択理由に内部の判断ID（例 straight-pattern-transition-dedicated-physical-plan）が
@@ -32036,8 +32039,11 @@ function renderShotReviewDock(){
     routine=review.veteranRoutine,image=routine?.visualization?.imageBall,
     mental=routine?.status==='COMMITTED'?(' / 完成映像LOCK'+(image?' · IB '+image.map(n=>Number(n).toFixed(3)).join(','):'')+' · 構え後再計算なし'):'',
     metrics='方向 '+(Number(stroke.aim||0)*R2D).toFixed(1)+'° · '+Number(stroke.speed||0).toFixed(2)+'m/s · '+tip+mental;
-  if(title)title.textContent=prefix+' '+review.shotNo+' · '+review.actorName+' · '+review.kind+target;
-  if(decision){decision.textContent=review.decision||review.kind;decision.title=decision.textContent;}
+  // 保存された種類の言葉（英語の略語のこともある）は、見せる時に日本語へそろえる
+  const kindJa=k=>({BREAK:'ブレイク','OPENING / BREAK':'ブレイク',ESCAPE:'脱出','PUSH OUT':'プッシュアウト',POCKET:'入れ',ATTACK:'攻め',DEFENCE:'守り','LOCK SAFETY':'セーフティ',SAFETY:'セーフティ',
+    COMBINATION:'コンビ',BANK:'バンク',JUMP:'ジャンプ',KICK:'キック','MASSÉ':'マッセ','TACTICAL FOUL':'作戦のファウル','NO-CALL CONTROL':'ノーコール',KAIRUN:'カイルン',BUILD:'形づくり',COUNTER:'排除',TACTICAL:'作戦'}[String(k||'').trim()]||k);
+  if(title)title.textContent=prefix+' '+review.shotNo+' · '+review.actorName+' · '+kindJa(review.kind)+target;
+  if(decision){decision.textContent=String(review.decision||kindJa(review.kind)).replace('PUSH OUT TREE','プッシュアウトの読み');decision.title=decision.textContent;}
   if(reason){reason.textContent=(review.reason||'選択理由を保存')+' / '+metrics+(review.execution?' / '+review.execution:'');reason.title=reason.textContent;}
 }
 function updateHistoryButtons(){
@@ -32697,8 +32703,8 @@ function finishRack(winner, reason) {
   MATCH.rackOver=true; MATCH.aiBusy=false;
   if(S.rules){S.rules.won=winner===0;S.rules.lost=winner!==0;}
   const matchOver=pointGame ? MATCH.points[winner]>=MATCH.raceTo : MATCH.racks[winner]>=MATCH.raceTo;
-  const msg=(matchOver?'🏆 MATCH ':'🏁 RACK ')+MATCH.names[winner]+' WIN — '+reason;
-  adjudicationSideEffect('rack-presentation',()=>{hint(msg);addEventLog(reason,matchOver?'MATCH WIN':'RACK WIN');updateHUD();});
+  const msg=(matchOver?'🏆 試合 ':'🏁 ラック ')+MATCH.names[winner]+'の勝ち — '+reason;
+  adjudicationSideEffect('rack-presentation',()=>{hint(msg);addEventLog(reason,matchOver?'試合の勝ち':'ラックの勝ち');updateHUD();});
   if(isCompetitiveMode()&&!matchOver&&!pointGame)setTimeout(()=>{
     if(MATCH.rackOver)configureGame(currentGame,false);
   },MATCH.matchTempo==='fast'?950:1600);
@@ -32735,7 +32741,7 @@ function offerTournamentPushOutOption(shooter,onTake,onPass){
           reason=take?'現配置からの最善攻撃・特殊返しが返球後の相手攻撃を上回る':'返球しても相手の取り切り率が低く、現配置を自分で背負う必要がない';
         if(coachToken!==Coach.token)return;cancelCoach(true);MATCH.aiBusy=false;
         addEventLog('プッシュアウト選択 — 受ける側 '+Math.round(takeValue*100)+'% / 返した側の反撃 '
-          +Math.round((1-passValue)*100)+'% / '+reason+' / '+(tree?.physicalTrials||0)+'実走','PUSH OUT TREE');
+          +Math.round((1-passValue)*100)+'% / '+reason+' / '+(tree?.physicalTrials||0)+'実走','プッシュアウトの読み');
         take?onTake():onPass();
       }catch(err){
         console.error('Cooperative push-out response error',err);if(coachToken===Coach.token)cancelCoach(true);MATCH.aiBusy=false;
@@ -32870,13 +32876,13 @@ function resumeEightTurn(turn,message,{ballInHand=false,restricted=false}={}){
   clearAIWatchdog();MATCH.aiToken++;cancelCoach(true);MATCH.turn=turn;MATCH.aiBusy=false;
   if(S.rules){S.rules.turn=turn;S.rules.ballInHand=false;S.rules.ballInHandRestricted=false;}
   if(ballInHand)setBallInHand(true,restricted);
-  resetCall();addEventLog(message,'8-BALL OPTION');hint(message+(ballInHand?' — '+(restricted?'ヘッドライン内':'全面')+'で手球をドラッグ':''));
+  resetCall();addEventLog(message,'エイトの選択');hint(message+(ballInHand?' — '+(restricted?'ヘッドライン内':'全面')+'で手球をドラッグ':''));
   updateHUD();updateTargetRing();schedulePred(0);
   scheduleTurnController(180);
 }
 function startEightRebreak(turn,message){
   MATCH.turn=turn;configureGame('eight',false);MATCH.turn=turn;if(S.rules)S.rules.turn=turn;
-  updateHUD();addEventLog(message,'8-BALL REBREAK');hint(message+' — ヘッドライン内からブレイク');
+  updateHUD();addEventLog(message,'エイトの再ブレイク');hint(message+' — ヘッドライン内からブレイク');
   scheduleTurnController(180);
 }
 function resolveEightIllegalBreak(R,A){
@@ -33706,18 +33712,18 @@ function judgeKairunPro(R,A,ev) {
   if(!result.success){
     const need=stage===0?'黄＋赤':stage===1?'赤＋赤':'黄＋赤＋赤';
     const got=result.order.length?result.order.join('→'):'無接触';
-    return changeTurn('STEP '+[2,3,5][stage]+'失敗: 必要 '+need+' / 接触 '+got+spotMsg,false,false);
+    return changeTurn('ステップ'+[2,3,5][stage]+'失敗: 必要 '+need+' / 接触 '+got+spotMsg,false,false);
   }
   if(stage<2){
     R.kairunStage=stage+1;MATCH.fouls[shooter]=0;
-    const next=stage===0?'STEP 3「赤＋赤」へ。2つの赤を寄せて作る':'STEP 5「3球全部」へ。散らさず仕留める';
-    addEventLog('STEP '+[2,3][stage]+' 成功'+spotMsg,'BUILD');
+    const next=stage===0?'ステップ 3「赤＋赤」へ。2つの赤を寄せて作る':'ステップ 5「3球全部」へ。散らさず仕留める';
+    addEventLog('ステップ'+[2,3][stage]+' 成功'+spotMsg,'BUILD');
     return keepTurn('✓ '+next+spotMsg);
   }
   MATCH.points[shooter]++;R.kairunStage=0;MATCH.fouls[shooter]=0;
   addEventLog('2・3・5 完成 — 1点','POINT');
   if(MATCH.points[shooter]>=MATCH.raceTo)return finishRack(shooter,MATCH.raceTo+'点到達');
-  return keepTurn('✓ カイルン完成、1点。続けてSTEP 2「黄＋赤」から'+spotMsg);
+  return keepTurn('✓ カイルン完成、1点。続けてステップ 2「黄＋赤」から'+spotMsg);
 }
 
 /* @source scripts/07-match-ai.js */
@@ -33760,7 +33766,7 @@ const BALL_IN_HAND_DOCTRINES=Object.freeze({
   eight:{game:'eight',minimumWindow:3,objective:'グループ選択、問題球、保険球、8番へのキーボールを一体で設計'},
   rotation:{game:'rotation',minimumWindow:3,objective:'最小番号から15番までと、最終球後のキッチン内ブレイク形を逆算'},
   straight:{game:'straight',minimumWindow:3,objective:'問題球を解きつつキーボールとブレイクボールを保存'},
-  kairun:{game:'kairun',minimumWindow:3,objective:'初球位置からSTEP 2・3・5と次のSTEP 2までを作る'},
+  kairun:{game:'kairun',minimumWindow:3,objective:'初球位置からステップ 2・3・5と次のステップ 2までを作る'},
   fujiyama:{game:'fujiyama',minimumWindow:3,objective:'得点、継続、8番パス、脅威排除、相手の最善返しを同時比較'}
 });
 function ballInHandDisciplineDoctrine(game=S.rules?.game){
@@ -36838,8 +36844,8 @@ function planStraightOpeningBreakDeep(options={}){
     looseBalls:chosen.rackShape?.loose,rackShapeRms:chosen.rackShape?.rms,rackShapeMax:chosen.rackShape?.max,
     rackRetention:chosen.rackRetention,headRailDistance:chosen.headDistance,
     rackDisplacement:chosen.displacement,contactFullness:chosen.contactFullness,physicsVerified:true,
-    breakControl:'BACK CORNER THIN / 2 OBJECT RAILS / FOOT→LONG→HEAD SHORT RAIL / RACK RETENTION '+
-      (chosen.rackShape?Math.round(chosen.rackShape.max*1000)+'mm':'VERIFY'),
+    breakControl:'バックコーナー薄当て / 的球2個をクッションへ / 手球はフット→長→ヘッドの短クッション / ラックの崩れ '+
+      (chosen.rackShape?Math.round(chosen.rackShape.max*1000)+'mm':'確認中'),
     planLabel:'バックコーナー薄当て・後隅2球をクッションへ・ラック保持・キッチン短クッション帰着'};
 }
 
@@ -36920,7 +36926,7 @@ function planStraightOpeningBreak(options={}){
       rackShapeMax:live.rackShape?.max,rackRetention:live.rackRetention,headRailDistance:live.headDistance,
       rackDisplacement:live.displacement,contactFullness:live.contactFullness,
       physicsVerified:true,bookVerified:true,liveEnvironmentVerified:true,certifiedSimulation,certifiedStateKey:aiPhysicsStateKey(working),
-      breakControl:'BACK CORNER THIN / 2 OBJECT RAILS / FOOT→LONG→HEAD SHORT RAIL / RACK RETAINED / LIVE VERIFIED',
+      breakControl:'バックコーナー薄当て / 的球2個をクッションへ / 手球はフット→長→ヘッドの短クッション / ラックを崩さない / 実走で確認',
       planLabel:'バックコーナー薄当て・後隅2球をクッションへ・ラック保持・キッチン短クッション帰着'};
   }
   if(options.noDeep||deadline-performance.now()<450)return null;
@@ -36954,7 +36960,7 @@ function planStraightOpeningBreakAsync(options={},handlers={}){
           rackDisplacement:live.displacement,contactFullness:live.contactFullness,
           physicsVerified:true,bookVerified:true,liveEnvironmentVerified:true,cooperativeVerified:true,
           certifiedSimulation:sim,certifiedStateKey:aiPhysicsStateKey(working),
-          breakControl:'BACK CORNER THIN / 2 OBJECT RAILS / FOOT→LONG→HEAD SHORT RAIL / RACK RETAINED / COOPERATIVE LIVE VERIFIED',
+          breakControl:'バックコーナー薄当て / 的球2個をクッションへ / 手球はフット→長→ヘッドの短クッション / ラックを崩さない / 実走で確認',
           planLabel:'バックコーナー薄当て・後隅2球をクッションへ・ラック保持・キッチン短クッション帰着'});
       }});
   };
@@ -39908,7 +39914,7 @@ function quickKairunOpeningPlacement(balls=S.balls,options={}){
       directPlan={...center,kind:'kairun',robust,confidence:robust,positionRobust,slowOK:true,minArrivalSpeed:minArrival,
         liveFastCertified:true,physicsVerified:true,certifiedSimulation:centerSimulation,certifiedStateKey:aiPhysicsStateKey(working),
         kairunCuePlacement:[x,y],ballInHandPlacement:placement,ballInHandDoctrine:ballInHandDisciplineDoctrine('kairun'),
-        planLabel:'STEP 2 実測定石 — キッチン配置と黄→赤を5本の実球物理で確認'};
+        planLabel:'ステップ 2 実測定石 — キッチン配置と黄→赤を5本の実球物理で確認'};
     placement.directPlan=directPlan;candidates.push(placement);
   }
   candidates.sort((a,b)=>b.ballInHandWorldValue-a.ballInHandWorldValue||a.score-b.score);const best=candidates[0]||null;
@@ -40321,7 +40327,7 @@ function kairunMultiStepAudit(candidate,stage,beforeBalls,options={}){
         audit={},plans=kairunSearchVerifiedStage(node.working,nextStage,{fast,deadline:localDeadline,opening:false,audit,
           returnAll:true,limit:depth===futureSteps-1?2:beamWidth});
       searchAudits.push(audit);
-      for(const plan of plans){const stages=[...node.stages,{stage:nextStage,label:'STEP '+[2,3,5][nextStage],route:plan.route,
+      for(const plan of plans){const stages=[...node.stages,{stage:nextStage,label:'ステップ'+[2,3,5][nextStage],route:plan.route,
           order:(plan.order||[]).slice(),robust:plan.robust,shapeQuality:plan.shapeQuality,prm:{...plan.prm}}],
           qualities=[...node.qualities,plan.shapeQuality||0],robustness=[...node.robustness,plan.robust||0],
           sequenceCost=node.sequenceCost+(plan.score??0)+(1-(plan.continuationValue||0))*4;
@@ -40744,7 +40750,7 @@ async function kairunFutureAuditCooperative(candidate,stage,token,deadline,onPro
     if(exactFirst)for(const task of bookTasks.slice(0,6)){
       if(found.length||performance.now()>=phaseEnd)break;let nearMiss=null;const result=await kairunCooperativeEvaluate(working,task,nextStage,false,token,
         {maxT:14,dt:PH.DT,deadline:phaseEnd,onMiss:miss=>{nearMiss=miss;},
-          onProgress:p=>onProgress?.(p,'次のSTEP '+[2,3,5][nextStage]+'定石を1/600秒確認')});
+          onProgress:p=>onProgress?.(p,'次のステップ'+[2,3,5][nextStage]+'定石を1/600秒確認')});
       phaseTrace.exactTried++;if(token!==Coach.token)return candidate;if(result)found.push({...result,exactBookCertificate:true});
       // A future three-ball finish needs the same delivery vocabulary as the
       // current stroke. A full stopped trial that touches two balls is a
@@ -40766,7 +40772,7 @@ async function kairunFutureAuditCooperative(candidate,stage,token,deadline,onPro
     for(let i=0;i<tasks.length;i++){
       if(found.length||performance.now()>=phaseEnd||(performance.now()>=phaseEnd-90&&i>=14))break;
       const task=tasks[i],result=await kairunCooperativeEvaluate(working,task,nextStage,false,token,
-        {maxT:7,dt:1/120,deadline:phaseEnd,onProgress:p=>onProgress?.(p,'次のSTEP '+[2,3,5][nextStage]+'を実球確認')});
+        {maxT:7,dt:1/120,deadline:phaseEnd,onProgress:p=>onProgress?.(p,'次のステップ'+[2,3,5][nextStage]+'を実球確認')});
       phaseTrace.coarseTried++;
       if(token!==Coach.token)return candidate;if(result&&performance.now()<phaseEnd-45){
         // 粗い積分は探索位置の発見だけに使う。1/600秒で消えた接触線を
@@ -40778,7 +40784,7 @@ async function kairunFutureAuditCooperative(candidate,stage,token,deadline,onPro
     }
     if(!found.length&&!exactFirst)for(const task of bookTasks){
       if(performance.now()>=phaseEnd)break;const result=await kairunCooperativeEvaluate(working,task,nextStage,false,token,
-        {maxT:14,dt:PH.DT,deadline:phaseEnd,onProgress:p=>onProgress?.(p,'次のSTEP '+[2,3,5][nextStage]+'を1/600秒確認')});
+        {maxT:14,dt:PH.DT,deadline:phaseEnd,onProgress:p=>onProgress?.(p,'次のステップ'+[2,3,5][nextStage]+'を1/600秒確認')});
       phaseTrace.exactTried++;
       if(token!==Coach.token)return candidate;if(result)found.push({...result,exactBookCertificate:true});if(found.length>=1)break;
     }
@@ -40790,7 +40796,7 @@ async function kairunFutureAuditCooperative(candidate,stage,token,deadline,onPro
     if(best.physicsResolution!==PH.DT||!best.physicsSimulation?.stopped){phaseTrace.stop='unverified';break;}
     phaseTrace.best={first:best.first,order:(best.order||[]).slice(),offset:best.thicknessOffset,role:best.bookRole,
       speed:best.prm?.speed,aim:best.prm?.aim,tipY:best.prm?.tipY,shape:best.shapeQuality};
-    stages.push({stage:nextStage,label:'STEP '+[2,3,5][nextStage],route:best.route,order:(best.order||[]).slice(),
+    stages.push({stage:nextStage,label:'ステップ'+[2,3,5][nextStage],route:best.route,order:(best.order||[]).slice(),
       robust:null,toleranceVerified:false,verifiedTrials:1,physicsResolution:PH.DT,shapeQuality:best.shapeQuality,prm:{...best.prm}});
     rememberKairunContinuationSeed(working,nextStage,best);
     qualities.push(best.shapeQuality||0);working=best.final.map(cloneBall);nextStage=nextStage===2?0:nextStage+1;
@@ -40811,7 +40817,7 @@ async function planKairunTurnCooperative(balls=S.balls,options={}){
   if(opening&&S.rules?.ballInHand){const candidates=[],openingStates=kairunOpeningCooperativeStates(balls);
     trace.openingStateCount=openingStates.length;trace.openingStates=openingStates.map(s=>({x:s.x,y:s.y,sign:s.sign,
       speed:s.task.prm.speed,aim:s.task.prm.aim,tipX:s.task.prm.tipX,tipY:s.task.prm.tipY}));trace.openingTrials=[];
-    aiTelemetryPhase(2,'カイルン初球 — キッチン位置・黄→赤・次STEPを比較',2);
+    aiTelemetryPhase(2,'カイルン初球 — キッチン位置・黄→赤・次ステップを比較',2);
     for(const state of openingStates){
       if(!alive()||expired(720))break;let ok=0,attempted=0,center=null,slowOK=false,shapeOK=0,minArrival=Infinity;
       // Compare a live centre delivery and its 10%-slow boundary first.  A
@@ -40838,7 +40844,7 @@ async function planKairunTurnCooperative(balls=S.balls,options={}){
           physicsVerified:true,liveEnvironmentVerified:true,liveFastCertified:true,responsiveCertificate:true,
           certifiedSimulation:center.physicsSimulation,certifiedStateKey:aiPhysicsStateKey(state.working),
           ballInHandPlacement:placement,kairunCuePlacement:[state.x,state.y],
-          ballInHandDoctrine:ballInHandDisciplineDoctrine('kairun'),planLabel:'STEP 2 — キッチン位置・黄→赤・次の赤2球への向きを実球確認'};
+          ballInHandDoctrine:ballInHandDisciplineDoctrine('kairun'),planLabel:'ステップ2 — キッチン位置・黄→赤・次の赤2球への向きを実球確認'};
       candidates.push(plan);aiTelemetryProgress(1,1);
     }
     if(!candidates.length)return [];candidates.sort((a,b)=>kairunStyleSortScore(a)-kairunStyleSortScore(b));
@@ -40848,13 +40854,13 @@ async function planKairunTurnCooperative(balls=S.balls,options={}){
       if(!alive()||expired(260))break;const slots=Math.max(1,candidates.length-i),share=Math.max(620,(deadline-performance.now()-180)/slots),
         localDeadline=Math.min(deadline,performance.now()+Math.min(1650,share)),candidate=candidates[i],
         checked=await kairunFutureAuditCooperative(candidate,stage,token,localDeadline,
-          p=>options.onProgress?.(.58+(.40*(i+p))/Math.max(1,candidates.length),'左右のSTEP 3→5を比較'),trace);
+          p=>options.onProgress?.(.58+(.40*(i+p))/Math.max(1,candidates.length),'左右のステップ3→5を比較'),trace);
       audited.push(checked);if(checked.verifiedFutureSteps>=2)break;
     }
     if(!audited.length)audited.push(...candidates);audited.sort((a,b)=>(b.verifiedFutureSteps||0)-(a.verifiedFutureSteps||0)||
       (b.cycleValue||0)-(a.cycleValue||0)||kairunStyleSortScore(a)-kairunStyleSortScore(b));const winner=audited[0];let best=winner;
     best={...best,cooperativeSearch:true,analysisMs:performance.now()-started,
-      planLabel:best.planLabel+(best.verifiedFutureSteps?'／次'+best.verifiedFutureSteps+' STEP実走':'')};
+      planLabel:best.planLabel+(best.verifiedFutureSteps?'／次'+best.verifiedFutureSteps+' ステップ実走':'')};
     options.onProgress?.(1,'カイルン初球を確定');trace.elapsed=performance.now()-started;trace.result={kind:best.kind,robust:best.robust,future:best.verifiedFutureSteps||0};
     // `best` は監査結果を複製したオブジェクトなので、参照比較では元候補を
     // 除外できない。同じキッチン位置・同じ線を別候補として二重返却しない。
@@ -40976,7 +40982,7 @@ async function planKairunTurnCooperative(balls=S.balls,options={}){
     const localDeadline=leaves[i].continuationRecall?deadline-400:
       Math.min(deadline-400,performance.now()+(deadline-performance.now()-400)/(leaves.length-i));
     compared.push(await kairunFutureAuditCooperative(leaves[i],stage,token,localDeadline,
-      p=>options.onProgress?.(.62+p*.14,'停止後の配置から次STEPを比較'),trace));
+      p=>options.onProgress?.(.62+p*.14,'停止後の配置から次ステップを比較'),trace));
   }
   if(compared.length){compared.sort((a,b)=>(b.verifiedFutureSteps||0)-(a.verifiedFutureSteps||0)||
     Number(!!b.continuationRecall)-Number(!!a.continuationRecall)||kairunStyleSortScore(a)-kairunStyleSortScore(b));
@@ -41007,9 +41013,9 @@ async function planKairunTurnCooperative(balls=S.balls,options={}){
   }
   const robust=attempted>1?ok/attempted:null;best={...best,kind:'kairun',robust,confidence:attempted===1?.5:robust,slowOK,minArrivalSpeed:minArrival,
     cooperativeSearch:true,toleranceVerified:attempted>1,successfulTrials:ok,verifiedTrials:attempted,analysisMs:performance.now()-started,
-    planLabel:([2,3,5][stage]===5?'仕留め':'作り')+'・'+kairunRouteName(best.route,best.cushions)+' — 接触余力と次STEPの向きを監査'};
+    planLabel:([2,3,5][stage]===5?'仕留め':'作り')+'・'+kairunRouteName(best.route,best.cushions)+' — 接触余力と次ステップの向きを監査'};
   trace.phases.push({phase:'current-robustness',attempted,ok,elapsed:performance.now()-started,remaining:deadline-performance.now()});
-  if(!best.verifiedFutureSteps&&!expired(350))best=await kairunFutureAuditCooperative(best,stage,token,deadline,p=>options.onProgress?.(.72+p*.26,'次の2 STEPを実走'),trace);
+  if(!best.verifiedFutureSteps&&!expired(350))best=await kairunFutureAuditCooperative(best,stage,token,deadline,p=>options.onProgress?.(.72+p*.26,'次の2 ステップを実走'),trace);
   if(best.physicsSimulation)best={...best,physicsVerified:true,liveEnvironmentVerified:true,liveFastCertified:true,responsiveCertificate:true,
     certifiedSimulation:best.physicsSimulation,certifiedStateKey:aiPhysicsStateKey(working)};
   delete best._cooperativeTask;delete best.physicsSimulation;options.onProgress?.(1,'カイルン最善線を確定');trace.elapsed=performance.now()-started;
@@ -50237,7 +50243,7 @@ function launchCooperativeAIRecovery(token,actor,reason='deadline'){aiAuditTrace
     onProgress:(p,label)=>{AI_SEARCH_TELEMETRY.phase=label||'FUJIYAMAの得点・排除・育成を協調再監査';updateAIThinking();}})
       .then(plans=>finish(plans?.[0]||null)).catch(()=>finish(null));
   else if(game==='kairun')planKairunTurnCooperative(S.balls,{token:coachToken,stage:S.rules?.kairunStage||0,
-    opening:!!S.rules?.opening,deadline,onProgress:(p,label)=>{AI_SEARCH_TELEMETRY.phase=label||'カイルンの接触順と次STEPを協調再監査';updateAIThinking();}})
+    opening:!!S.rules?.opening,deadline,onProgress:(p,label)=>{AI_SEARCH_TELEMETRY.phase=label||'カイルンの接触順と次ステップを協調再監査';updateAIThinking();}})
       .then(plans=>finish(plans?.[0]||null)).catch(()=>finish(null));
   else buildLiveAIBaselineCooperative({token:coachToken,deadline,
     onProgress:(p,label)=>{AI_SEARCH_TELEMETRY.phase=label||'攻撃線を協調再監査';updateAIThinking();}}).then(finish).catch(()=>finish(null));
@@ -51075,14 +51081,12 @@ function executeAIPlan(plan,token,recovered=false,actor=MATCH.turn){
     $('spd').value=S.speed;$('elv').value=S.elev;$('pv').value=Math.round(S.pivot*100);uiOuts();drawPad();
     const aiWin=plan.winProb??tournamentCandidateWin(plan,aiRole),confidence=gradeAwareRobust(plan,aiRole,{display:true});
     if(plan.kind==='break')MATCH.aiDecision=plan.fixedRetainedBreak?'停止位置を固定 — 物理確認済みの①先当たりブレイク':currentGame==='fujiyama'?(plan.fujiyamaPlan||'8番から次の自球へつなぐ初球'):
-      currentGame==='straight'?'14-1 OPENING SAFETY — '+(plan.planLabel||'バックコーナー薄当て')+' / '+(plan.breakControl||'手球＋的球2個のクッションを検証'):
-      (plan.breakLabel||'可変コントロールブレイク')+' — '+(plan.breakRackReadLabel||plan.breakProfile?.rackRead?.label||'ラック実測')+
-      ' / 適合'+Math.round((plan.breakRackReadFit??plan.breakProfile?.rackReadFit??.5)*100)+'% / ヘッドライン内 '+
-      (plan.breakCuePlacement?('x '+plan.breakCuePlacement[0].toFixed(2)+' / y '+plan.breakCuePlacement[1].toFixed(2)):'最適位置')+
-      (plan.breakThreePointMode&&plan.breakThreePointMode!=='off'?' / 3PT '+(plan.breakThreePointScore??plan.breakCount??0)+'/3':'')+
-      ' / 展開'+(plan.moved??0)+'球・大展開'+(plan.decisiveMoved??0)+'球・総移動'+(plan.spread??0).toFixed(2)+'m'+
-      '・強度'+Math.round((plan.breakActivityGrade??0)*100)+'%';
-    else if(plan.kind==='fujiyama-bs')MATCH.aiDecision='FUJIYAMA BS '+plan.bsRails+'クッション / '+plan.bsPoints+'点を狙う';
+      currentGame==='straight'?'14-1 オープニングセーフティ — '+(plan.planLabel||'バックコーナー薄当て')+' / '+(plan.breakControl||'手球＋的球2個のクッションを検証'):
+      // 見る人向けは短く：どこから・どう割るか・どれだけ散るか（座標や内部の評価名は出さない）
+      (plan.breakLabel||'コントロールブレイク')+' — 手球は'+(plan.breakCuePlacement?(Math.abs(plan.breakCuePlacement[1])<.15?'中央':'サイド寄り'):'一番良い位置')+'から'+
+      (plan.breakThreePointMode&&plan.breakThreePointMode!=='off'?' / 3ポイント '+(plan.breakThreePointScore??plan.breakCount??0)+'/3':'')+
+      ' / '+(plan.moved??0)+'球が散る見込み・ラックの読み'+Math.round((plan.breakRackReadFit??plan.breakProfile?.rackReadFit??.5)*100)+'%';
+    else if(plan.kind==='fujiyama-bs')MATCH.aiDecision='FUJIYAMA 決定戦 '+plan.bsRails+'クッション / '+plan.bsPoints+'点を狙う';
     else if(plan.kind==='fujiyama-score')MATCH.aiDecision='FUJIYAMA 自球'+(plan.goalIds||[plan.potId]).filter(Boolean).join('・')+'番を有効ゴールへ / '+(plan.easyScore?'簡単な得点を最優先 / ':'')+(plan.nextGoalVerified?'次の'+plan.nextGoalId+'番への二打を確認':plan.winningShot?'決め球':'手番継続');
     else if(plan.kind==='fujiyama-pass-goal')MATCH.aiDecision='FUJIYAMA 8番経由で自球'+(plan.goalIds||[plan.potId]).filter(Boolean).join('・')+'番を有効ゴールへ / 次打は自球';
     else if(plan.kind==='fujiyama-eight'||plan.kind==='fujiyama-eight-spin')MATCH.aiDecision='FUJIYAMA '+(plan.kind==='fujiyama-eight-spin'?'捻りで':'')+'8番イン → センター復帰 / 次打は自球';
@@ -51100,7 +51104,7 @@ function executeAIPlan(plan,token,recovered=false,actor=MATCH.turn){
     else if(plan.kind==='fujiyama-eight-safety')MATCH.aiDecision='FUJIYAMA '+fujiyamaPhaseLabel(plan.phase)+' 8番を入れずに'+Math.round((plan.targetTravel||0)*100)+'cm動かす / '+fujiyamaPurposeText(plan);
     else if(plan.kind==='fujiyama-long-bank')MATCH.aiDecision='FUJIYAMA序盤 '+plan.targetId+'番を長クッションのロング・コーナーバンク / 成功'+Math.round(confidence*100)+'%';
     else if(plan.kind==='fujiyama-reverse-follow-bank')MATCH.aiDecision='FUJIYAMA '+plan.targetId+'番を逆押しの捻りで手前コーナーへ逆バンク / 成功'+Math.round(confidence*100)+'%';
-    else if(plan.kind==='pushout')MATCH.aiDecision='PUSH OUT TREE — 受ける側'+Math.round((plan.takeValue||0)*100)+'% / 返球後こちら'+
+    else if(plan.kind==='pushout')MATCH.aiDecision='プッシュアウトの読み — 受ける側'+Math.round((plan.takeValue||0)*100)+'% / 返球後こちら'+
       Math.round((plan.returnValue||0)*100)+'% / 最悪側でも'+Math.round((plan.worstCaseValue||0)*100)+'% / '+(plan.branchTrials||0)+'実走';
     else if(plan.kind==='pot'&&plan.championBreakContinuationRecall)MATCH.aiDecision='BREAK CONTINUATION STEP '+
       plan.championBreakContinuationIndex+' — '+(plan.ball||plan.tid)+'番をブレイク前から実球接続 / 停止配置一致・即時再現 / 成功'+
@@ -51116,16 +51120,16 @@ function executeAIPlan(plan,token,recovered=false,actor=MATCH.turn){
       ' / 経験形＋少数実球監査 '+Math.round(confidence*100)+'% / '+Math.round(plan.professionalReadMs||0)+'msで配置・入れ・次球側を確定';
     else if(plan.kind==='pot'&&plan.scoreFirst)MATCH.aiDecision='SCORE FIRST '+(routeLabel(plan)||(plan.ball||plan.tid)+'番')+
       ' / 現在球の入れ'+Math.round(confidence*100)+'%を優先 / 停止配置から攻撃継続または完全ロックを再評価';
-    else if(plan.kind==='pot'&&currentGame==='straight')MATCH.aiDecision='14-1 PATTERN '+(routeLabel(plan)||(plan.ball||plan.tid)+'番')+' / 成功'+Math.round(confidence*100)+'% / '+tournamentVision(plan);
+    else if(plan.kind==='pot'&&currentGame==='straight')MATCH.aiDecision='14-1 取り出し '+(routeLabel(plan)||(plan.ball||plan.tid)+'番')+' / 成功'+Math.round(confidence*100)+'% / '+tournamentVision(plan);
     else if(plan.kind==='pot')MATCH.aiDecision='ATTACK '+(routeLabel(plan)||(plan.ball||plan.tid)+'番から取り切り')+' / 入れ'+Math.round(confidence*100)+'%・取り切り見込み'+Math.round(Math.max(0,aiWin)*100)+'% / '+tournamentVision(plan);
     else if(plan.kind==='attack-attempt')MATCH.aiDecision='ATTACK TRY '+(plan.attemptLabel||'低確率の勝負球')+' / 成功'+Math.round(confidence*100)+'% — 守備だけに限定せず入れを狙う';
-    else if(plan.kind==='kairun')MATCH.aiDecision='STEP '+[2,3,5][S.rules.kairunStage||0]+' '+plan.planLabel+
+    else if(plan.kind==='kairun')MATCH.aiDecision='ステップ'+[2,3,5][S.rules.kairunStage||0]+' '+plan.planLabel+
       (plan.verifiedTrials>0?' / 実走'+plan.successfulTrials+'/'+plan.verifiedTrials+'条件成立':' / 中心線の成立を確認')+
       (plan.slowOK?' / 速度−'+((1-kairunSlowFactor(S.rules.kairunStage||0))*100).toFixed(1)+'%も成立':'')+
-      ((plan.verifiedFutureSteps||0)>0?' / 続く'+plan.verifiedFutureSteps+' STEP実走／許容幅は別検証':' / 次STEPの実走証明なし')+
+      ((plan.verifiedFutureSteps||0)>0?' / 続く'+plan.verifiedFutureSteps+' ステップ実走／許容幅は別検証':' / 次ステップの実走証明なし')+
       (plan.continuationRecall?(plan.bookRole==='STEP read while balls rolled'?
         ' / 前打の球が転がる間に読んだ線を、停止後の実配置で1/600秒再確認して採用':' / 予定線を現在配置で再確認して継続'):'');
-    else if(plan.kind==='kairun-attempt')MATCH.aiDecision=(plan.defensiveIntent?'Kairun TWO-WAY — '+(plan.safetyMotive||'得点線なしのため相手の初球を難しくする')+' / ':'NEVER GIVE UP ')+
+    else if(plan.kind==='kairun-attempt')MATCH.aiDecision=(plan.defensiveIntent?'カイルン 攻守両用 — '+(plan.safetyMotive||'得点線なしのため相手の初球を難しくする')+' / ':'諦めない ')+
       (plan.planLabel||'最大接触ライン')+(plan.defensiveIntent?' / 主導権回収 '+Math.round((plan.initiativeGain||0)*100)+'%':'');
     else if(plan.kind==='rotation-nocall')MATCH.aiDecision='ノーコールで'+plan.noCallIds.join('・')+'番を入れ、'+rotationNoCallModeText(plan.noCallRule)+' / 相手脅威'+Math.round(plan.replyThreat*100)+'%';
     else if(plan.kind==='intentional-foul')MATCH.aiDecision='戦術的ファウルで難球化 / 相手フリーボール後の取り切り脅威'+Math.round(plan.replyThreat*100)+'%';
@@ -51135,10 +51139,10 @@ function executeAIPlan(plan,token,recovered=false,actor=MATCH.turn){
     else if(plan.escape)MATCH.aiDecision=((plan.cushionsBefore||0)>0&&Number.isFinite(plan.replyThreat)&&plan.replyThreat<=.35&&!plan.potId
       ?plan.cushionsBefore+'クッションのキック・セーフティ（相手の返し '+Math.round(plan.replyThreat*100)+'%）'
       :plan.developmentControl?developmentDecisionLabel(plan):'クッション・厚みを使って合法球へ')+' / 狙い '+(plan.targetId??plan.ball)+'番';
-    else if(plan.kind==='safety'&&plan.cashThenLockFollowup)MATCH.aiDecision='POT→LOCK STEP 2 — 前打で得点済み / 現配置で再監査した封鎖を実行 / 相手直接球'+
+    else if(plan.kind==='safety'&&plan.cashThenLockFollowup)MATCH.aiDecision='POT→LOCK ステップ2 — 前打で得点済み / 現配置で再監査した封鎖を実行 / 相手直接球'+
       Math.round((plan.bestPotProb||0)*100)+'%・最善返信'+Math.round((plan.replyThreat||0)*100)+'%';
     else if(plan.kind==='safety')MATCH.aiDecision=currentGame==='straight'
-      ?'14-1 '+(plan.safetyMotive||'RACK CONTROL')+' / 薄いエッジでラック移動'+Math.round((plan.rackDisplacement||0)*100)+'cm・飛び出し'+(plan.rackEscaped||0)+'球 / 相手最善'+Math.round((plan.replyThreat||0)*100)+'% / 再現'+Math.round((plan.lockRobust??confidence)*100)+'%'
+      ?'14-1 '+(plan.safetyMotive||'ラックの制御')+' / 薄いエッジでラック移動'+Math.round((plan.rackDisplacement||0)*100)+'cm・飛び出し'+(plan.rackEscaped||0)+'球 / 相手最善'+Math.round((plan.replyThreat||0)*100)+'% / 再現'+Math.round((plan.lockRobust??confidence)*100)+'%'
       :(plan.callMode||'LOCK SAFETY')+' / '+(plan.safetyMotive||'主導権奪取')+' / 最強返し '+(plan.replyFamily||'なし')+' '+Math.round((plan.replyPotRobust||0)*100)+'%・最善返信'+Math.round((plan.replyThreat||0)*100)+'% / 精度'+Math.round((plan.safetyPrecision||0)*100)+'%・主導権増分'+Math.round((plan.initiativeGain||0)*100)+'%・ラック勝率'+Math.round(Math.max(0,aiWin)*100)+'%';
     else MATCH.aiDecision=coachKindName(plan)+' / 成功'+Math.round(confidence*100)+'%・ラック勝率'+Math.round(Math.max(0,aiWin)*100)+'%';
     if(plan.ballInHandPlacement)MATCH.aiDecision='フリーボール最適配置 → '+MATCH.aiDecision;
@@ -51160,7 +51164,7 @@ function executeAIPlan(plan,token,recovered=false,actor=MATCH.turn){
     MATCH.aiIntent=aiIntentLine(plan,currentGame,MATCH.aiDecision);if(MATCH.aiIntent)MATCH.aiDecision='【'+MATCH.aiIntent+'】 '+MATCH.aiDecision;
     MATCH.aiDecision+=' / 熟考 '+(Math.max(plan.analysisMs||0,thinkWall)/1000).toFixed(1)+'秒 / 最終物理監査'+(plan.commitVerified?'合格':'再確認');
     const profile=aiStyleProfile(actor);
-    if(MATCH.mode==='spectator')MATCH.aiDecision=MATCH.aiDecision+' / '+(currentGame==='kairun'?'接触順と、停止後の次STEPを比較':profile.intent);
+    if(MATCH.mode==='spectator')MATCH.aiDecision=MATCH.aiDecision+' / '+(currentGame==='kairun'?'接触順と、停止後の次ステップを比較':profile.intent);
     addEventLog(MATCH.aiDecision,MATCH.mode==='spectator'?profile.tag:'AI');$('advMsg').textContent=MATCH.names[actor]+' — '+MATCH.aiDecision;
     showAIShotTelemetry(plan,actor);finishAIThinking('狙いを決めてショットへ');
     MATCH.aiBusy=true;showAIPlannedLine(plan,token,actor);
@@ -51275,7 +51279,7 @@ window.addEventListener('resize',()=>{if($('aiThinkingPanel')?.classList.contain
 function showAIThinking(actor,budget,token){const panel=$('aiThinkingPanel');if(!panel)return;clearInterval(aiThinkTimer);clearTimeout(aiThinkAutoCut);aiThinkStarted=performance.now();aiThinkBudget=Math.max(1,budget);aiThinkToken=token;aiTelemetryReset(token);
   Object.assign(AI_RUNTIME_CONTROL,{autoCutIssued:false,quickReason:'',lastProgressSignature:'',lastProgressAt:aiThinkStarted});
   $('btnAIQuick').disabled=false;$('btnAIQuick').textContent='現在候補で即決';$('btnAIStop').textContent=MATCH.mode==='spectator'?'一時停止':'中断';
-  $('aiThinkActor').textContent=(MATCH.names[actor]||'AI')+' · THINKING';placeAIThinkingPanel();panel.classList.add('show');panel.setAttribute('aria-hidden','false');updateAIThinking();aiThinkTimer=setInterval(updateAIThinking,120);
+  $('aiThinkActor').textContent=(MATCH.names[actor]||'AI')+' · 考え中';placeAIThinkingPanel();panel.classList.add('show');panel.setAttribute('aria-hidden','false');updateAIThinking();aiThinkTimer=setInterval(updateAIThinking,120);
   const autoCut=Math.max(650,budget*aiAutoCutFraction());aiThinkAutoCut=setTimeout(()=>{if(token===MATCH.aiToken&&MATCH.aiBusy)requestAIQuickDecision('deadline');},autoCut);
 }
 function updateAIThinking(){const panel=$('aiThinkingPanel');if(!panel||!panel.classList.contains('show'))return;const now=performance.now(),elapsed=now-aiThinkStarted,t=AI_SEARCH_TELEMETRY,
@@ -51288,7 +51292,7 @@ function updateAIThinking(){const panel=$('aiThinkingPanel');if(!panel||!panel.c
   if(stalled&&requestAIQuickDecision('stall'))return;
   $('aiThinkElapsed').textContent=(elapsed/1000).toFixed(1)+' / '+(aiThinkBudget/1000).toFixed(1)+'秒';$('aiThinkFill').style.width=(p*100).toFixed(1)+'%';$('aiThinkPhase').textContent=t.phase||AI_THINK_PHASES[0];
   $('aiThinkCount').textContent='';}
-function finishAIThinking(label='ショット確定'){clearInterval(aiThinkTimer);clearTimeout(aiThinkAutoCut);aiThinkTimer=null;aiThinkAutoCut=null;const panel=$('aiThinkingPanel'),finishedToken=aiThinkToken;if(!panel)return;$('aiThinkFill').style.width='100%';$('aiThinkElapsed').textContent=((performance.now()-aiThinkStarted)/1000).toFixed(1)+'秒';$('aiThinkActor').textContent=(MATCH.names[MATCH.turn]||'AI')+' · READY';$('aiThinkCount').textContent='';$('aiThinkPhase').textContent=label;setTimeout(()=>{if(aiThinkToken!==finishedToken)return;panel.classList.remove('show');panel.setAttribute('aria-hidden','true');},90);}
+function finishAIThinking(label='ショット確定'){clearInterval(aiThinkTimer);clearTimeout(aiThinkAutoCut);aiThinkTimer=null;aiThinkAutoCut=null;const panel=$('aiThinkingPanel'),finishedToken=aiThinkToken;if(!panel)return;$('aiThinkFill').style.width='100%';$('aiThinkElapsed').textContent=((performance.now()-aiThinkStarted)/1000).toFixed(1)+'秒';$('aiThinkActor').textContent=(MATCH.names[MATCH.turn]||'AI')+' · 決定';$('aiThinkCount').textContent='';$('aiThinkPhase').textContent=label;setTimeout(()=>{if(aiThinkToken!==finishedToken)return;panel.classList.remove('show');panel.setAttribute('aria-hidden','true');},90);}
 $('btnAIQuick')?.addEventListener('click',()=>requestAIQuickDecision('manual'));
 $('btnAIStop')?.addEventListener('click',()=>{if(MATCH.mode==='spectator'&&MATCH.spectatorPaused)resumeAIPlanning();else cancelAIPlanning(MATCH.mode==='spectator'?'AI観戦を一時停止':'AI思考を中断',true);});
 
@@ -54859,7 +54863,7 @@ function planStraightContinuationBreak(options={}){
       pattern:pat,route:[breakId,m.nextId,...(pat.route||[])].filter((id,i,a)=>id&&a.indexOf(id)===i),runoutProb:clamp01(m.nextProb*(.58+.42*pat.completion)),
       rackEV:clamp01(m.quality*.66+robust*.22+m.nextProb*.12),twoWay:.20,replyRisk:.80,score,
       straightBreakMetrics:m,rackSpread:m.spread,rackMoved:m.moved,rackDeveloped:m.developed,rackEscaped:m.escaped,
-      clusterReduction:m.clusterReduction,openBalls:m.openBalls,breakControl:'B'+breakId+' IN / RACK '+m.developed+' DEVELOPED / OPEN '+m.openBalls+' / NEXT '+Math.round(m.nextProb*100)+'%',
+      clusterReduction:m.clusterReduction,openBalls:m.openBalls,breakControl:'ブレイクボール'+breakId+'番を入れる / ラック'+m.developed+'球が開く / 空き'+m.openBalls+'球'+' / 次球'+Math.round(m.nextProb*100)+'%',
       planLabel:'ブレイクボールを入れ、14球クラスターを実際に崩して次球へ'});
   }
   // A dense 14-ball rack is one of the most expensive exact simulations in the
@@ -54885,8 +54889,8 @@ function planStraightContinuationBreak(options={}){
         runoutProb:clamp01(m.nextProb*(.58+.42*pat.completion)),rackEV:clamp01(m.quality*.70+robust*.18+m.nextProb*.12),
         twoWay:.20,replyRisk:.80,score:seed.score+(1-robust)*2.2,straightBreakMetrics:m,rackSpread:m.spread,
         rackMoved:m.moved,rackDeveloped:m.developed,rackEscaped:m.escaped,clusterReduction:m.clusterReduction,
-        openBalls:m.openBalls,breakControl:'B'+breakId+' IN / RACK '+m.developed+' DEVELOPED / OPEN '+m.openBalls+
-          ' / NEXT '+Math.round(m.nextProb*100)+'%',planLabel:'実測認定 — ブレイクボールを入れ、ラックを崩して次球へ'});}}
+        openBalls:m.openBalls,breakControl:'ブレイクボール'+breakId+'番を入れる / ラック'+m.developed+'球が開く / 空き'+m.openBalls+'球'+
+          ' / 次球'+Math.round(m.nextProb*100)+'%',planLabel:'実測認定 — ブレイクボールを入れ、ラックを崩して次球へ'});}}
   return verified.sort((a,b)=>a.score-b.score||b.robust-a.robust||b.runoutProb-a.runoutProb)[0]||null;
 }
 async function planStraightContinuationBreakCooperative(options={}){
@@ -55108,7 +55112,7 @@ async function planStraightContinuationBreakCooperative(options={}){
     runoutProb:clamp01(m.nextProb*(.58+.42*pat.completion)),rackEV:clamp01(m.quality*.66+robust*.22+m.nextProb*.12),
     twoWay:.20,replyRisk:.80,score,straightBreakMetrics:m,rackSpread:m.spread,rackMoved:m.moved,rackDeveloped:m.developed,
     rackEscaped:m.escaped,clusterReduction:m.clusterReduction,openBalls:m.openBalls,
-    breakControl:'B'+breakId+' IN / RACK '+m.developed+' DEVELOPED / OPEN '+m.openBalls+' / NEXT '+Math.round(m.nextProb*100)+'%',
+    breakControl:'ブレイクボール'+breakId+'番を入れる / ラック'+m.developed+'球が開く / 空き'+m.openBalls+'球'+' / 次球'+Math.round(m.nextProb*100)+'%',
     planLabel:'実球監査 — ブレイクボールを入れ、14球ラックを崩して次球へ',cooperativeSearch:true,
     analysisMs:performance.now()-started};
 }
@@ -57535,7 +57539,7 @@ function scheduleCoachAfterCueMove(wasRequested=false,delay=80){
 function scheduleAutoCoach(delay=140){
   if(MATCH.autoCoachTimer)clearTimeout(MATCH.autoCoachTimer);
   if(S.rules?.ballInHand&&MATCH.turn===0){MATCH.aiBusy=false;S.mode='idle';updateHUD();
-    hint('BALL IN HAND — 手球をドラッグして即ショット可能。コーチは操作を止めず短時間で候補を出します');}
+    hint('フリーボール — 手球をドラッグして即ショット可能。コーチは操作を止めず短時間で候補を出します');}
   MATCH.autoCoachTimer=setTimeout(()=>{
     MATCH.autoCoachTimer=null;
     if(MATCH.mode==='match'&&MATCH.coachMode==='quick'&&!aiControlsTurn()&&coachAvailable())
@@ -57694,7 +57698,7 @@ function coachKairunThink(options={}) {
     remaining=Coach.deadline?Math.max(360,Coach.deadline-performance.now()):1800,
     cooperativeResolved=Coach.forAI&&options._cooperativeKairunResolved===true;
   if(Coach.forAI&&!cooperativeResolved){const token=Coach.token;Coach.disciplineSearchToken=token;Coach.busy=true;updateCoachButton();
-    $('advMsg').innerHTML='🎓 カイルン — 現在のSTEP、到達余力、次の2 STEPを分割物理で解析中…';
+    $('advMsg').innerHTML='🎓 カイルン — 現在のステップ、到達余力、次の2 ステップを分割物理で解析中…';
     planKairunTurnCooperative(S.balls,{token,stage,opening,deadline:Coach.deadline,
       onProgress:(p,label)=>{if(token!==Coach.token)return;aiTelemetryPhase(Math.min(4,Math.max(1,AI_SEARCH_TELEMETRY.phaseIndex)),label||'カイルン実球解析');
         if($('advMsg'))$('advMsg').innerHTML='🎓 '+(label||'接触順と次の作りを解析中')+'… '+Math.round(p*100)+'%';}})
@@ -57706,8 +57710,8 @@ function coachKairunThink(options={}) {
     Coach.recs=recs.slice(0,3);Coach.ballInHandPlacement=best.ballInHandPlacement||null;Coach.ctx={targetId:best.first||1,
       kind:best.kind||'kairun',decision:best.kind==='kairun-attempt'?'kairun-two-way':'kairun-cycle',stage,
       reason:best.kind==='kairun-attempt'?'得点線は未確定。実走した接触と停止配置から選択':
-        (best.verifiedFutureSteps||0)>0?'現在の成立と、次の'+best.verifiedFutureSteps+' STEPの中心入力を実球で確認。許容幅は未確認':
-        '現在の接触成立を確認。次STEPの成立は未確定',ballInHandPlacement:best.ballInHandPlacement||null,
+        (best.verifiedFutureSteps||0)>0?'現在の成立と、次の'+best.verifiedFutureSteps+' ステップの中心入力を実球で確認。許容幅は未確認':
+        '現在の接触成立を確認。次ステップの成立は未確定',ballInHandPlacement:best.ballInHandPlacement||null,
       risk:{scratchTotal:0,scratchRej:{}}};Coach.active=true;presentCoach(0);return;}
   const placement=Coach.forAI&&opening&&S.rules?.ballInHand?(quickKairunOpeningPlacement(S.balls,{fast:true})||findKairunBallInHandPlacement(S.balls,{fast:coachReducedSearch(),
       // The exact opening book is certified center/slow/aim-side immediately;
@@ -57720,20 +57724,20 @@ function coachKairunThink(options={}) {
     kairunCuePlacement:[placement.x,placement.y],ballInHandDoctrine:ballInHandDisciplineDoctrine('kairun')}:r;
   if(Coach.forAI&&placement?.verified&&placement.directPlan?.success){
     const plan=attach({...placement.directPlan,minimumWindowIds:[2,3,5],cycleIntent:'STEP 2→STEP 3→STEP 5',
-      planLabel:'STEP 2 実測定石 — 黄→赤を成立させ、赤2球のSTEP 3へ回れる向きまで確認'});
+      planLabel:'ステップ2 実測定石 — 黄→赤を成立させ、赤2球のステップ3へ回れる向きまで確認'});
     Coach.recs=[plan];Coach.ctx={targetId:1,kind:'kairun',decision:'kairun-cycle',stage,
-      reason:'キッチン配置・接触順・到達速度・次STEPの向きを5本の実球物理で確認',ballInHandPlacement:placement,
+      reason:'キッチン配置・接触順・到達速度・次ステップの向きを5本の実球物理で確認',ballInHandPlacement:placement,
       risk:{scratchTotal:0,scratchRej:{}}};Coach.busy=false;Coach.active=true;presentCoach(0);return;
   }
   Coach.busy=true;updateCoachButton();
-  $('advMsg').innerHTML='🎓 カイルン NEVER GIVE UP — '+(placement?'キッチン内の手球位置も比較済み。':'')+'直接・捻り・カーブ・ジャンプ・マッセ・多クッションを探索中…';
+  $('advMsg').innerHTML='🎓 カイルン 諦めない — '+(placement?'キッチン内の手球位置も比較済み。':'')+'直接・捻り・カーブ・ジャンプ・マッセ・多クッションを探索中…';
   const tasks=sampleKairunTasks(kairunBuildTasks(balls,stage,opening),coachReducedSearch()),cands=placement?.directPlan?[placement.directPlan]:[],partials=[];
   coachChunks(tasks,tk=>{
     const probe=CO.sim(balls,tk.prm,8,PH.DT),outcome=kairunContactMetrics(probe.ev,stage,opening);
     if(outcome.success){const full=CO.sim(balls,tk.prm,13,PH.DT),x=evaluateKairunSim(full,stage,opening,tk.prm,{...tk,beforeBalls:balls});if(x)cands.push({...tk,...x});}
     else {const attempt=evaluateKairunAttempt(probe,stage,opening,tk);if(attempt)partials.push(attempt);}
   },p=>{
-    $('advMsg').innerHTML='🎓 カイルン NEVER GIVE UP… '+Math.round(p*72)+'%（成立・最大接触・次の作り）';
+    $('advMsg').innerHTML='🎓 カイルン 諦めない… '+Math.round(p*72)+'%（成立・最大接触・次の作り）';
   },()=>{
     // 粗探索が2/3で止まった時は、その線を弱いまま提示せず、狙いを局所調整しながら
     // 速度を段階的に上げて3球目まで届く完成線へ救済する。
@@ -57779,7 +57783,7 @@ function coachKairunThink(options={}) {
           planLabel:(stage===2?'仕留め':'作り')+'・'+kairunRouteName(g.center.route,g.center.cushions)}));}
       recs.sort((a,b)=>(Coach.forAI?kairunStyleSortScore(a)-kairunStyleSortScore(b):a.score-b.score));
       if(Coach.forAI&&recs.length&&(!Coach.deadline||performance.now()<Coach.deadline-80)){
-        $('advMsg').innerHTML='🎓 現在の成功だけで決めず、次の2 STEPを実際に撞いてサイクルを検証中…';
+        $('advMsg').innerHTML='🎓 現在の成功だけで決めず、次の2 ステップを実際に撞いてサイクルを検証中…';
         const audited=[],cap=Math.min(3,recs.length);
         for(let i=0;i<cap;i++){
           const remaining=Math.max(100,(Coach.deadline||performance.now()+1600)-performance.now()),
@@ -57815,7 +57819,7 @@ function coachEscapeThink(balls,legalIds){
   const tasks=sampleEscapeTasks(buildEscapeTasks(balls,legalIds),coachReducedSearch()),found=[];
   Coach.busy=true;Coach.active=false;updateCoachButton();$('ccard').classList.remove('show');
   coachChunks(tasks,tk=>{const x=analyzeEscapeResult(CO.sim(balls,tk.prm,15,PH.DT),tk,legalIds);if(x)found.push(x);},p=>{
-    $('advMsg').innerHTML='🎓 NEVER GIVE UP… '+Math.round(p*82)+'%（薄い隙間・捻り・カーブ・ジャンプ・マッセ・1〜3クッション）';
+    $('advMsg').innerHTML='🎓 諦めない… '+Math.round(p*82)+'%（薄い隙間・捻り・カーブ・ジャンプ・マッセ・1〜3クッション）';
   },()=>{
     found.sort((a,b)=>a.score-b.score);const seeds=[],seen=new Set();
     for(const c of found){const k=c.kind+'|'+c.first+'|'+Math.round(c.prm.aim*R2D*2);if(seen.has(k))continue;seen.add(k);seeds.push(c);if(seeds.length>=14)break;}
@@ -63947,8 +63951,8 @@ function coachChoiceLine(r){
     +((r.openingDevelopmentIds||[]).length?' → 次打 '+r.openingDevelopmentIds.join('・')+'番':'');
   if(r.kind==='kairun')return (r.planLabel||'完成線')+' / 接触順 '+(r.order||[]).join('→')+
     (r.stage===2?' / 3球目 '+(r.arrivalSpeed||0).toFixed(2)+'m/s（最弱試行 '+(r.minArrivalSpeed||0).toFixed(2)+'m/s）':'')+
-    ' / 次STEP形 '+Math.round((r.shapeQuality||0)*100)+'%'+(r.multiStepVerified?' / 続く'+r.verifiedFutureSteps+' STEP実走 '+
-      (r.multiStepToleranceVerified===false?'／許容幅は未検証':Math.round((r.multiStepRobust||0)*100)+'%'):' / 続くSTEPは未実走');
+    ' / 次ステップ形 '+Math.round((r.shapeQuality||0)*100)+'%'+(r.multiStepVerified?' / 続く'+r.verifiedFutureSteps+' ステップ実走 '+
+      (r.multiStepToleranceVerified===false?'／許容幅は未検証':Math.round((r.multiStepRobust||0)*100)+'%'):' / 続くステップは未実走');
   if(r.kind==='kairun-attempt')return (r.planLabel||'未完成参考線')+' — 完成推奨ではありません';
   if(r.rackCarryRequired&&r.rackCarryBreakReady)return 'ラスト後に手球を①へ当てられるブレイク良形へ戻す';
   if(r.nextShotWorkable===false&&r.shape?.futureId)return '次'+r.nextId+'番の二手目実走で'+r.shape.futureId+'番の直接ポケット線を残せず、未来球デッド';
@@ -64029,7 +64033,9 @@ function renderCoachQuick(sel=0){
   const win=r.winProb??tournamentCandidateWin(r,role),vision=tournamentVision(r);
   const offenceCount=Coach.recs.filter(a=>!a.escape&&!['safety','fujiyama-safety','fujiyama-two-way','fujiyama-eight-safety','fujiyama-eight-clearance','fujiyama-own-clearance','fujiyama-strategic-sacrifice','pushout','intentional-foul','rotation-nocall'].includes(a.kind)).length,
     valueLabel=currentGame==='fujiyama'?'評価':'勝率',valueHead=currentGame==='fujiyama'?'EVAL':'WIN';
-  const q=$('quickCoach');q.innerHTML='<div class="qcLead"><b>'+decision+' 成功'+coachProb(r)+'% · '+valueHead+' '+Math.round(win*100)+'%</b><span>'+summary+'</span><em>VISION '+vision+'</em></div>'
+  // 見出しは日本語（攻め／守り…・成功・勝率）。見え方の説明は「見え方：」で
+  const decisionJa={ESCAPE:'脱出',COUNTER:'排除',DEFENCE:'守り',ATTACK:'攻め',BREAK:'ブレイク',BUILD:'形づくり','PUSH OUT':'プッシュアウト','NO CALL':'ノーコール','LAST RESORT':'最後の手段',TACTICAL:'作戦'}[decision]||decision;
+  const q=$('quickCoach');q.innerHTML='<div class="qcLead"><b>'+decisionJa+' 成功'+coachProb(r)+'% · '+valueLabel+' '+Math.round(win*100)+'%</b><span>'+summary+'</span><em>見え方：'+vision+'</em></div>'
     +'<span class="qcCount">攻撃 '+offenceCount+'案 / 全'+Coach.recs.length+'案 ↔</span>'
     +Coach.recs.map((a,i)=>'<button class="qcChoice'+(i===sel?' on':'')+'" data-qc="'+i+'" aria-label="候補'+(i+1)+' '+coachKindName(a)+'">'+coachKindName(a)
       // 小さな候補ボタンには「成功・勝率」だけ。次球やルートの詳細は「全候補」で読む（文字を詰め込まない）
@@ -64174,13 +64180,13 @@ function renderCoach(sel) {
     const stage=ctx.stage||0,need=['黄＋赤','赤＋赤','黄＋赤＋赤'][stage],next=['赤2球を寄せる','3球を散らさずまとめる','次の黄＋赤を作る'][stage];
     const kp=id=>r.final?.find(b=>b.id===id)?.p, kd=(a,b)=>a&&b?Math.hypot(a[0]-b[0],a[1]-b[1]):null;
     const redGap=kd(kp(3),kp(11)),spread=Math.max(kd(kp(1),kp(3))||0,kd(kp(1),kp(11))||0,redGap||0);
-    $('ccTitle').textContent=kind==='kairun'?'STEP '+[2,3,5][stage]+' — '+need:'未完成参考線 — STEP '+[2,3,5][stage];
+    $('ccTitle').textContent=kind==='kairun'?'ステップ'+[2,3,5][stage]+' — '+need:'未完成参考線 — ステップ'+[2,3,5][stage];
     $('ccData').textContent=(r.toleranceVerified===false?'許容幅 未検証':
       Number.isFinite(r.successfulTrials)&&r.verifiedTrials?'実走 '+r.successfulTrials+'/'+r.verifiedTrials+'条件成立':
       '試行成立 '+coachProb(r)+'%')+'  |  撞点 '+tipStr(r.prm)+'  |  '+r.prm.speed.toFixed(1)+' m/s'+
       (kind==='kairun'&&stage===2?'  |  3球目 '+(r.arrivalSpeed||0).toFixed(2)+' m/s':'');
     if(strokeInfo)lines.push('<div class="whyLine"><b>◆ キュー出し:</b> レスト '+Math.round(strokeInfo.bridge*100)+'cm、ストローク '+Math.round(strokeInfo.strokeLength*100)+'cm、キュースピード '+strokeInfo.cueSpeed.toFixed(1)+'m/s。'+strokeInfo.delivery+'。</div>');
-    if(actionInfo)lines.push('<div class="whyLine"><b>◆ 手球アクション:</b> '+actionInfo.cue+'。接触順だけでなく、接触後の残り回転と各球の散開まで次のSTEPへ渡して評価します。</div>');
+    if(actionInfo)lines.push('<div class="whyLine"><b>◆ 手球アクション:</b> '+actionInfo.cue+'。接触順だけでなく、接触後の残り回転と各球の散開まで次のステップへ渡して評価します。</div>');
     if(ctx.ballInHandPlacement){const p=ctx.ballInHandPlacement;
       lines.push('<div class="whyLine"><b>◆ 初球の手球位置:</b> <b>'+CO.zone([p.x,p.y])+'</b>からの接触順と停止配置を実球で確認。キッチン内の候補を探索しますが、全位置の最適性を証明したものではありません。</div>');}
     else if(Coach.humanCueLock)lines.push('<div class="whyLine"><b>◆ プレイヤーの手球位置を固定:</b> あなたが置いた '+CO.zone([Coach.humanCueLock.x,Coach.humanCueLock.y])+' からだけ解析しました。コーチは実球を移動していません。</div>');
@@ -64192,11 +64198,11 @@ function renderCoach(sel) {
         +(stage===0&&redGap!==null?'着球後の赤間は <b>'+redGap.toFixed(2)+'m</b>。':'')
         +(stage===1&&spread>0?'着球後の3球最大間隔は <b>'+spread.toFixed(2)+'m</b>。':'')+'</div>');
       if(r.continuationRecall)lines.push('<div class="whyLine"><b>◆ ルート継続:</b> 前打で先読みした予定線を、今回の実際の配置と用具条件で再確認しました。次の成立が同等以上と確認できない別案へ、配置評価だけで変更することを避けています。</div>');
-      if((r.verifiedFutureSteps||0)>0)lines.push('<div class="whyLine"><b>◆ 次STEP実走:</b> '+r.continuationStages.map(x=>x.label).join(' → ')+' の中心入力と接触順を本番物理で確認。'+(r.multiStepToleranceVerified===false?'続くショットの許容幅は未検証です。':'検査した連続窓の最小成立率は '+Math.round((r.multiStepRobust||0)*100)+'%です。')+'</div>');
-      else lines.push('<div class="whyLine"><b>◆ 次STEP:</b> 現在の接触は成立しましたが、続くショットの成立は時間内に確認できていません。</div>');
+      if((r.verifiedFutureSteps||0)>0)lines.push('<div class="whyLine"><b>◆ 次ステップ実走:</b> '+r.continuationStages.map(x=>x.label).join(' → ')+' の中心入力と接触順を本番物理で確認。'+(r.multiStepToleranceVerified===false?'続くショットの許容幅は未検証です。':'検査した連続窓の最小成立率は '+Math.round((r.multiStepRobust||0)*100)+'%です。')+'</div>');
+      else lines.push('<div class="whyLine"><b>◆ 次ステップ:</b> 現在の接触は成立しましたが、続くショットの成立は時間内に確認できていません。</div>');
       if(r.route!=='direct')lines.push('<div class="whyLine"><b>◆ 経路:</b> 直当てだけでは成立または次の作りが弱いため、<b>'+kairunRouteName(r.route,r.cushions)+'</b>から必要球へ届くラインです。</div>');
       const kairunStage=S.rules?.kairunStage||0,kairunPowerWindow=kairunStage===2?'力±2%':'力−10%／+6%';
-      lines.push('<div class="whyLine"><b>◆ 再現性:</b> '+(r.toleranceVerified===false?'中心の撞き方のみ確認。許容幅は未検証です。':'狙い±0.12°、'+kairunPowerWindow+'の実球試行のうち <b>'+coachProb(r)+'%</b> 成立。未試行の誤差までは保証しません。')+'STEP 2・3では3球全部へ触れるニセカイルンも除外しています。</div>');
+      lines.push('<div class="whyLine"><b>◆ 再現性:</b> '+(r.toleranceVerified===false?'中心の撞き方のみ確認。許容幅は未検証です。':'狙い±0.12°、'+kairunPowerWindow+'の実球試行のうち <b>'+coachProb(r)+'%</b> 成立。未試行の誤差までは保証しません。')+'ステップ2・3では3球全部へ触れるニセカイルンも除外しています。</div>');
     }else{
       lines.push('<div class="whyLine"><b>◆ 難局面:</b> 完成線が1本も残らなくても打ち切らず、必要接触へ最も多く届く<b>'+kairunRouteName(r.route,r.cushions)+'</b>の勝負線を残しました。現在の到達は '+(r.progress??0)+'/'+(r.needCount??2)+'。確定推奨ではありません。</div>');
     }
@@ -64328,7 +64334,7 @@ function renderCoach(sel) {
     $('ccTitle').textContent=coachKindName(r)+' → '+(r.first||ctx.targetId)+'番へ合法ヒット';
     $('ccData').textContent='接触成功幅 '+coachProb(r)+'%  |  撞点 '+tipStr(r.prm)+'  |  '+r.prm.speed.toFixed(1)+' m/s'
       +((r.prm.elev||0)>0?'  |  キュー角 '+Math.round(r.prm.elev*R2D)+'°':'');
-    lines.push('<div class="whyLine"><b>◆ NEVER GIVE UP:</b> 隠された時点でセーフティ扱いにせず、まず合法的に当てる確率を最大化しました。成功幅が低くても候補から消していません。</div>');
+    lines.push('<div class="whyLine"><b>◆ 諦めない:</b> 隠された時点でセーフティ扱いにせず、まず合法的に当てる確率を最大化しました。成功幅が低くても候補から消していません。</div>');
     lines.push('<div class="whyLine"><b>◆ 経路:</b> '+(kind==='curve'
       ?'キューを立て、横回転とスワーブで手玉を障害球の外へ膨らませてから的球へ戻します。'
       :kind==='spin-hit'?'横捻りによる見越しと接触後の広がりを使い、障害球の端をかわして的球へ直接当てます。'
@@ -64826,7 +64832,7 @@ function syncMatchSetupModal() {
   $('mobileFujiyamaP0Handicap').setAttribute('aria-label',spectator?'AIプレイヤー1のFUJIYAMA勝利球数':'YOUのFUJIYAMA勝利球数');
   $('mobileFujiyamaP1Handicap').setAttribute('aria-label',spectator?'AIプレイヤー2のFUJIYAMA勝利球数':'相手のFUJIYAMA勝利球数');
   $('mobileFujiyamaSide').setAttribute('aria-label',spectator?'AIプレイヤー1のFUJIYAMA自陣':'YOUのFUJIYAMA自陣');
-  $('mobileFujiyamaFirst').options[0].textContent=spectator?'AIプレイヤー1':'YOU';
+  $('mobileFujiyamaFirst').options[0].textContent=spectator?'AIプレイヤー1':'あなた';
   $('mobileFujiyamaFirst').options[1].textContent=spectator?'AIプレイヤー2':'相手';
 }
 $('btnMatchSetup').addEventListener('click', () => {
@@ -65120,23 +65126,23 @@ function configureRace() {
   syncRotationTargetQuick();
 }
 function updateGameStateLabel(){
-  let state = MATCH.rackOver ? 'RACK END' : (S.rules && !S.rules.broken ? 'BREAK' : 'TURN ' + (MATCH.turn + 1));
-  if (S.rules && S.rules.ballInHand && S.rules.broken) state = MATCH.turn===0?'BALL IN HAND · 手球ドラッグ':'BALL IN HAND';
-  if (S.rules && S.rules.pushAvailable) state = 'PUSH OUT OK';
+  let state = MATCH.rackOver ? 'ラック終了' : (S.rules && !S.rules.broken ? 'ブレイク' : (MATCH.turn + 1)+'人目の番');
+  if (S.rules && S.rules.ballInHand && S.rules.broken) state = MATCH.turn===0?'フリーボール · 手球を動かせます':'フリーボール';
+  if (S.rules && S.rules.pushAvailable) state = 'プッシュアウト可';
   if (currentGame === 'eight' && MATCH.groups[MATCH.turn]) state += ' · ' + ballGroupLabel(MATCH.groups[MATCH.turn]);
-  if (currentGame === 'kairun' && S.rules) state = 'STEP ' + [2,3,5][S.rules.kairunStage || 0];
-  if(currentGame==='rotation')state='ROTATION '+MATCH.raceTo+'点 · RACK '+rotationRackTotal()+'/120 · '+state;
-  if(currentGame==='rotation'&&MATCH.rotationNoCall)state+=' · NO CALL SPOT BACK';
-  if(currentGame==='straight'&&S.rules){state='14-1 '+MATCH.raceTo+'点 · RACK '+(S.rules.straightRackScored||0)+'/14 · '+state;
-    const ep=S.rules.straightEndPlan;if(straightEndPlanValid(ep,S.balls))state+=' · ROLE LOCK K'+ep.keyBall+' → B'+ep.breakBall;
-    else if(S.rules.straightContinuationBreak&&S.rules.straightBreakBallId)state+=' · BREAK BALL '+S.rules.straightBreakBallId;}
+  if (currentGame === 'kairun' && S.rules) state = 'ステップ ' + [2,3,5][S.rules.kairunStage || 0];
+  if(currentGame==='rotation')state='ローテーション '+MATCH.raceTo+'点 · このラック '+rotationRackTotal()+'/120 · '+state;
+  if(currentGame==='rotation'&&MATCH.rotationNoCall)state+=' · ノーコールは戻す';
+  if(currentGame==='straight'&&S.rules){state='14-1 '+MATCH.raceTo+'点 · このラック '+(S.rules.straightRackScored||0)+'/14 · '+state;
+    const ep=S.rules.straightEndPlan;if(straightEndPlanValid(ep,S.balls))state+=' · キーボール'+ep.keyBall+'番 → ブレイクボール'+ep.breakBall+'番';
+    else if(S.rules.straightContinuationBreak&&S.rules.straightBreakBallId)state+=' · ブレイクボール '+S.rules.straightBreakBallId+'番';}
   if(currentGame==='fujiyama'){
     const rule=MATCH.fujiyamaRule==='osaka'?'大阪版':'公式版',half=MATCH.raceTo===2?' · '+(MATCH.fujiyamaHalf===1?'前半':'後半'):'';
     state='FUJIYAMA '+rule+half+' · '+fujiyamaSideLabel(MATCH.turn)+(MATCH.fujiyamaEightLocked?' · 8番連続不可':'')+(S.rules?.ballInHand?' · 手球フリー':'');
   }
   if(S.rules?.fujiyamaBS){const bs=S.rules.fujiyamaBS,n=bs.attempts[MATCH.turn]+1;
-    state='FUJIYAMA BS '+(bs.complete?'END':n<=5?n+'/5':'サドンデス '+(n-5))+' · '+MATCH.names[MATCH.turn]+(bs.active?' · ゴール側エリア内フリー':'');}
-  if(MATCH.mode==='spectator'&&MATCH.spectatorPaused)state+=' · PAUSED';
+    state='FUJIYAMA 決定戦 '+(bs.complete?'終了':n<=5?n+'/5':'サドンデス '+(n-5))+' · '+MATCH.names[MATCH.turn]+(bs.active?' · ゴール側エリア内フリー':'');}
+  if(MATCH.mode==='spectator'&&MATCH.spectatorPaused)state+=' · 一時停止中';
   if(SHOT_HISTORY.reviewing)state+=' · ふり返り';
   $('gameState').textContent = state;
 }
@@ -65241,7 +65247,7 @@ function setPlayMode(mode) {
   document.querySelectorAll('#modeSeg button').forEach(b => b.classList.toggle('on', b.dataset.m === (mode === 'free' ? 'practice' : mode)));
   if (mode === 'match') {
     MATCH.opponent = $('opponentSelect').value;
-    MATCH.names = ['YOU', MATCH.opponent === 'local' ? 'PLAYER 2' : 'AIプレイヤー2'];
+    MATCH.names = ['あなた', MATCH.opponent === 'local' ? 'プレイヤー2' : 'AIプレイヤー2'];
     if (currentGame === 'set4') configureGame('nine', true); else configureGame(currentGame, true);
   } else if(mode==='spectator'){
     MATCH.opponent='pro';refreshSpectatorNames();
@@ -74891,7 +74897,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 <script data-v6-source="scripts/16-nine-world-class-test.js">
 (function(){
   const api=window.BILLIARD_LAB_TEST_API,core=window.__api;if(!api||!core)return;
-  api.version='8.74.0';
+  api.version='8.75.0';
   api.nineWorldClassDecisionGate=async function(){
     const saved={balls:core.S.balls,rules:core.S.rules,turn:core.MATCH.turn,mode:core.MATCH.mode,opp:core.MATCH.opponent,tempo:core.MATCH.matchTempo};
     const cases=[
