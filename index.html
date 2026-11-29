@@ -194,7 +194,8 @@ body.puzzle-demo-running #hint{display:none!important}
 .qcChoice,.qcDetail{flex:0 0 auto;min-height:34px;border-radius:8px;padding:5px 8px;background:#171d23;
   border:1px solid var(--line);color:var(--text);font:800 10px/1.2 var(--sans);cursor:pointer;white-space:nowrap}
 .qcChoice.on{border-color:var(--amber);color:var(--amber);background:rgba(255,179,92,.08)}
-.qcChoice small{display:block;color:var(--dim);font:700 8.5px var(--mono);margin-top:2px}
+.qcChoice small{display:block;color:var(--dim);font:700 8.5px var(--mono);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.qcChoice{overflow:hidden}
 .qcCount{flex:0 0 auto;color:var(--cyan);font:800 9px var(--mono);white-space:nowrap;padding:0 3px}
 .visionStrip{border:1px solid rgba(75,213,234,.42);background:rgba(75,213,234,.07);border-radius:10px;padding:9px 10px;margin:0 0 8px;color:var(--text)}
 .visionStrip b{color:var(--cyan)}
@@ -2011,7 +2012,7 @@ body.v6-mode-spectator #scoreBoard.show{grid-column:1/4!important;grid-row:2!imp
 <section class="noJsCard">
 <b>このプレビューではゲームを実行できません</b>
 <p>iPhoneの添付ファイル表示・クイックルックではJavaScriptが停止するため、盤面もボタンも動きません。SafariまたはGitHub Pagesの公開URLで開いてください。</p>
-<small>REAL POOL SIMULATOR · BILLIARDS LABO · Version 8.65.0</small>
+<small>REAL POOL SIMULATOR · BILLIARDS LABO · Version 8.66.0</small>
 </section>
 </div>
 </noscript>
@@ -2031,7 +2032,7 @@ body.v6-mode-spectator #scoreBoard.show{grid-column:1/4!important;grid-row:2!imp
 <div class="runtimeGateLogo">REAL POOL SIMULATOR</div>
 <h1>BILLIARDS LABO</h1>
 <p class="splashProducer">produced by littlepond</p>
-<p class="splashVersion">Version 8.65.0</p>
+<p class="splashVersion">Version 8.66.0</p>
 </section>
 </div>
 <script data-v6-source="scripts/00-boot-diagnostics.js">
@@ -2078,7 +2079,7 @@ body.v6-mode-spectator #scoreBoard.show{grid-column:1/4!important;grid-row:2!imp
 <div class="brandTitles">
 <h1>REAL POOL SIMULATOR</h1>
 <h2>BILLIARDS LABO</h2>
-<div class="brandMeta"><span>produced by littlepond</span><b>Ver. 8.65.0</b></div>
+<div class="brandMeta"><span>produced by littlepond</span><b>Ver. 8.66.0</b></div>
 </div>
 <div class="brandActions">
 <button aria-label="使い方" id="btnBrandHelp" type="button"><i>?</i><span>ヘルプ</span></button>
@@ -2111,7 +2112,7 @@ body.v6-mode-spectator #scoreBoard.show{grid-column:1/4!important;grid-row:2!imp
 </div>
 </div>
 <div id="proHud">
-<span id="proBadge">REAL POOL SIMULATOR <small>v8.65.0 · BILLIARDS LABO</small></span>
+<span id="proBadge">REAL POOL SIMULATOR <small>v8.66.0 · BILLIARDS LABO</small></span>
 <span aria-label="REAL ENGINE 6 稼働中" id="engineStatus" role="status"><i></i><b>REAL ENGINE 6</b><small>IMPACT · SPIN · POCKET · STRATEGY</small></span>
 <span class="hudLabel">GAME</span>
 <select aria-label="ゲーム種目" class="hudSelect" id="gameSelect">
@@ -2369,7 +2370,7 @@ body.v6-mode-spectator #scoreBoard.show{grid-column:1/4!important;grid-row:2!imp
 </div>
 </div>
 <div class="mobileHelp">普段は、①的球をタップ ②入れたいポケットをタップ ③スピードを決めてショット。空クッションやセーフティは盤面をなぞって自由に狙えます。手球はフリーボール時だけ直接動かせます。</div>
-<div class="appCredit"><b>REAL POOL SIMULATOR · Version 8.65.0</b><span>BILLIARDS LABO · produced by littlepond</span></div>
+<div class="appCredit"><b>REAL POOL SIMULATOR · Version 8.66.0</b><span>BILLIARDS LABO · produced by littlepond</span></div>
 </section>
 </div>
 <div aria-hidden="true" class="drawer" id="proShotDrawer">
@@ -2478,7 +2479,7 @@ body.v6-mode-spectator #scoreBoard.show{grid-column:1/4!important;grid-row:2!imp
 <div class="settingRow"><label>乱数シード</label><input id="seedInput" type="number" value="20260711"/></div>
 <div class="settingRow"><label>予測線</label><select id="guideMode"><option value="full">全軌道</option><option value="contact">接触まで</option><option value="none">非表示</option></select></div>
 </div>
-<div class="appCredit"><b>REAL POOL SIMULATOR · Version 8.65.0</b><span>BILLIARDS LABO · produced by littlepond</span></div>
+<div class="appCredit"><b>REAL POOL SIMULATOR · Version 8.66.0</b><span>BILLIARDS LABO · produced by littlepond</span></div>
 <div class="drawerActions"><button id="btnEnvStandard" type="button">競技標準・予測一致へ戻す</button><button class="primary" data-close="labDrawer" type="button">適用して閉じる</button></div>
 </section>
 </div>
@@ -15771,7 +15772,7 @@ if(typeof module!=='undefined')module.exports=RULES_DOMAIN;
 // DOM、描画、乱数、試合進行から独立したV6の意思決定契約。
 // AI、コーチ、実行直前監査、Node回帰試験は同じ判定を共有する。
 const STRATEGY_DOMAIN=(()=>{
-  const VERSION='8.65.0',MINIMUM_PLANNING_WINDOW=3;
+  const VERSION='8.66.0',MINIMUM_PLANNING_WINDOW=3;
   // 「理想値」は候補順位、「上限値」は物理的に不自然な線だけを落とす。
   // v6.0 は理想値をそのまま絶対上限にしていたため、合法で展開の良い線まで
   // 全滅し、弱い緊急ブレイクへ落ちることがあった。
@@ -27859,7 +27860,7 @@ globalThis.__BILLIARD_EXACT_ATTACK_WIDTH_CERTIFICATES__ = Object.freeze({
 'use strict';
 const D2R = Math.PI / 180, R2D = 180 / Math.PI;
 const $ = id => document.getElementById(id);
-const APP_VERSION='8.65.0';
+const APP_VERSION='8.66.0';
 const SUSPENDED_PLAY_MODES=Object.freeze(['lesson','puzzle']);
 const CLOTH_THEMES={
   blue:{label:'トーナメントブルー',cloth:'#1d6aa8',cushion:'#18598f'},
@@ -28092,6 +28093,8 @@ renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,RENDER_DPR_CAP));
 renderer.shadowMap.enabled=WEBGL_OK;
 renderer.shadowMap.type=THREE.PCFSoftShadowMap;
 renderer.outputEncoding=THREE.sRGBEncoding;
+// 写真のような明暗：ハイライトを飛ばさず、暗部をつぶさない（映画・ゲームで標準のACES）
+renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=.80;
 if(WEBGL_OK){
   glCanvas.addEventListener('webglcontextlost',event=>{
     event.preventDefault();webglContextLost=true;FRAME_HEALTH.contextLosses++;rendererFailureReason='WebGL context lost';acc=0;
@@ -28113,18 +28116,71 @@ scene.background = new THREE.Color(0x0d1013);
 const camera = new THREE.PerspectiveCamera(42, 1, 0.02, 30);
 scene.add(camera);
 
-scene.add(new THREE.HemisphereLight(0xbfd4e6, 0x201a12, 0.8));
-const sun = new THREE.DirectionalLight(0xfff1da, 0.95);
-sun.position.set(1.1, 2.7, 0.7);
+scene.add(new THREE.HemisphereLight(0xd8e2ea, 0x1a140e, 0.22));
+// 3灯のランプ（台の上1.0m）：真下が明るく、端とレールに向かって自然に暗くなる
+for(const x of [-.82,0,.82]){const l=new THREE.SpotLight(0xfff0dc,.62,0,1.05,.85,1.2);l.position.set(x,1.0,0);l.target.position.set(x,0,0);scene.add(l);scene.add(l.target);}
+// 台の真上のランプ：影は球の真下へ短く落ちる（実際のビリヤード場と同じ向き）
+const sun = new THREE.DirectionalLight(0xfff3e2, 0.55);
+sun.position.set(0.25, 3.0, 0.18);
 sun.castShadow = true;
 sun.shadow.mapSize.set(1024, 1024);
 sun.shadow.camera.left = -1.8; sun.shadow.camera.right = 1.8;
 sun.shadow.camera.top = 1.4; sun.shadow.camera.bottom = -1.4;
 sun.shadow.camera.far = 6;
 scene.add(sun);
-const fill = new THREE.DirectionalLight(0x8fb4d8, 0.25);
+const fill = new THREE.DirectionalLight(0xdfe8f0, 0.18);
 fill.position.set(-1.4, 1.6, -1.0);
 scene.add(fill);
+// 映り込み用の環境：暗いビリヤード場に、台の上の3灯ランプと壁の薄明かり。
+// 球のつや・木枠の塗装・ダイヤに、ランプがそのまま映る（PMREMで一度だけ作る）。
+(function buildHallEnvironment(){
+  if(!WEBGL_OK)return;
+  try{
+    const env=new THREE.Scene(),box=new THREE.Mesh(new THREE.BoxGeometry(12,6,12),new THREE.MeshBasicMaterial({color:0x0b0c0e,side:THREE.BackSide}));
+    box.position.y=2.6;env.add(box);
+    const lampMat=new THREE.MeshBasicMaterial({color:new THREE.Color(0xfff2dc).multiplyScalar(5.5)});
+    for(const x of [-.82,0,.82]){const l=new THREE.Mesh(new THREE.BoxGeometry(.46,.02,.30),lampMat);l.position.set(x,1.55,0);env.add(l);}
+    const wallMat=new THREE.MeshBasicMaterial({color:new THREE.Color(0xc7b9a2).multiplyScalar(.55)});
+    for(const [x,z,ry] of [[0,-5.9,0],[0,5.9,Math.PI],[-5.9,0,Math.PI/2],[5.9,0,-Math.PI/2]]){
+      const w=new THREE.Mesh(new THREE.PlaneGeometry(3.2,.9),wallMat);w.position.set(x,2.2,z);w.rotation.y=ry;env.add(w);}
+    const pm=new THREE.PMREMGenerator(renderer);const rt=pm.fromScene(env,.02);scene.environment=rt.texture;pm.dispose();
+  }catch(err){console.warn('hall environment',err);}
+})();
+// 布・木の表面に使う手描きテクスチャ（画像ファイルを持たず、その場で作る）
+function proceduralTexture(w,h,paint,repeat){
+  const c=document.createElement('canvas');c.width=w;c.height=h;paint(c.getContext('2d'),w,h);
+  const t=new THREE.CanvasTexture(c);t.wrapS=t.wrapT=THREE.RepeatWrapping;if(repeat)t.repeat.set(repeat[0],repeat[1]);
+  try{t.anisotropy=Math.min(8,renderer.capabilities.getMaxAnisotropy());}catch(_){}
+  return t;}
+function feltBumpTexture(){return proceduralTexture(256,256,(g,w,h)=>{
+  const img=g.createImageData(w,h);let seed=7;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
+  for(let i=0;i<w*h;i++){const v=118+rnd()*22+((i%w)%3===0?6:0);img.data[i*4]=img.data[i*4+1]=img.data[i*4+2]=v;img.data[i*4+3]=255;}
+  g.putImageData(img,0,0);},[18,9]);}
+// 木枠全体を1枚で描く：長辺は横目、短辺は縦目、四隅は45°の留め継ぎ（本物の台と同じ組み方）
+function woodFrameTexture(OX,OY){
+  const W2=2048,H2=Math.round(2048*OY/OX);
+  const grain=(vertical)=>{const c=document.createElement('canvas');c.width=W2;c.height=H2;const g=c.getContext('2d');
+    g.fillStyle='#4f2e1b';g.fillRect(0,0,W2,H2);let seed=vertical?29:13;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
+    const L=vertical?H2:W2,N=vertical?W2:H2;
+    for(let k=0;k<260;k++){const o=rnd()*N,amp=1.5+rnd()*6,freq=.003+rnd()*.01,ph=rnd()*6.28,dark=rnd()<.62;
+      g.strokeStyle=dark?`rgba(26,12,5,${.08+rnd()*.20})`:`rgba(160,104,60,${.05+rnd()*.10})`;g.lineWidth=.8+rnd()*2.6;g.beginPath();
+      for(let t=0;t<=L;t+=10){const q=o+Math.sin(t*freq+ph)*amp+Math.sin(t*freq*2.7+ph)*amp*.3;vertical?(t?g.lineTo(q,t):g.moveTo(q,t)):(t?g.lineTo(t,q):g.moveTo(t,q));}g.stroke();}
+    return c;};
+  const c=document.createElement('canvas');c.width=W2;c.height=H2;const g=c.getContext('2d'),hz=grain(false),vt=grain(true);
+  // 中心から四隅への対角線で、長辺（上下）と短辺（左右）に分ける
+  g.save();g.beginPath();g.moveTo(0,0);g.lineTo(W2,0);g.lineTo(W2-H2/2,H2/2);g.lineTo(H2/2,H2/2);g.closePath();
+  g.moveTo(0,H2);g.lineTo(W2,H2);g.lineTo(W2-H2/2,H2/2);g.lineTo(H2/2,H2/2);g.closePath();g.clip();g.drawImage(hz,0,0);g.restore();
+  g.save();g.beginPath();g.moveTo(0,0);g.lineTo(H2/2,H2/2);g.lineTo(0,H2);g.closePath();g.moveTo(W2,0);g.lineTo(W2-H2/2,H2/2);g.lineTo(W2,H2);g.closePath();g.clip();g.drawImage(vt,0,0);g.restore();
+  const t=new THREE.CanvasTexture(c);t.encoding=THREE.sRGBEncoding;t.wrapS=t.wrapT=THREE.ClampToEdgeWrapping;
+  t.repeat.set(1/(2*OX),1/(2*OY));t.offset.set(.5,.5);try{t.anisotropy=Math.min(8,renderer.capabilities.getMaxAnisotropy());}catch(_){}
+  return t;}
+function woodGrainTexture(){return proceduralTexture(1024,256,(g,w,h)=>{
+  const grd=g.createLinearGradient(0,0,0,h);grd.addColorStop(0,'#4a2b18');grd.addColorStop(.5,'#5b3620');grd.addColorStop(1,'#43271a');g.fillStyle=grd;g.fillRect(0,0,w,h);
+  let seed=11;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
+  for(let k=0;k<70;k++){const y0=rnd()*h,amp=2+rnd()*7,freq=.004+rnd()*.012,ph=rnd()*6.28,dark=rnd()<.6;
+    g.strokeStyle=dark?`rgba(28,14,6,${.10+rnd()*.22})`:`rgba(150,96,56,${.06+rnd()*.12})`;g.lineWidth=.6+rnd()*2.2;g.beginPath();
+    for(let x=0;x<=w;x+=8){const y=y0+Math.sin(x*freq+ph)*amp+Math.sin(x*freq*3.1+ph)*amp*.25;x?g.lineTo(x,y):g.moveTo(x,y);}g.stroke();}
+  },[3,1]);}
 
 const T3 = p => new THREE.Vector3(p[0], p[2], -p[1]);
 const tableCanvasPad = (w, h) => w <= 720
@@ -28151,10 +28207,13 @@ const W = PH.TABLE_W, H = PH.TABLE_H;
 
   const C = h => new THREE.Color(h).convertSRGBToLinear();
   const initialCloth=currentClothTheme();
-  const clothMat = clothMaterial = new THREE.MeshPhongMaterial({ color: C(initialCloth.cloth), shininess: 3, specular: C(0x0a1a26) });
-  const cushMat  = cushionMaterial = new THREE.MeshPhongMaterial({ color: C(initialCloth.cushion), shininess: 4, specular: C(0x0a1a26) });
-  const woodMat  = new THREE.MeshPhongMaterial({ color: C(0x4a3220), shininess: 45, specular: C(0x2a2018) });
-  const wellMat  = new THREE.MeshBasicMaterial({ color: C(0x07090c) });
+  // ラシャ：ウール布の毛並み（細かい凹凸）で光をやわらかく散らす。つやはほぼ無い。
+  const felt=WEBGL_OK?feltBumpTexture():null;
+  const clothMat = clothMaterial = new THREE.MeshStandardMaterial({ color: C(initialCloth.cloth), roughness:.93, metalness:0, bumpMap:felt, bumpScale:.0009, envMapIntensity:.10 });
+  const cushMat  = cushionMaterial = new THREE.MeshStandardMaterial({ color: C(initialCloth.cushion), roughness:.90, metalness:0, bumpMap:felt, bumpScale:.0009, envMapIntensity:.14 });
+  // 木枠：木目にウレタン塗装のつや（ランプが映り込む）
+  const woodMat  = new THREE.MeshPhysicalMaterial({ color: C(0xffffff), map:WEBGL_OK?woodFrameTexture(OX,OY):null, roughness:.45, metalness:0, clearcoat:.45, clearcoatRoughness:.32, envMapIntensity:.45 });
+  const wellMat  = new THREE.MeshBasicMaterial({ color: C(0x050608) });
 
   // 平面多角形(テーブル座標)を高さ h0..h1 の角柱にする
   function prism(poly, h0, h1, mat, cast) {
@@ -28269,6 +28328,7 @@ const W = PH.TABLE_W, H = PH.TABLE_H;
     prism(poly, -WELL_D, -WELL_D + 0.002, wellMat, false);
     pk._render = poly;
     pk._arc = poly.slice(1, poly.length - 1);
+    pk._c=[cxp,cyp];
   }
 
   // --- 木レール: 外枠から「クッション背面 + 井戸の外周」を1つの穴として差し引く ---
@@ -28298,6 +28358,21 @@ const W = PH.TABLE_W, H = PH.TABLE_H;
     scene.add(m);
   })();
 
+  // --- ポケットの革（木枠の切り口を包む革の縁）：黒い穴ではなく、縫い目のある革のポケットに見せる ---
+  if(WEBGL_OK){const leather=new THREE.MeshPhysicalMaterial({color:C(0x1b1511),roughness:.58,metalness:0,clearcoat:.35,clearcoatRoughness:.35,envMapIntensity:.5});
+    for(const pk of POCKETS){const arc=pk._arc;if(!arc?.length||!pk._c)continue;
+      const off=p=>{const dx=p[0]-pk._c[0],dy=p[1]-pk._c[1],l=Math.hypot(dx,dy)||1;return clamp([p[0]+dx/l*.014,p[1]+dy/l*.014]);};
+      const sh=new THREE.Shape();arc.forEach((p,i)=>i?sh.lineTo(p[0],p[1]):sh.moveTo(p[0],p[1]));[...arc].reverse().forEach(p=>{const q=off(p);sh.lineTo(q[0],q[1]);});sh.closePath();
+      const g=new THREE.ExtrudeGeometry(sh,{depth:RAIL_TOP+.0035+.03,bevelEnabled:true,bevelThickness:.002,bevelSize:.0015,bevelSegments:2,steps:1});
+      const m=new THREE.Mesh(g,leather);m.rotation.x=-Math.PI/2;m.position.y=-.03;m.receiveShadow=true;scene.add(m);}}
+
+  // --- 台の胴（エプロン）：木枠の外周から下へ。横から見た時に台が宙に浮いて見えないように ---
+  if(WEBGL_OK){const apronMat=new THREE.MeshPhysicalMaterial({color:C(0x3a2214),roughness:.5,clearcoat:.6,clearcoatRoughness:.2,envMapIntensity:.6});
+    const sh=new THREE.Shape();sh.moveTo(-OX,-OY);sh.lineTo(OX,-OY);sh.lineTo(OX,OY);sh.lineTo(-OX,OY);sh.closePath();
+    const hole=new THREE.Path();const t=.03;hole.moveTo(-OX+t,-OY+t);hole.lineTo(-OX+t,OY-t);hole.lineTo(OX-t,OY-t);hole.lineTo(OX-t,-OY+t);hole.closePath();sh.holes.push(hole);
+    const g=new THREE.ExtrudeGeometry(sh,{depth:.20,bevelEnabled:true,bevelThickness:.004,bevelSize:.004,bevelSegments:2,steps:1});
+    const m=new THREE.Mesh(g,apronMat);m.rotation.x=-Math.PI/2;m.position.y=-.20;scene.add(m);}
+
   // --- 台の底 ---
   const under = new THREE.Mesh(new THREE.BoxGeometry(2 * OX, 0.02, 2 * OY),
     new THREE.MeshBasicMaterial({ color: C(0x040507) }));
@@ -28305,16 +28380,19 @@ const W = PH.TABLE_W, H = PH.TABLE_H;
   scene.add(under);
 
   // --- ダイヤ ---
-  const diaMat = new THREE.MeshPhongMaterial({ color: C(0xe8e2d2), shininess: 60 });
+  // ダイヤ（ポイント）：白蝶貝のひし形の象嵌。長い向きはレールに沿う。
+  const diaMat = new THREE.MeshPhysicalMaterial({ color: C(0xf3eee2), roughness:.22, metalness:0, clearcoat:1, clearcoatRoughness:.05, envMapIntensity:1.1 });
   const diaY = RAIL_TOP + 0.0006, offY = HY + CUSH_BACK + RAIL_W / 2, offX = HX + CUSH_BACK + RAIL_W / 2;
-  const dia = (x, z) => {
-    const m = new THREE.Mesh(new THREE.CircleGeometry(0.0075, 14), diaMat);
-    m.rotation.x = -Math.PI / 2;
+  const diaShape=new THREE.Shape();diaShape.moveTo(0,.0125);diaShape.lineTo(.0062,0);diaShape.lineTo(0,-.0125);diaShape.lineTo(-.0062,0);diaShape.closePath();
+  const diaGeo=new THREE.ShapeGeometry(diaShape);
+  const dia = (x, z, alongX) => {
+    const m = new THREE.Mesh(diaGeo, diaMat);
+    m.rotation.x = -Math.PI / 2;if(alongX)m.rotation.z=Math.PI/2;
     m.position.set(x, diaY, z);
     scene.add(m);
   };
-  for (const sy of [-1, 1]) for (const i of [-3, -2, -1, 1, 2, 3]) dia(i * W / 8, -sy * offY);
-  for (const sx of [-1, 1]) for (const j of [-1, 1]) dia(sx * offX, -j * H / 4);
+  for (const sy of [-1, 1]) for (const i of [-3, -2, -1, 1, 2, 3]) dia(i * W / 8, -sy * offY, true);
+  for (const sx of [-1, 1]) for (const j of [-1, 1]) dia(sx * offX, -j * H / 4, false);
 
   // --- ヘッドライン / スポット ---
   const hlMat = new THREE.MeshBasicMaterial({ color: C(0x9fcbea), transparent: true, opacity: 0.30 });
@@ -28388,34 +28466,51 @@ function applyBallAppearance(key,persist=true){
 }
 
 function ballTexture(def) {
+  // 正距円筒の展開図（横2:縦1）。高解像度で、番号の円は球面で丸く見えるよう縦を詰めずに描く。
   const c = document.createElement('canvas');
-  c.width = 256; c.height = 128;
+  const TW=512,TH=256;c.width = TW; c.height = TH;
   const g = c.getContext('2d');
+  const ivory='#f7f4ec';
   if (def.stripe) {
-    g.fillStyle = '#f6f3ec'; g.fillRect(0, 0, 256, 128);
-    g.fillStyle = def.color; g.fillRect(0, 32, 256, 64);
+    g.fillStyle = ivory; g.fillRect(0, 0, TW, TH);
+    g.fillStyle = def.color; g.fillRect(0, TH*.27, TW, TH*.46);
   } else {
-    g.fillStyle = def.color; g.fillRect(0, 0, 256, 128);
+    g.fillStyle = def.color; g.fillRect(0, 0, TW, TH);
   }
   if (ENV.carom && def.id !== 0 && !def.name) {
     // キャロムの赤・黄は番号サークルなし。
   } else if (def.id === 0) {
     g.fillStyle = '#c23b2e';
-    for (const x of [64, 192]) { g.beginPath(); g.arc(x, 64, 9, 0, 7); g.fill(); }
+    for (const x of [TW*.25, TW*.75]) { g.beginPath(); g.arc(x, TH/2, 15, 0, 7); g.fill(); }
   } else {
-    g.fillStyle = '#f6f3ec';
-    for (const x of [64, 192]) { g.beginPath(); g.arc(x, 64, 30, 0, 7); g.fill(); }
-    g.fillStyle = '#1c1c1c';
-    g.font = 'bold ' + (def.name.length > 1 ? 32 : 40) + 'px system-ui, sans-serif';
-    g.textAlign = 'center'; g.textBaseline = 'middle';
-    for (const x of [64, 192]) g.fillText(def.name === '白' ? '' : def.name, x, 68);
+    for (const x of [TW*.25, TW*.75]) {
+      // 円は球面の横方向の伸び（赤道で等倍）に合わせて少し横長に描くと、撞いた時に真円に見える
+      g.fillStyle = ivory;g.beginPath(); g.ellipse(x, TH/2, 58, 56, 0, 0, 7); g.fill();
+      g.strokeStyle='rgba(0,0,0,.10)';g.lineWidth=2;g.stroke();
+      g.fillStyle = '#151515';
+      g.font = '700 ' + (def.name.length > 1 ? 58 : 70) + 'px "Helvetica Neue", Arial, system-ui, sans-serif';
+      g.textAlign = 'center'; g.textBaseline = 'middle';
+      g.fillText(def.name === '白' ? '' : def.name, x, TH/2 + 4);
+      if(def.name==='6'||def.name==='9'){g.fillRect(x-14,TH/2+36,28,5);} // 6と9の区別線
+    }
   }
   const t = new THREE.CanvasTexture(c);
   t.encoding = THREE.sRGBEncoding;
+  try{t.anisotropy=Math.min(8,renderer.capabilities.getMaxAnisotropy());}catch(_){}
   return t;
 }
+// 球のつや：フェノール樹脂の球は表面が鏡のように滑らかで、ランプがくっきり映る
+function ballMaterial(def){
+  return WEBGL_OK?new THREE.MeshPhysicalMaterial({map:ballTexture(def),roughness:.20,metalness:0,clearcoat:1,clearcoatRoughness:.035,envMapIntensity:1.15})
+    :new THREE.MeshPhongMaterial({ map: ballTexture(def), shininess: 90, specular: 0x666666 });
+}
+// 接地の影：球の真下に柔らかい影（ランプの影とは別に、布との接点の暗がり）
+const contactShadowTexture=(()=>{try{const c=document.createElement('canvas');c.width=c.height=128;const g=c.getContext('2d'),r=g.createRadialGradient(64,64,4,64,64,62);
+  r.addColorStop(0,'rgba(0,0,0,.62)');r.addColorStop(.45,'rgba(0,0,0,.30)');r.addColorStop(1,'rgba(0,0,0,0)');g.fillStyle=r;g.fillRect(0,0,128,128);return new THREE.CanvasTexture(c);}catch(_){return null;}})();
+const contactShadowGeo=new THREE.PlaneGeometry(PH.R*3.1,PH.R*3.1);
+const ballShadow={};
 const ballMesh = {}, restRing = {};
-const sphereGeo = new THREE.SphereGeometry(PH.R, 36, 24);
+const sphereGeo = new THREE.SphereGeometry(PH.R, 48, 32);
 const ringGeo = new THREE.RingGeometry(PH.R * 0.78, PH.R * 1.06, 28);
 function setBallSet(defs) {
   for (const k in ballMesh) {
@@ -28429,13 +28524,15 @@ function setBallSet(defs) {
     restRing[k].material.dispose();
     delete restRing[k];
   }
+  for (const k in ballShadow) {scene.remove(ballShadow[k]);ballShadow[k].material.dispose();delete ballShadow[k];}
   for (const source of defs) {
     const def=S.app==='practice'&&!ENV.carom?ballDef(source.id):source;
-    const m = new THREE.Mesh(sphereGeo,
-      new THREE.MeshPhongMaterial({ map: ballTexture(def), shininess: 90, specular: 0x666666 }));
+    const m = new THREE.Mesh(sphereGeo, ballMaterial(def));
     m.castShadow = true;
     scene.add(m);
     ballMesh[def.id] = m;
+    if(contactShadowTexture){const sh=new THREE.Mesh(contactShadowGeo,new THREE.MeshBasicMaterial({map:contactShadowTexture,transparent:true,depthWrite:false}));
+      sh.rotation.x=-Math.PI/2;sh.renderOrder=1;scene.add(sh);ballShadow[def.id]=sh;}
     const r = new THREE.Mesh(ringGeo,
       new THREE.MeshBasicMaterial({ color: new THREE.Color(def.color), transparent: true, opacity: 0.85, side: THREE.DoubleSide }));
     r.rotation.x = -Math.PI / 2;
@@ -28841,7 +28938,28 @@ function updateStick() {
 // → 撞く → 手球がイメージボールの位置に着いたら俯瞰へ戻り、通った線を全体で見る。
 const PLAYER_CAM={phase:'address',t0:0,from:null,ghost:null,target:null,pocket:null,cueStart:null,ghostDist:0,walkMs:0,prevMode:'idle'};
 try{window.__playerCam=PLAYER_CAM;}catch(_){}
-function camPoseTop(aspect){const t=Math.tan(camera.fov*D2R/2),h=Math.max((W/2+.17)/(t*aspect),(H/2+.17)/t);return {pos:[0,h,0],look:[0,0,0],up:[0,0,-1]};}
+// 俯瞰：横長の画面は台を横に、縦長の画面は台を縦に（手前がヘッド側・奥がフット側）置いて画面いっぱいに見せる
+function topViewPortrait(aspect){return aspect<.92&&WEBGL_OK&&!ENV.carom;}
+// 盤面に重なる帯（種目の帯・下の情報帯）を避けて、台がその内側に収まるようにする（文字と台が被らない）
+let overlayInsetCache={t:0,top:0,bottom:0,h:1};
+function stageOverlayInsets(){
+  const now=performance.now();if(now-overlayInsetCache.t<400)return overlayInsetCache;
+  let top=0,bottom=0,h=1;
+  try{const gl=glCanvas.getBoundingClientRect();h=Math.max(1,gl.height);
+    for(const id of ['proHud','shotReadout']){const e=document.getElementById(id);if(!e)continue;const cs=getComputedStyle(e);
+      if(cs.display==='none'||cs.visibility==='hidden'||+cs.opacity===0)continue;const q=e.getBoundingClientRect();
+      if(q.bottom<=gl.top||q.top>=gl.bottom||q.width<gl.width*.5)continue;
+      if(q.top-gl.top<gl.height*.35)top=Math.max(top,q.bottom-gl.top+6);else bottom=Math.max(bottom,gl.bottom-q.top+6);}
+  }catch(_){}
+  overlayInsetCache={t:now,top,bottom,h};return overlayInsetCache;}
+function camPoseTop(aspect){const t=Math.tan(camera.fov*D2R/2),ins=stageOverlayInsets(),safe=Math.max(.45,(ins.h-ins.top-ins.bottom)/ins.h);
+  const portrait=topViewPortrait(aspect),up=portrait?[1,0,0]:[0,0,-1],
+    // 画面の縦方向に入れる長さ（縦置きは台の長辺）を、帯を除いた高さに収める
+    vLen=(portrait?W:H)/2+.17,hLen=(portrait?H:W)/2+.17,h=Math.max(hLen/(t*aspect),vLen/(t*safe)),
+    // 上下の帯の差の半分だけ、台の中心を帯の無い側へずらす
+    shift=((ins.top-ins.bottom)/2)/ins.h*(2*h*t);
+  const sx=up[0]*shift,sz=up[2]*shift;
+  return {pos:[sx,h,sz],look:[sx,0,sz],up};}
 function camPoseAddress(cue,aim){const dx=Math.cos(aim),dy=Math.sin(aim);
   return {pos:[cue[0]-dx*.85,.33,-(cue[1]-dy*.85)],look:[cue[0]+dx*.6,.02,-(cue[1]+dy*.6)],up:[0,1,0]};}
 function camLerpPose(a,b,k){const e=k<=0?0:k>=1?1:k*k*(3-2*k),m=(u,v)=>u.map((x,i)=>x+(v[i]-x)*e),up=m(a.up,b.up),n=Math.hypot(...up)||1;
@@ -28893,11 +29011,10 @@ function updateCamera() {
   const aspect = stage.clientWidth / Math.max(1, stage.clientHeight);
   camera.aspect = aspect;
   if (S.view === 'top') {
-    const t = Math.tan(camera.fov * D2R / 2);
-    const h = Math.max((W / 2 + 0.17) / (t * aspect), (H / 2 + 0.17) / t);
-    camera.up.set(0, 0, -1);
-    camera.position.set(0, h, 0);
-    camera.lookAt(0, 0, 0);
+    const pose=camPoseTop(aspect);
+    camera.up.set(pose.up[0],pose.up[1],pose.up[2]);
+    camera.position.set(pose.pos[0],pose.pos[1],pose.pos[2]);
+    camera.lookAt(pose.look[0],pose.look[1],pose.look[2]);
   } else if (S.view === 'player') {
     const pose=playerCinematicPose(aspect);
     camera.up.set(pose.up[0],pose.up[1],pose.up[2]);
@@ -50758,12 +50875,17 @@ function syncMeshes() {
     // 物理監査や探索用の一時配置は描画メッシュを持たない。描画同期が
     // ゲーム状態の復元を妨げないよう、メッシュ無しは正規に通過させる。
     if (!m) continue;
+    const sh=ballShadow[b.id];
     if (b.pocketed) {
       if (!sinks.some(s => s.b === b)) m.visible = false;
+      if(sh)sh.visible=false;
       continue;
     }
     m.visible = true;
     m.position.set(b.p[0], b.p[2], -b.p[1]);
+    // 跳ねて浮くと影は薄く広がる。台の外（落ちる途中）では出さない。
+    if(sh){const lift=Math.max(0,b.p[2]-PH.R),onBed=Math.abs(b.p[0])<W/2+.01&&Math.abs(b.p[1])<H/2+.01;
+      sh.visible=onBed&&lift<.25;sh.position.set(b.p[0],.0007,-b.p[1]);const k=1+lift*9;sh.scale.set(k,k,1);sh.material.opacity=Math.max(0,1-lift*7);}
   }
   if(PUZZLE.active)updatePuzzleMarkers();
 }
@@ -63467,9 +63589,9 @@ function renderCoachQuick(sel=0){
   const q=$('quickCoach');q.innerHTML='<div class="qcLead"><b>'+decision+' 成功'+coachProb(r)+'% · '+valueHead+' '+Math.round(win*100)+'%</b><span>'+summary+'</span><em>VISION '+vision+'</em></div>'
     +'<span class="qcCount">攻撃 '+offenceCount+'案 / 全'+Coach.recs.length+'案 ↔</span>'
     +Coach.recs.map((a,i)=>'<button class="qcChoice'+(i===sel?' on':'')+'" data-qc="'+i+'" aria-label="候補'+(i+1)+' '+coachKindName(a)+'">'+coachKindName(a)
+      // 小さな候補ボタンには「成功・勝率」だけ。次球やルートの詳細は「全候補」で読む（文字を詰め込まない）
       +'<small>成功'+coachProb(a)+'% · '+valueLabel+Math.round(((a.winProb??tournamentCandidateWin(a,coachChoiceRole(a)))||0)*100)+'%'
-      +(a.nextId?' · 次'+a.nextId+'番 '+(a.positionGrade||'未評価')+' '+Math.round((a.positionQuality||0)*100)+'%':'')
-      +(!a.escape&&routeLabel(a)?' · '+routeLabel(a):'')+'</small></button>').join('')
+      +'</small></button>').join('')
     +'<button class="qcDetail" data-qc-detail="1">全候補 '+Coach.recs.length+'</button>';
   q.classList.add('show');$('advData').style.display='none';$('advMsg').style.display='none';
   hint(decision==='ESCAPE'?'隠されても諦めない — 最も当たる脱出ラインをセット済み':decision==='COUNTER'?'迫る相手球を有効ゴールから遠ざけるラインをセット済み':decision==='DEFENCE'?'守って主導権を取る構えをセット済み':'最善ルートをセット済み — そのままショット、または候補をタップ');
@@ -74326,7 +74448,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 <script data-v6-source="scripts/16-nine-world-class-test.js">
 (function(){
   const api=window.BILLIARD_LAB_TEST_API,core=window.__api;if(!api||!core)return;
-  api.version='8.65.0';
+  api.version='8.66.0';
   api.nineWorldClassDecisionGate=async function(){
     const saved={balls:core.S.balls,rules:core.S.rules,turn:core.MATCH.turn,mode:core.MATCH.mode,opp:core.MATCH.opponent,tempo:core.MATCH.matchTempo};
     const cases=[
