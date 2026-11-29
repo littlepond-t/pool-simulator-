@@ -2078,6 +2078,16 @@ html body.ios:not(#_i1):not(#_i2):not(#_i3):not(#_i4) .envImpact span{color:var(
 html body.ios:not(#_i1):not(#_i2):not(#_i3):not(#_i4) hr,html body.ios:not(#_i1):not(#_i2):not(#_i3):not(#_i4) .settingGroup,html body.ios:not(#_i1):not(#_i2):not(#_i3):not(#_i4) .drawerSection{border-color:var(--ios-sep)!important}
 html body.ios:not(#_i1):not(#_i2):not(#_i3):not(#_i4) #modeSeg{display:flex!important}
 html body.ios:not(#_i1):not(#_i2):not(#_i3):not(#_i4) #modeSeg button{flex:1 1 0!important;min-width:0!important}
+html body.ios:not(#_i1):not(#_i2):not(#_i3):not(#_i4) #scoreBoard>:not(.playerPlate){background:var(--ios-fill)!important;color:var(--ios-label2)!important;border:0!important;border-radius:10px!important;box-shadow:none!important}
+html body.ios:not(#_i1):not(#_i2):not(#_i3):not(#_i4) .playerPlate small,html body.ios:not(#_i1):not(#_i2):not(#_i3):not(#_i4) .playerPlate .ballGroupLabel,html body.ios:not(#_i1):not(#_i2):not(#_i3):not(#_i4) .gradeBadge{background:var(--ios-fill)!important;color:var(--ios-label2)!important;border:0!important}
+html body.ios:not(#_i1):not(#_i2):not(#_i3):not(#_i4) [class*="chip"],html body.ios:not(#_i1):not(#_i2):not(#_i3):not(#_i4) [class*="Chip"]{background:var(--ios-bg2)!important;border:0!important;color:var(--ios-label)!important;box-shadow:none!important}
+html body.ios:not(#_i1):not(#_i2):not(#_i3):not(#_i4) #aiShotPlan{background:rgba(28,28,30,.94)!important;backdrop-filter:blur(24px) saturate(1.6)!important;-webkit-backdrop-filter:blur(24px) saturate(1.6)!important;border:0!important;border-radius:14px!important;box-shadow:0 8px 30px rgba(0,0,0,.45)!important}
+html body.ios:not(#_i1):not(#_i2):not(#_i3):not(#_i4) #aiShotPlan *{color:var(--ios-label)!important}
+html body.ios:not(#_i1):not(#_i2):not(#_i3):not(#_i4) #aiShotPlan em,html body.ios:not(#_i1):not(#_i2):not(#_i3):not(#_i4) #aiShotPlan .aiShotMetric em{color:var(--ios-label2)!important;font-style:normal!important}
+html body.ios:not(#_i1):not(#_i2):not(#_i3):not(#_i4) #aiShotPlan #aiShotActor{color:var(--ios-label2)!important;letter-spacing:0!important}
+html body.ios:not(#_i1):not(#_i2):not(#_i3):not(#_i4) #aiShotPlan .aiShotMetric{border-color:var(--ios-sep)!important}
+/* 撞いている最中の帯は「撞点・方向・厚み・速度・キュー角」だけ（解析の内部の言葉は出さない） */
+html body.ios:not(#_i1):not(#_i2):not(#_i3):not(#_i4) #aiShotPlan .aiShotPlanFoot{display:none!important}
 </style>
 <style data-v873-table-max>
 /* 台を一番大きく：横向きのスマホは、台を画面の高さいっぱいに置き、操作は右の細い列（台に被せない）へまとめる。 */
@@ -2134,6 +2144,28 @@ html body.tableMax #app #sideCol #advisor #quickCoach{padding:6px 8px!important;
 html body.tableMax #app #sideCol #advisor #quickCoach .qcLead{margin:0!important;padding:0!important;text-indent:0!important}
 html body.tableMax #app #sideCol #advisor #quickCoach .qcChoice{height:36px!important}
 html body.tableMax #app #sideCol #advisor #quickCoach:not(.show){display:none!important}
+/* 振り返りの帯も台に被せず、右の列のコーチの下へ */
+html body.tableMax #app #sideCol #shotReviewDock{position:static!important;inset:auto!important;left:auto!important;right:auto!important;top:auto!important;bottom:auto!important;transform:none!important;
+  width:auto!important;max-width:100%!important;min-width:0!important;margin:0!important;flex:0 0 auto!important;max-height:84px!important;overflow:hidden!important;box-sizing:border-box!important}
+html body.tableMax #app #sideCol #shotReviewDock *{max-width:100%!important;min-width:0!important}
+html body.tableMax #app #sideCol #shotReviewDock{display:grid!important;grid-template-columns:34px minmax(0,1fr) 34px!important;gap:4px!important;align-items:center!important;padding:5px!important;max-height:64px!important}
+html body.tableMax #app #sideCol #shotReviewDock .shotReviewNav{width:34px!important;height:34px!important;min-width:0!important;padding:0!important;font-size:14px!important}
+html body.tableMax #app #sideCol #shotReviewDock .shotReviewNav span{display:none!important}
+html body.tableMax #app #sideCol #shotReviewDock .shotReviewText{display:flex!important;flex-direction:column!important;min-width:0!important;overflow:hidden!important}
+html body.tableMax #app #sideCol #shotReviewDock .shotReviewText>*{font-size:10.5px!important;line-height:1.35!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important}
+html body.tableMax #app #sideCol #shotReviewDock #btnShotLearn,html body.tableMax #app #sideCol #shotReviewDock #shotReviewReason{display:none!important}
+html body.tableMax #app #sideCol #shotReviewDock:not(.reviewing) #shotReviewLive{display:none!important}
+html body.tableMax #app #sideCol #shotReviewDock.reviewing{grid-template-columns:34px minmax(0,1fr) 34px 34px!important}
+html body.tableMax #app #sideCol #shotReviewDock #shotReviewTitle{white-space:normal!important;text-overflow:clip!important}
+html body.tableMax #app #sideCol #shotReviewDock #shotReviewTitle{font-size:11px!important}
+html body.tableMax #app #sideCol #shotReviewDock .shotReviewText>#shotReviewDecision{white-space:normal!important;display:-webkit-box!important;-webkit-line-clamp:2!important;-webkit-box-orient:vertical!important}
+html body.tableMax #app #sideCol #aiThinkingPanel{position:static!important;inset:auto!important;left:auto!important;top:auto!important;right:auto!important;bottom:auto!important;transform:none!important;width:auto!important;max-width:100%!important;margin:0!important;flex:0 0 auto!important;box-sizing:border-box!important;z-index:auto!important}
+html body.tableMax.v6-mode-spectator #app #sideCol #advisor #advData{display:none!important}
+html body.tableMax #app #sideCol #aiShotPlan .aiShotPlanBody{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:4px 6px!important}
+html body.tableMax #app #sideCol #aiShotPlan .aiShotTipBall{display:none!important}
+html body.tableMax #app #sideCol #aiShotPlan .aiShotMetric{display:flex!important;flex-direction:column!important;min-width:0!important;border:0!important;padding:0!important}
+html body.tableMax #app #sideCol #aiShotPlan .aiShotMetric em{font-size:10px!important}
+html body.tableMax #app #sideCol #aiShotPlan .aiShotMetric strong{font-size:12px!important;white-space:nowrap!important;overflow:visible!important}
 html body.tableMax.v6-mode-spectator #app #sideCol #proHud #gameSelect{flex:1 1 100%!important}
 html body.tableMax.v6-mode-spectator #app #sideCol #proHud .hudBtn{flex:1 1 0!important}
 html body.tableMax #app #sideCol #advisor{max-height:96px!important}
@@ -2185,8 +2217,13 @@ html body.tableMax #app #sideCol #shotPaneCue .cuePresetRow{display:grid!importa
 html body.tableMax #app #sideCol #shotPaneCue .cuePresetRow button{min-width:0!important;padding:0 2px!important;font-size:11px!important;white-space:nowrap!important;writing-mode:horizontal-tb!important;height:30px!important}
 html body.tableMax #app #sideCol .shotPane{width:auto!important;max-width:100%!important;min-width:0!important;padding:6px!important;box-sizing:border-box!important}
 /* 縦向きのスマホ：種目の選択欄をモード切替のすぐ下へ詰め、台を上へ広げる（空いていた46ptの隙間を無くす） */
-@media (orientation:portrait) and (max-width:520px){html body #app #stage #proHud{top:4px!important}}
-html body.tableMax.v6-mode-spectator #app #sideCol #advisor{flex:1 1 auto!important;max-height:none!important}
+@media (orientation:portrait) and (max-width:520px){html body #app #stage #proHud{top:4px!important}
+  /* 縦向きも台を最大に：タイトルの段を外し（使い方・バージョンはメニューの中）、種目欄の枠を外して詰める */
+  html body.ios #app #brandHeader{display:none!important}
+  html body.ios #app{grid-template-rows:auto minmax(0,1fr) auto!important;padding-top:env(safe-area-inset-top,0px)!important}
+  html body.ios #app #stage #proHud{background:transparent!important;border:0!important;box-shadow:none!important;padding:0 6px!important;left:0!important;right:0!important;inset:auto 0 auto 0!important}
+}
+html body.tableMax.v6-mode-spectator #app #sideCol #advisor{flex:0 1 auto!important;max-height:none!important;min-height:0!important}
 html body.tableMax.v6-mode-spectator #app #sideCol #advisor #advMsg{font-size:12px!important;line-height:1.5!important}
 </style>
 <style data-v869-one-menu>
@@ -2208,7 +2245,7 @@ html body #mobileMenuDrawer .drawerHead>div{min-height:0!important}
 <section class="noJsCard">
 <b>このプレビューではゲームを実行できません</b>
 <p>iPhoneの添付ファイル表示・クイックルックではJavaScriptが停止するため、盤面もボタンも動きません。SafariまたはGitHub Pagesの公開URLで開いてください。</p>
-<small>REAL POOL SIMULATOR · BILLIARDS LABO · Version 8.73.0</small>
+<small>REAL POOL SIMULATOR · BILLIARDS LABO · Version 8.74.0</small>
 </section>
 </div>
 </noscript>
@@ -2228,7 +2265,7 @@ html body #mobileMenuDrawer .drawerHead>div{min-height:0!important}
 <div class="runtimeGateLogo">REAL POOL SIMULATOR</div>
 <h1>BILLIARDS LABO</h1>
 <p class="splashProducer">produced by littlepond</p>
-<p class="splashVersion">Version 8.73.0</p>
+<p class="splashVersion">Version 8.74.0</p>
 </section>
 </div>
 <script data-v6-source="scripts/00-boot-diagnostics.js">
@@ -2275,7 +2312,7 @@ html body #mobileMenuDrawer .drawerHead>div{min-height:0!important}
 <div class="brandTitles">
 <h1>REAL POOL SIMULATOR</h1>
 <h2>BILLIARDS LABO</h2>
-<div class="brandMeta"><span>produced by littlepond</span><b>Ver. 8.73.0</b></div>
+<div class="brandMeta"><span>produced by littlepond</span><b>Ver. 8.74.0</b></div>
 </div>
 <div class="brandActions">
 <button aria-label="使い方" id="btnBrandHelp" type="button"><i>?</i><span>使い方</span></button>
@@ -2308,7 +2345,7 @@ html body #mobileMenuDrawer .drawerHead>div{min-height:0!important}
 </div>
 </div>
 <div id="proHud">
-<span id="proBadge">REAL POOL SIMULATOR <small>v8.73.0 · BILLIARDS LABO</small></span>
+<span id="proBadge">REAL POOL SIMULATOR <small>v8.74.0 · BILLIARDS LABO</small></span>
 <span aria-label="REAL ENGINE 6 稼働中" id="engineStatus" role="status"><i></i><b>REAL ENGINE 6</b><small>IMPACT · SPIN · POCKET · STRATEGY</small></span>
 <span class="hudLabel">GAME</span>
 <select aria-label="ゲーム種目" class="hudSelect" id="gameSelect">
@@ -2360,10 +2397,10 @@ html body #mobileMenuDrawer .drawerHead>div{min-height:0!important}
 <div aria-atomic="true" aria-live="polite" id="placementFeedback" role="status"></div>
 <section aria-label="ショット履歴レビュー" aria-live="polite" id="shotReviewDock">
 <button aria-label="一手前を確認" class="shotReviewNav" disabled="" id="btnReviewBack" type="button">↶<span>前手</span></button>
-<div class="shotReviewText"><b id="shotReviewTitle">SHOT REVIEW</b><span id="shotReviewDecision">ショット後に選択内容を確認できます</span><small id="shotReviewReason">AI対戦・通常対戦の盤面、撞点、力、選択理由を保存します</small>
+<div class="shotReviewText"><b id="shotReviewTitle">ふり返り</b><span id="shotReviewDecision">ショット後に選択内容を確認できます</span><small id="shotReviewReason">AI対戦・通常対戦の盤面、撞点、力、選択理由を保存します</small>
 <button id="btnShotLearn" type="button" hidden aria-controls="shotLearningPanel" aria-expanded="false">一手を学ぶ</button></div>
 <button aria-label="一手先を確認" class="shotReviewNav" disabled="" id="btnReviewForward" type="button">↷<span>次手</span></button>
-<button aria-label="現在の試合へ戻る" class="shotReviewNav" id="shotReviewLive" type="button">LIVE<span>現在へ</span></button>
+<button aria-label="現在の試合へ戻る" class="shotReviewNav" id="shotReviewLive" type="button">今<span>現在へ</span></button>
 </section>
 <aside id="shotLearningPanel" aria-labelledby="shotLearningTitle" hidden>
   <div id="shotLearningHead"><h2 id="shotLearningTitle" tabindex="-1">一手を学ぶ</h2>
@@ -2572,7 +2609,7 @@ html body #mobileMenuDrawer .drawerHead>div{min-height:0!important}
 <p class="mobileMenuNote">試合の設定＝相手・腕前・ルールの細かい決まり／台と道具＝ラシャ・ポケット・球・キュー・あなたの腕前</p>
 </div>
 <div class="mobileHelp">普段は、①的球をタップ ②入れたいポケットをタップ ③スピードを決めてショット。空クッションやセーフティは盤面をなぞって自由に狙えます。手球はフリーボール時だけ直接動かせます。</div>
-<div class="appCredit"><b>REAL POOL SIMULATOR · Version 8.73.0</b><span>BILLIARDS LABO · produced by littlepond</span></div>
+<div class="appCredit"><b>REAL POOL SIMULATOR · Version 8.74.0</b><span>BILLIARDS LABO · produced by littlepond</span></div>
 </section>
 </div>
 <div aria-hidden="true" class="drawer" id="proShotDrawer">
@@ -2681,7 +2718,7 @@ html body #mobileMenuDrawer .drawerHead>div{min-height:0!important}
 <div class="settingRow"><label>乱数シード</label><input id="seedInput" type="number" value="20260711"/></div>
 <div class="settingRow"><label>予測線</label><select id="guideMode"><option value="full">全軌道</option><option value="contact">接触まで</option><option value="none">非表示</option></select></div>
 </div>
-<div class="appCredit"><b>REAL POOL SIMULATOR · Version 8.73.0</b><span>BILLIARDS LABO · produced by littlepond</span></div>
+<div class="appCredit"><b>REAL POOL SIMULATOR · Version 8.74.0</b><span>BILLIARDS LABO · produced by littlepond</span></div>
 <div class="drawerActions"><button id="btnEnvStandard" type="button">競技標準・予測一致へ戻す</button><button class="primary" data-close="labDrawer" type="button">適用して閉じる</button></div>
 </section>
 </div>
@@ -14318,6 +14355,7 @@ function cloneBall(b) {
     masseGrip: b.masseGrip || 0,
     _travel:b._travel||0,
     _motionTime:b._motionTime||0,
+    pocketSpeed:b.pocketSpeed??null,
     _surface:b._surface?{...b._surface}:null,
     delivery:b.delivery?{...b.delivery}:null
   };
@@ -14714,7 +14752,7 @@ function checkPockets(b) {
     const speed = hyp2(b.v[0], b.v[1]);
     const acceptance=REAL_ENGINE.pocketAcceptance(pk,b,shelf);
     if (lat > acceptance.window) continue;
-    b.pocketed = true; b.pocket = pk;b.pocketAcceptance=acceptance; return true;
+    b.pocketed = true; b.pocket = pk;b.pocketAcceptance=acceptance;b.pocketSpeed=speed; return true;
   }
   return false;
 }
@@ -15259,7 +15297,7 @@ function simulateShot(srcBalls, prm, opts) {
   const result={
     paths, firstHit, sepDeg, events, strikeInfo,stopped:allStopped(balls),engine:BILLIARDS_ENGINE_META,travelById:{0:cueTravel},
     peakDisplacementById:peakId==null?{}:{[peakId]:peakDisplacement},
-    final: balls.map(b => ({ id: b.id, p: b.p.slice(), pocketed: b.pocketed, off: b.off, pocket: b.pocket ? b.pocket.type : null, pocketKey: pocketKey(b.pocket) })),
+    final: balls.map(b => ({ id: b.id, p: b.p.slice(), pocketed: b.pocketed, off: b.off, pocket: b.pocket ? b.pocket.type : null, pocketKey: pocketKey(b.pocket), pocketSpeed: b.pocketed ? (b.pocketSpeed ?? null) : null })),
     motionState:o.preserveMotionState===true?balls.map(cloneBall):null,
     duration: t,
   };
@@ -15974,7 +16012,7 @@ if(typeof module!=='undefined')module.exports=RULES_DOMAIN;
 // DOM、描画、乱数、試合進行から独立したV6の意思決定契約。
 // AI、コーチ、実行直前監査、Node回帰試験は同じ判定を共有する。
 const STRATEGY_DOMAIN=(()=>{
-  const VERSION='8.73.0',MINIMUM_PLANNING_WINDOW=3;
+  const VERSION='8.74.0',MINIMUM_PLANNING_WINDOW=3;
   // 「理想値」は候補順位、「上限値」は物理的に不自然な線だけを落とす。
   // v6.0 は理想値をそのまま絶対上限にしていたため、合法で展開の良い線まで
   // 全滅し、弱い緊急ブレイクへ落ちることがあった。
@@ -28062,7 +28100,7 @@ globalThis.__BILLIARD_EXACT_ATTACK_WIDTH_CERTIFICATES__ = Object.freeze({
 'use strict';
 const D2R = Math.PI / 180, R2D = 180 / Math.PI;
 const $ = id => document.getElementById(id);
-const APP_VERSION='8.73.0';
+const APP_VERSION='8.74.0';
 const SUSPENDED_PLAY_MODES=Object.freeze(['lesson','puzzle']);
 const CLOTH_THEMES={
   blue:{label:'トーナメントブルー',cloth:'#1d6aa8',cushion:'#18598f'},
@@ -29147,44 +29185,6 @@ function updateStick() {
 // イメージボールに着いたら、同じ向きのまま引いて全体へ。指2本（ホイール）でいつでも拡大縮小できる。
 const PLAYER_CAM={phase:'address',t0:0,from:null,cueStart:null,ghostDist:0,walkMs:0,prevMode:'idle',zoom:1,heading:0};
 try{window.__playerCam=PLAYER_CAM;}catch(_){}
-function camPoseAddress(cue,aim,zoom=PLAYER_CAM.zoom){const dx=Math.cos(aim),dy=Math.sin(aim),z=clamp(zoom,.55,3.4),back=.85*z,hgt=.33*Math.pow(z,1.25);
-  return {pos:[cue[0]-dx*back,hgt,-(cue[1]-dy*back)],look:[cue[0]+dx*.6/Math.max(1,z*.7),.02,-(cue[1]+dy*.6/Math.max(1,z*.7))],up:[0,1,0]};}
-// 全体：構えていた向き（狙いの方向）のまま、台の中心を見下ろす高い位置。画面の縦横比で台全体が入る距離にする。
-function camPoseOverview(aspect,heading){const dx=Math.cos(heading),dy=Math.sin(heading),t=Math.tan(camera.fov*D2R/2),
-    ins=stageOverlayInsets(),safe=Math.max(.45,(ins.h-ins.top-ins.bottom)/ins.h),
-    along=Math.abs(dx)*W+Math.abs(dy)*H,across=Math.abs(dy)*W+Math.abs(dx)*H,
-    dist=Math.max((across/2+.25)/(t*aspect),(along/2+.25)/(t*.78*safe))*1.02,el=58*D2R;
-  return {pos:[-dx*dist*Math.cos(el),dist*Math.sin(el),dy*dist*Math.cos(el)],look:[dx*.05,0,-dy*.05],up:[0,1,0]};}
-function camLerpPose(a,b,k){const e=k<=0?0:k>=1?1:k*k*(3-2*k),m=(u,v)=>u.map((x,i)=>x+(v[i]-x)*e),up=m(a.up,b.up),n=Math.hypot(...up)||1;
-  return {pos:m(a.pos,b.pos),look:m(a.look,b.look),up:up.map(x=>x/n)};}
-// 手球から狙いの方向へ進んで最初に当たる球までの距離（撞いた後、イメージボールに着いたら引くため）
-function playerGhostAlong(aim){const cue=cueBall();if(!cue)return null;const dx=Math.cos(aim),dy=Math.sin(aim);let best=null;
-  for(const b of S.balls){if(b.id===0||b.pocketed||b.off)continue;const rx=b.p[0]-cue.p[0],ry=b.p[1]-cue.p[1],t=rx*dx+ry*dy;if(t<=0)continue;
-    const perp=Math.abs(rx*dy-ry*dx);if(perp>=2*PH.R)continue;const back=Math.sqrt(4*PH.R*PH.R-perp*perp),d=t-back;if(!best||d<best.d)best={d};}
-  return best?{dist:best.d}:null;}
-function startPlayerWalkIn(aim,fast=false){
-  if(!cueBall()||S.view!=='player')return 0;
-  const scale=Math.max(1,Number(window.__auditTimeScale)||1),ms=(fast?700:1150)/scale;
-  Object.assign(PLAYER_CAM,{phase:'walk',t0:performance.now(),from:PLAYER_CAM.last||null,walkMs:ms,heading:aim});
-  return ms;}
-function playerCinematicPose(aspect){
-  const now=performance.now(),cue=cueBall(),C=PLAYER_CAM;
-  if(!cue){const o=camPoseOverview(aspect,C.heading);C.last=o;return o;}
-  const mode=S.mode;
-  if(mode==='running'&&C.prevMode!=='running'){const g=playerGhostAlong(S.aim);
-    Object.assign(C,{phase:'follow',t0:now,cueStart:[cue.p[0],cue.p[1]],ghostDist:g?g.dist:.3,launchPose:camPoseAddress(cue.p,S.aim),heading:S.aim});}
-  if(mode!=='running'&&C.prevMode==='running')Object.assign(C,{phase:'overview',t0:now,from:C.last||null});
-  C.prevMode=mode;
-  let pose;
-  if(C.phase==='follow'){const moved=Math.hypot(cue.p[0]-C.cueStart[0],cue.p[1]-C.cueStart[1]);
-    if(moved>=C.ghostDist-PH.R*.2||now-C.t0>1600){C.phase='overview';C.t0=now;C.from=C.launchPose;}
-    pose=C.launchPose;}
-  if(C.phase==='overview'){const o=camPoseOverview(aspect,C.heading);pose=C.from?camLerpPose(C.from,o,(now-C.t0)/1100):o;}
-  else if(C.phase==='walk'){const k=(now-C.t0)/Math.max(1,C.walkMs),addr=camPoseAddress(cue.p,S.aim);
-    pose=camLerpPose(C.from||camPoseOverview(aspect,S.aim),addr,k);if(k>=1)C.phase='address';}
-  if(!pose)pose=camPoseAddress(cue.p,S.aim);
-  C.last=pose;return pose;}
-
 // 俯瞰：横長の画面は台を横に、縦長の画面は台を縦に（手前がヘッド側・奥がフット側）置いて画面いっぱいに見せる
 function topViewPortrait(aspect){return aspect<.92&&WEBGL_OK&&!ENV.carom;}
 // 盤面に重なる帯（種目の帯・下の情報帯）を避けて、台がその内側に収まるようにする（文字と台が被らない）
@@ -29210,8 +29210,8 @@ function stageOverlayInsets(){
   let gt=0,gb=h;try{const gl=glCanvas.getBoundingClientRect();gt=gl.top;gb=gl.bottom;}catch(_){}
   const mode=(document.body.className.match(/v6-mode-[\w-]+/)||[''])[0],key=[window.innerWidth,window.innerHeight,mode,S.app].join('|');
   if(overlayInsetSticky.key!==key){
-    // 縦画面の観戦は、下に「解説・振り返り・考え中」の帯が重なって出る。最初から画面の20%を空けておく。
-    const preBottom=window.innerHeight>window.innerWidth&&/spectator/.test(mode)?window.innerHeight*.80:Infinity;
+    // 縦画面の観戦は、下に「解説・振り返り・考え中」の帯が重なって出る。最初から画面の下17%を空けておく（撞いている最中の帯の実際の高さ。途中で台が縮まないように）。
+    const preBottom=window.innerHeight>window.innerWidth&&/spectator/.test(mode)?window.innerHeight*.83:Infinity;
     overlayInsetSticky={key,topY:-Infinity,bottomY:preBottom};}
   overlayInsetSticky.topY=Math.max(overlayInsetSticky.topY,gt+top);overlayInsetSticky.bottomY=Math.min(overlayInsetSticky.bottomY,gb-bottom);
   overlayInsetCache={t:now,top:Math.max(0,overlayInsetSticky.topY-gt),bottom:Math.max(0,gb-overlayInsetSticky.bottomY),h};return overlayInsetCache;}
@@ -29223,50 +29223,91 @@ function camPoseTop(aspect){const t=Math.tan(camera.fov*D2R/2),ins=stageOverlayI
     shift=((ins.top-ins.bottom)/2)/ins.h*(2*h*t);
   const sx=up[0]*shift,sz=up[2]*shift;
   return {pos:[sx,h,sz],look:[sx,0,sz],up};}
-function camPoseAddress(cue,aim){const dx=Math.cos(aim),dy=Math.sin(aim);
-  return {pos:[cue[0]-dx*.85,.33,-(cue[1]-dy*.85)],look:[cue[0]+dx*.6,.02,-(cue[1]+dy*.6)],up:[0,1,0]};}
+// ---------- プレイヤー目線（画面を一度も切り替えない、選手の体の動き） ----------
+// 構え（前屈み）→ 撞いたら体を起こして一歩下がり、台全体が入る立った目線へ → 球が止まってもそのまま
+// → 次の一打（AI）は、的球とポケットを結ぶ線の後ろ（台の縁）へ歩いて線を確かめ → 手球の後ろへ回って → 前屈みで構え。
+// 人が撞く時は、狙いに触れたら今の目線から構えへ下りる。ピンチは今の場面の距離だけを変える（AIの手番はその一打だけ手動優先）。
+function camPoseAddress(cue,aim,zoom=PLAYER_CAM.zoom||1){const dx=Math.cos(aim),dy=Math.sin(aim),z=clamp(zoom,.6,3.2),back=.85*z,hgt=.33*Math.pow(z,1.1);
+  return {pos:[cue[0]-dx*back,hgt,-(cue[1]-dy*back)],look:[cue[0]+dx*.6/Math.max(1,z*.7),.02,-(cue[1]+dy*.6/Math.max(1,z*.7))],up:[0,1,0]};}
 function camLerpPose(a,b,k){const e=k<=0?0:k>=1?1:k*k*(3-2*k),m=(u,v)=>u.map((x,i)=>x+(v[i]-x)*e),up=m(a.up,b.up),n=Math.hypot(...up)||1;
   return {pos:m(a.pos,b.pos),look:m(a.look,b.look),up:up.map(x=>x/n)};}
-// 手球から狙いの方向へ進んで最初に当たる球と、その時の手球の位置（イメージボール）
+// 立った目線：撞いた向き（heading）の手前側に立ち、一歩下がって台全体が入る高さ・距離（画面の縦横比と帯を考える）。
+function camPoseStand(aspect,heading,zoom=1){
+  // 一歩下がって台全体を見る向き：横長の画面は台の長い辺の側から、縦長の画面は短い辺の側から（どちらも撞いた人のいる側）。
+  // 画面の形に台の形を合わせるので、台がいちばん大きく見える。
+  const hv=aspect>=1?(Math.sin(heading)>=0?Math.PI/2:-Math.PI/2):(Math.cos(heading)>=0?0:Math.PI);heading=hv;
+  const dx=Math.cos(heading),dy=Math.sin(heading),el=50*D2R,
+    ins=stageOverlayInsets(),safe=Math.max(.45,(ins.h-ins.top-ins.bottom)/ins.h),t=Math.tan(camera.fov*D2R/2),
+    // 撞いた向きの手前から台の中心を見下ろす向き（三次元：x=台の長辺、z=-台の短辺）
+    f=[dx*Math.cos(el),-Math.sin(el),-dy*Math.cos(el)],look=[dx*.10,0,-dy*.10],
+    rr=[f[2],0,-f[0]],rn=Math.hypot(rr[0],rr[2])||1,r=[rr[0]/rn,0,rr[2]/rn],u=[r[1]*f[2]-r[2]*f[1],r[2]*f[0]-r[0]*f[2],r[0]*f[1]-r[1]*f[0]],
+    cx=W/2+.19,cz=H/2+.19,corners=[[cx,cz],[cx,-cz],[-cx,cz],[-cx,-cz]],
+    fits=d=>{const pos=[look[0]-f[0]*d,look[1]-f[1]*d,look[2]-f[2]*d];let m=0;
+      for(const [x,z] of corners){const v=[x-pos[0],-pos[1],z-pos[2]],zz=v[0]*f[0]+v[1]*f[1]+v[2]*f[2];if(zz<=.05)return 9;
+        const xx=(v[0]*r[0]+v[1]*r[1]+v[2]*r[2])/(zz*t*aspect),yy=(v[0]*u[0]+v[1]*u[1]+v[2]*u[2])/(zz*t*safe);m=Math.max(m,Math.abs(xx),Math.abs(yy));}
+      return m;};
+  // 台の四隅がちょうど画面に収まる距離を二分探索（一歩下がって台全体が見える所）
+  let lo=.6,hi=12;for(let i=0;i<28;i++){const mid=(lo+hi)/2;if(fits(mid)>.98)lo=mid;else hi=mid;}
+  const d=hi*clamp(zoom,.55,1.8);
+  return {pos:[look[0]-f[0]*d,look[1]-f[1]*d,look[2]-f[2]*d],look,up:[0,1,0]};}
+// 台の縁を回る道（角を丸めた長方形）：sは周の位置（0〜1）。人は台の上を突っ切らず、縁を歩いて回る。
+const PCAM_RIM=.42;
+function camRimPerimeter(){const a=W/2+PCAM_RIM,b=H/2+PCAM_RIM;return 4*(a+b);}
+function camRimPoint(sv){const a=W/2+PCAM_RIM,b=H/2+PCAM_RIM,P=4*(a+b);let d=((sv%1)+1)%1*P;
+  if(d<2*a)return [-a+d,-b];d-=2*a;if(d<2*b)return [a,-b+d];d-=2*b;if(d<2*a)return [a-d,b];d-=2*a;return [-a,b-d];}
+function camRimParam(x,y){const a=W/2+PCAM_RIM,b=H/2+PCAM_RIM,P=4*(a+b);
+  // 中心から(x,y)方向へ伸ばした線が縁の道と交わる所
+  const k=Math.min(a/Math.max(1e-6,Math.abs(x)),b/Math.max(1e-6,Math.abs(y))),px=x*k,py=y*k;
+  if(Math.abs(py+b)<1e-4)return (px+a)/P;if(Math.abs(px-a)<1e-4)return (2*a+py+b)/P;if(Math.abs(py-b)<1e-4)return (2*a+2*b+a-px)/P;return (4*a+2*b+b-py)/P;}
+// 点pから方向(ux,uy)へ伸ばした線が縁の道と交わる所（線を確かめる立ち位置）
+function camRimHit(p,ux,uy){const a=W/2+PCAM_RIM,b=H/2+PCAM_RIM;let t=Infinity;
+  if(ux>1e-6)t=Math.min(t,(a-p[0])/ux);if(ux<-1e-6)t=Math.min(t,(-a-p[0])/ux);if(uy>1e-6)t=Math.min(t,(b-p[1])/uy);if(uy<-1e-6)t=Math.min(t,(-b-p[1])/uy);
+  return Number.isFinite(t)?[p[0]+ux*t,p[1]+uy*t]:[p[0],p[1]];}
+function camRimWalk(s0,s1,k){let d=s1-s0;if(d>.5)d-=1;if(d<-.5)d+=1;return camRimPoint(s0+d*k);}
+// 手球から狙いの方向へ進んで最初に当たる球と、その時の手球の位置（イメージボール）、的球が向かうポケット
 function playerGhostAlong(aim){const cue=cueBall();if(!cue)return null;const dx=Math.cos(aim),dy=Math.sin(aim);let best=null;
   for(const b of S.balls){if(b.id===0||b.pocketed||b.off)continue;const rx=b.p[0]-cue.p[0],ry=b.p[1]-cue.p[1],t=rx*dx+ry*dy;if(t<=0)continue;
     const perp=Math.abs(rx*dy-ry*dx);if(perp>=2*PH.R)continue;const back=Math.sqrt(4*PH.R*PH.R-perp*perp),d=t-back;if(!best||d<best.d)best={d,id:b.id};}
   if(!best)return null;const ob=S.balls.find(b=>b.id===best.id);
-  // 的球が向かうポケット：イメージボール→的球の方向に一番近いポケット
   const gx=cue.p[0]+dx*best.d,gy=cue.p[1]+dy*best.d,ux=ob.p[0]-gx,uy=ob.p[1]-gy,un=Math.hypot(ux,uy)||1;let pk=null,pb=-2;
   for(const P of POCKETS){const vx=P.x-ob.p[0],vy=P.y-ob.p[1],vn=Math.hypot(vx,vy)||1,c=(ux*vx+uy*vy)/(un*vn);if(c>pb){pb=c;pk=[P.x,P.y];}}
   return {ghost:[gx,gy],dist:best.d,target:[ob.p[0],ob.p[1]],pocket:pk};}
+// 次の一打への歩き：①的球とポケットを結ぶ線の後ろ（台の縁）で線を確かめる ②縁を歩いて手球の後ろへ ③前屈みで構え
 function startPlayerWalkIn(aim,fast=false){
   const cue=cueBall();if(!cue||S.view!=='player')return 0;const g=playerGhostAlong(aim);
-  const scale=Math.max(1,Number(window.__auditTimeScale)||1),ms=(g?(fast?1500:2300):(fast?600:900))/scale;
-  Object.assign(PLAYER_CAM,{phase:'walk',t0:performance.now(),from:PLAYER_CAM.last||null,ghost:g?.ghost||null,target:g?.target||null,pocket:g?.pocket||null,walkMs:ms,walkAim:aim});
+  const scale=Math.max(1,Number(window.__auditTimeScale)||1),ms=(g?(fast?2700:4300):(fast?1000:1500))/scale;
+  Object.assign(PLAYER_CAM,{phase:'walk',t0:performance.now(),from:PLAYER_CAM.last||null,ghost:g?.ghost||null,target:g?.target||null,pocket:g?.pocket||null,walkMs:ms,walkAim:aim,manual:false,craneMid:undefined});
   return ms;}
 function playerCinematicPose(aspect){
-  const now=performance.now(),cue=cueBall(),top=camPoseTop(aspect);
-  if(!cue){PLAYER_CAM.last=top;return top;}
-  const C=PLAYER_CAM,mode=S.mode;
-  // 撞いた瞬間：その場の構えの目線で手球を追い、イメージボールの位置に着いたら俯瞰へ
-  if(mode==='running'&&C.prevMode!=='running'){const g=playerGhostAlong(S.aim);
-    Object.assign(C,{phase:'follow',t0:now,cueStart:[cue.p[0],cue.p[1]],ghostDist:g?g.dist:.3,launchPose:camPoseAddress(cue.p,S.aim)});}
-  if(mode!=='running'&&C.prevMode==='running')Object.assign(C,{phase:'overview',t0:now,from:C.last||top});
+  const now=performance.now(),cue=cueBall(),C=PLAYER_CAM;
+  if(!cue){const st=camPoseStand(aspect,C.heading||0,C.standZoom||1);C.last=st;return st;}
+  const mode=S.mode;
+  // 撞いた瞬間：構えの目線から、体を起こして一歩下がり、立った目線（台全体が入る）へ。球を追いながら上がっていく。
+  if(mode==='running'&&C.prevMode!=='running')Object.assign(C,{phase:'rise',t0:now,from:C.last||camPoseAddress(cue.p,S.aim),heading:S.aim,standZoom:C.manual?C.standZoom:1});
   C.prevMode=mode;
   let pose;
-  if(C.phase==='follow'){const moved=Math.hypot(cue.p[0]-C.cueStart[0],cue.p[1]-C.cueStart[1]);
-    if(moved>=C.ghostDist-PH.R*.2||now-C.t0>1600){C.phase='overview';C.t0=now;C.from=C.launchPose;}
-    pose=C.launchPose;}
-  if(C.phase==='overview'){pose=camLerpPose(C.from||top,top,(now-C.t0)/650);}
+  if(C.phase==='rise'||C.phase==='stand'){const st=camPoseStand(aspect,C.heading??S.aim,C.standZoom||1);
+    if(C.phase==='rise'){const k=(now-C.t0)/1500;pose=camLerpPose(C.from||st,st,k);if(k>=1)C.phase='stand';}else pose=st;}
   else if(C.phase==='walk'){
-    const k=(now-C.t0)/Math.max(1,C.walkMs),addr=camPoseAddress(cue.p,S.aim),start=C.from||top;
+    const k=(now-C.t0)/Math.max(1,C.walkMs),addr=camPoseAddress(cue.p,S.aim),start=C.from||camPoseStand(aspect,C.heading??S.aim,1);
     if(!C.ghost){pose=camLerpPose(start,addr,k);}
-    else{const g=C.ghost,t=C.target,pk=C.pocket||t,ax=Math.cos(C.walkAim),ay=Math.sin(C.walkAim),
-        // ①ポケットの後ろから的球とイメージボールを見る ②イメージボール ③手球 ④構え
-        bx=t[0]-pk[0],by=t[1]-pk[1],bn=Math.hypot(bx,by)||1,
-        k1={pos:[pk[0]+bx/bn*-.05,.22,-(pk[1]+by/bn*-.05)],look:[g[0],.02,-g[1]],up:[0,1,0]},
-        k2={pos:[g[0]-ax*.42,.17,-(g[1]-ay*.42)],look:[g[0],.02,-g[1]],up:[0,1,0]},
-        k3={pos:[cue.p[0]-ax*.40,.22,-(cue.p[1]-ay*.40)],look:[cue.p[0],.02,-cue.p[1]],up:[0,1,0]};
-      pose=k<.22?camLerpPose(start,k1,k/.22):k<.45?camLerpPose(k1,k2,(k-.22)/.23):k<.70?camLerpPose(k2,k3,(k-.45)/.25):camLerpPose(k3,addr,(k-.70)/.30);}
+    else{const t=C.target,pk=C.pocket||t,g=C.ghost,ax=Math.cos(C.walkAim),ay=Math.sin(C.walkAim),
+        ux=t[0]-pk[0],uy=t[1]-pk[1],un=Math.hypot(ux,uy)||1,
+        readXY=camRimHit(t,ux/un,uy/un),readS=camRimParam(readXY[0],readXY[1]),
+        cueXY=camRimHit(cue.p,-ax,-ay),cueS=camRimParam(cueXY[0],cueXY[1]),
+        // ① 線を確かめる立ち位置：的球の後ろの縁、少し屈んで的球とポケットを結ぶ線を見る
+        read={pos:[readXY[0],.62,-readXY[1]],look:[(t[0]+pk[0])/2,0,-(t[1]+pk[1])/2],up:[0,1,0]},
+        // ② 手球の後ろの縁：立った目線でイメージボールを見る
+        behind={pos:[cueXY[0],.72,-cueXY[1]],look:[g[0],0,-g[1]],up:[0,1,0]};
+      // 縁を歩く距離が長い時（台の反対側へ回る時）は、走らずに一度体を起こして台全体を見ながら回り込む
+      if(C.craneMid===undefined){let dd=Math.abs(cueS-readS);if(dd>.5)dd=1-dd;C.craneMid=dd*camRimPerimeter()>2.4?camPoseStand(aspect,C.walkAim,.85):null;}
+      if(k<.26)pose=camLerpPose(start,read,k/.26);
+      else if(k<.40)pose=read; // 一呼吸、線を見る
+      else if(k<.72&&C.craneMid){const kk=(k-.40)/.32;pose=kk<.5?camLerpPose(read,C.craneMid,kk/.5):camLerpPose(C.craneMid,behind,(kk-.5)/.5);}
+      else if(k<.72){const kk=(k-.40)/.32,e=kk*kk*(3-2*kk),xy=camRimWalk(readS,cueS,e);pose={pos:[xy[0],.62+.10*e,-xy[1]],look:[(read.look[0])*(1-e)+g[0]*e,0,read.look[2]*(1-e)-g[1]*e],up:[0,1,0]};}
+      else pose=camLerpPose(behind,addr,(k-.72)/.28);}
     if(k>=1)C.phase='address';}
-  if(!pose)pose=camPoseAddress(cue.p,S.aim);
+  if(!pose||C.phase==='address')pose=camPoseAddress(cue.p,S.aim);
   C.last=pose;return pose;}
 
 // ---------- カメラ ----------
@@ -29384,8 +29425,8 @@ glCanvas.addEventListener('pointerdown', e => {
   if (pointers.size === 2 && S.view === 'player') {
     // プレイヤー視点の拡大縮小：全体を見ている時に指を広げると、構えの目線へ寄っていく
     const pts = [...pointers.values()];
-    if(PLAYER_CAM.phase==='overview'||PLAYER_CAM.phase==='walk'){PLAYER_CAM.phase='address';PLAYER_CAM.zoom=3.0;}
-    drag = { type: 'pzoom', d0: Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y), z0: PLAYER_CAM.zoom };
+    const standing=PLAYER_CAM.phase==='rise'||PLAYER_CAM.phase==='stand';PLAYER_CAM.manual=true;
+    drag = { type: 'pzoom', d0: Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y), z0: standing?(PLAYER_CAM.standZoom||1):PLAYER_CAM.zoom, standing };
     return;
   }
   if (pointers.size > 1) return;
@@ -29421,7 +29462,7 @@ glCanvas.addEventListener('pointerdown', e => {
   }
   else if (S.view === 'player') {drag = { type: 'pAim', x: e.clientX, y: e.clientY, aim0: S.aim, elev0: S.elev };
     // 俯瞰で全体を見た後、狙いに触れたら構えに入る（短めのウォークイン）
-    if(PLAYER_CAM.phase==='overview'&&S.mode==='idle')startPlayerWalkIn(S.aim,true);}
+    if((PLAYER_CAM.phase==='stand'||PLAYER_CAM.phase==='rise')&&S.mode==='idle'&&!aiControlsTurn())Object.assign(PLAYER_CAM,{phase:'walk',t0:performance.now(),from:PLAYER_CAM.last||null,ghost:null,walkMs:1100/Math.max(1,Number(window.__auditTimeScale)||1)});}
 });
 glCanvas.addEventListener('pointermove', e => {
   if (!pointers.has(e.pointerId)) return;
@@ -29438,7 +29479,7 @@ glCanvas.addEventListener('pointermove', e => {
   if (drag.type === 'pzoom') {
     const pts = [...pointers.values()];
     if (pts.length === 2) {const d = Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y);
-      if (d > 10) PLAYER_CAM.zoom = clamp(drag.z0 * drag.d0 / d, .55, 3.4);}
+      if (d > 10){if(drag.standing)PLAYER_CAM.standZoom=clamp(drag.z0*drag.d0/d,.55,1.8);else PLAYER_CAM.zoom=clamp(drag.z0*drag.d0/d,.6,3.2);}}
     return;
   }
   if (drag.type === 'aim') {
@@ -29493,8 +29534,9 @@ glCanvas.addEventListener('pointercancel', endPointer);
 glCanvas.addEventListener('wheel', e => {
   e.preventDefault();
   if (S.view === 'free') S.orbit.dist *= 1 + e.deltaY * 0.0012;
-  else if (S.view === 'player') {if(PLAYER_CAM.phase==='overview'||PLAYER_CAM.phase==='walk'){PLAYER_CAM.phase='address';PLAYER_CAM.zoom=3.0;}
-    PLAYER_CAM.zoom = clamp(PLAYER_CAM.zoom * (1 + e.deltaY * 0.0012), .55, 3.4);}
+  else if (S.view === 'player') {PLAYER_CAM.manual=true;
+    if(PLAYER_CAM.phase==='rise'||PLAYER_CAM.phase==='stand')PLAYER_CAM.standZoom=clamp((PLAYER_CAM.standZoom||1)*(1+e.deltaY*0.0012),.55,1.8);
+    else PLAYER_CAM.zoom = clamp(PLAYER_CAM.zoom * (1 + e.deltaY * 0.0012), .6, 3.2);}
 }, { passive: false });
 function applyAim(e) {
   if(S.aimLocked)return;
@@ -29774,14 +29816,15 @@ function updateShotReadout(){
 function aiShotRole(plan){return plan?.escape?'escape':plan?.kind==='safety'?'safety':plan?.kind==='pushout'?'pushout':
   plan?.kind==='rotation-nocall'?'spot':plan?.kind==='intentional-foul'?'foul':plan?.kind==='pot'?'attack':'special';}
 function aiShotKindLabel(plan){const kind=plan?.kind||'';
-  if(plan?.cashThenLockFollowup)return 'POT → LOCK · STEP 2';
-  if(plan?.cashThenLock)return 'POT → LOCK · STEP 1';
-  if(kind==='break')return S.rules?.broken===false?'OPENING / BREAK':'BREAK';
-  if(kind==='pot')return 'POCKET';if(kind==='safety')return 'LOCK SAFETY';if(kind==='pushout')return 'PUSH OUT';
-  if(kind==='combination')return 'COMBINATION';if(kind.includes('bank'))return 'BANK';if(kind.includes('jump'))return 'JUMP';
-  if(kind.includes('kick'))return 'KICK';if(kind==='masse')return 'MASSÉ';if(kind==='intentional-foul')return 'TACTICAL FOUL';
-  if(kind==='rotation-nocall')return 'NO-CALL CONTROL';if(kind.startsWith('fujiyama-'))return 'FUJIYAMA';
-  if(kind.startsWith('kairun'))return 'KAIRUN';return (typeof coachKindName==='function'?coachKindName(plan):kind||'SHOT').toUpperCase();}
+  // 見ている人向けの言葉は日本語にそろえる（英字の略語を出さない）
+  if(plan?.cashThenLockFollowup)return '入れて守る（2打目）';
+  if(plan?.cashThenLock)return '入れて守る（1打目）';
+  if(kind==='break')return 'ブレイク';
+  if(kind==='pot')return '入れ';if(kind==='safety')return 'セーフティ';if(kind==='pushout')return 'プッシュアウト';
+  if(kind==='combination')return 'コンビ';if(kind.includes('bank'))return 'バンク';if(kind.includes('jump'))return 'ジャンプ';
+  if(kind.includes('kick'))return 'キック';if(kind==='masse')return 'マッセ';if(kind==='intentional-foul')return '作戦のファウル';
+  if(kind==='rotation-nocall')return 'ノーコール';if(kind.startsWith('fujiyama-'))return 'FUJIYAMA';
+  if(kind.startsWith('kairun'))return 'カイルン';return (typeof coachKindName==='function'?coachKindName(plan):kind||'ショット');}
 function aiTipReadout(x=0,y=0){const ax=Math.round(Math.abs(x)*100),ay=Math.round(Math.abs(y)*100),parts=[];
   if(ax>=4)parts.push((x<0?'左':'右')+ax+'%');if(ay>=4)parts.push((y<0?'下':'上')+ay+'%');return parts.length?parts.join('・'):'中心';}
 function professionalDeliveryReadout(plan){
@@ -30711,7 +30754,12 @@ function proReadStrokeEase(prm,v0){
 function proReadTouch(prm,o){
   const r=o?.run;if(!r||!prm)return 1;
   const need=.70+.90*Math.sqrt(r.objRun+r.cueAfter+((prm.tipY||0)<-.10?.5:.2)*r.toObj),ratio=(prm.speed||0)/need;
-  return ratio<=1.15?1:clamp01(1-.6*(ratio-1.15));
+  // 強すぎ：撞いて手球を殺すような極端な強さだけを減点（しっかり届く強さは減点しない）
+  const hard=ratio<=1.5?1:clamp01(1-.6*(ratio-1.5));
+  // 弱すぎ：的球がポケットに入る瞬間の速さ（物理計算の実測）が、止まりかける遅さなら少しだけ下げる。
+  // 出しが同じくらいの撞き方が並んだ時に「しっかり届く方」を選ぶ決め手で、弱く撞かないと出しが作れない時の選択は変えない。
+  const v=r.entryV,reach=v==null||v>=.55?1:v>=.2?.82+.18*(v-.2)/.35:.82;
+  return hard*reach;
 }
 function proReadShooterEquity(q,gameBall){return gameBall?Math.max(.52,.22+.76*q):Math.max(.58,.46+.38*q);}
 // 1本の撞きの結果を、撞いた側（actor）のラックの持ち分に換算する。
@@ -30754,7 +30802,7 @@ function proReadOutcome(plan,startBalls,sim,actor,legalNow){
     const c0=startBalls.find(b=>b.id===0),ob=startBalls.find(b=>b.id===A.firstC),tb=final.find(b=>b.id===target),
       pk=tb?.pocketKey?POCKETS.find(P=>pocketKey(P)===tb.pocketKey):null,
       run={objRun:ob&&pk?Math.hypot(pk.x-ob.p[0],pk.y-ob.p[1]):.6,toObj:c0&&ob?Math.hypot(ob.p[0]-c0.p[0],ob.p[1]-c0.p[1]):.6,
-        cueAfter:ob&&cueF?Math.hypot(cueF.p[0]-ob.p[0],cueF.p[1]-ob.p[1]):.6};
+        cueAfter:ob&&cueF?Math.hypot(cueF.p[0]-ob.p[0],cueF.p[1]-ob.p[1]):.6,entryV:tb?.pocketSpeed??null};
     return {eq:Math.max(raw,floor),kind:'kept',q:r.q,potted,foul,nextVisible:visible,shape:proReadLeaveShape(final,legal,sim,startBalls),run};}
   const oppLegal=proReadLegal(game,final,oppGroup),r=proReadBestMake(final,oppLegal,opp,1-actor),
     e=1-proReadShooterEquity(r.q,proReadGameBall(game,oppLegal));
@@ -31978,12 +32026,12 @@ function renderShotReviewDock(){
   if(live)live.disabled=blocked||!SHOT_HISTORY.reviewing;
   const title=$('shotReviewTitle'),decision=$('shotReviewDecision'),reason=$('shotReviewReason');
   if(!review){
-    if(title)title.textContent='SHOT REVIEW';
+    if(title)title.textContent='ふり返り';
     if(decision)decision.textContent='ショット後に選択内容を確認できます';
     if(reason)reason.textContent='AI対戦・通常対戦の盤面、撞点、力、選択理由を保存します';
     return;
   }
-  const prefix=SHOT_HISTORY.reviewing?'REVIEW':'LAST SHOT',target=review.targetId!=null?' · '+review.targetId+'番':'',
+  const prefix=SHOT_HISTORY.reviewing?'ふり返り中':'直前の一打',target=review.targetId!=null?' · '+review.targetId+'番':'',
     stroke=review.stroke||{},tip='撞点 '+Number(stroke.tipX||0).toFixed(2)+' / '+Number(stroke.tipY||0).toFixed(2),
     routine=review.veteranRoutine,image=routine?.visualization?.imageBall,
     mental=routine?.status==='COMMITTED'?(' / 完成映像LOCK'+(image?' · IB '+image.map(n=>Number(n).toFixed(3)).join(','):'')+' · 構え後再計算なし'):'',
@@ -32029,14 +32077,14 @@ function undoLastShot(){
   if(S.mode!=='idle'||!SHOT_HISTORY.undo.length)return false;if(isCompetitiveMode())enterShotReview();
   const target=SHOT_HISTORY.undo.pop(),current=captureShotSnapshot('やり直し',target.review);
   SHOT_HISTORY.redo.push(current);SHOT_HISTORY.activeReview=target.review||null;const ok=restoreShotSnapshot(target);
-  if(ok)hint(SHOT_HISTORY.reviewing?'SHOT REVIEW — '+(target.review?.actorName||'直前手')+'の選択前へ戻しました':'「'+target.label+'」へ戻しました');
+  if(ok)hint(SHOT_HISTORY.reviewing?'ふり返り — '+(target.review?.actorName||'直前手')+'の選択前へ戻しました':'「'+target.label+'」へ戻しました');
   return ok;
 }
 function redoLastShot(){
   if(S.mode!=='idle'||!SHOT_HISTORY.redo.length)return false;const target=SHOT_HISTORY.redo.pop(),
     current=captureShotSnapshot('一手戻す',target.review);
   SHOT_HISTORY.undo.push(current);SHOT_HISTORY.activeReview=target.review||null;const ok=restoreShotSnapshot(target);
-  if(ok)hint(SHOT_HISTORY.reviewing?'SHOT REVIEW — 次の判断結果へ進めました':'取り消したショット後へ進めました');
+  if(ok)hint(SHOT_HISTORY.reviewing?'ふり返り — 次の判断結果へ進めました':'取り消したショット後へ進めました');
   return ok;
 }
 function returnToLiveShot(){
@@ -51213,7 +51261,8 @@ const AI_THINK_PHASES=['盤面・合法球を認識','直接入れとポジシ�
 function placeAIThinkingPanel(){const panel=$('aiThinkingPanel');if(!panel)return;
   const landscape=window.innerWidth>window.innerHeight,st=$('stage');
   const props=['position','left','right','top','bottom','width','max-width','transform','margin'];
-  if(!landscape||!st){props.forEach(k=>panel.style.removeProperty(k));return;}
+  // 台を最大にする横向きでは、考え中の札は右の列の中に並ぶ（重ねて浮かせない）
+  if(!landscape||!st||document.body.classList.contains('tableMax')){props.forEach(k=>panel.style.removeProperty(k));return;}
   const sr=st.getBoundingClientRect();
   // 右側の欄（操作中は操作欄、観戦中は解説欄）のうち、台の横に見えている方の上端に置く
   const col=['deck','advisor'].map(id=>$(id)).find(e=>{if(!e)return false;const q=e.getBoundingClientRect();return q.width>120&&q.left>=sr.right-4;});
@@ -65088,7 +65137,7 @@ function updateGameStateLabel(){
   if(S.rules?.fujiyamaBS){const bs=S.rules.fujiyamaBS,n=bs.attempts[MATCH.turn]+1;
     state='FUJIYAMA BS '+(bs.complete?'END':n<=5?n+'/5':'サドンデス '+(n-5))+' · '+MATCH.names[MATCH.turn]+(bs.active?' · ゴール側エリア内フリー':'');}
   if(MATCH.mode==='spectator'&&MATCH.spectatorPaused)state+=' · PAUSED';
-  if(SHOT_HISTORY.reviewing)state+=' · SHOT REVIEW';
+  if(SHOT_HISTORY.reviewing)state+=' · ふり返り';
   $('gameState').textContent = state;
 }
 function updateHUD() {
@@ -74842,7 +74891,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 <script data-v6-source="scripts/16-nine-world-class-test.js">
 (function(){
   const api=window.BILLIARD_LAB_TEST_API,core=window.__api;if(!api||!core)return;
-  api.version='8.73.0';
+  api.version='8.74.0';
   api.nineWorldClassDecisionGate=async function(){
     const saved={balls:core.S.balls,rules:core.S.rules,turn:core.MATCH.turn,mode:core.MATCH.mode,opp:core.MATCH.opponent,tempo:core.MATCH.matchTempo};
     const cases=[
@@ -74874,7 +74923,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 // 横向きのスマホ：台を画面の高さいっぱいにして、上の段・試合の表示・操作を右の細い列へ移す（台には何も被せない）。
 // 向きが縦に戻ったら、元の場所へそのまま戻す（id もイベントも変えない）。
 (function(){
-  const ids=['topbar','proHud','advisor','deck'],marks=new Map();let side=null,on=false;
+  const ids=['topbar','proHud','advisor','aiThinkingPanel','shotReviewDock','deck'],marks=new Map();let side=null,on=false;
   const want=()=>matchMedia('(orientation: landscape) and (max-height: 520px)').matches;
   function apply(){
     const w=want();if(w===on)return;on=w;
@@ -74885,6 +74934,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
       document.body.classList.add('tableMax');}
     else{for(const id of ids){const el=document.getElementById(id),m=marks.get(id);if(el&&m&&m.parentNode){m.parentNode.insertBefore(el,m);}}
       side?.remove();document.body.classList.remove('tableMax');}
+    try{document.getElementById('aiThinkingPanel')&&['position','left','right','top','bottom','width','max-width','transform','margin'].forEach(k=>document.getElementById('aiThinkingPanel').style.removeProperty(k));}catch(_){}
     window.dispatchEvent(new Event('resize'));
   }
   window.__applyTableMax=apply;
