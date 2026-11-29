@@ -2012,7 +2012,7 @@ body.v6-mode-spectator #scoreBoard.show{grid-column:1/4!important;grid-row:2!imp
 <section class="noJsCard">
 <b>このプレビューではゲームを実行できません</b>
 <p>iPhoneの添付ファイル表示・クイックルックではJavaScriptが停止するため、盤面もボタンも動きません。SafariまたはGitHub Pagesの公開URLで開いてください。</p>
-<small>REAL POOL SIMULATOR · BILLIARDS LABO · Version 8.67.0</small>
+<small>REAL POOL SIMULATOR · BILLIARDS LABO · Version 8.68.0</small>
 </section>
 </div>
 </noscript>
@@ -2032,7 +2032,7 @@ body.v6-mode-spectator #scoreBoard.show{grid-column:1/4!important;grid-row:2!imp
 <div class="runtimeGateLogo">REAL POOL SIMULATOR</div>
 <h1>BILLIARDS LABO</h1>
 <p class="splashProducer">produced by littlepond</p>
-<p class="splashVersion">Version 8.67.0</p>
+<p class="splashVersion">Version 8.68.0</p>
 </section>
 </div>
 <script data-v6-source="scripts/00-boot-diagnostics.js">
@@ -2079,7 +2079,7 @@ body.v6-mode-spectator #scoreBoard.show{grid-column:1/4!important;grid-row:2!imp
 <div class="brandTitles">
 <h1>REAL POOL SIMULATOR</h1>
 <h2>BILLIARDS LABO</h2>
-<div class="brandMeta"><span>produced by littlepond</span><b>Ver. 8.67.0</b></div>
+<div class="brandMeta"><span>produced by littlepond</span><b>Ver. 8.68.0</b></div>
 </div>
 <div class="brandActions">
 <button aria-label="使い方" id="btnBrandHelp" type="button"><i>?</i><span>ヘルプ</span></button>
@@ -2112,7 +2112,7 @@ body.v6-mode-spectator #scoreBoard.show{grid-column:1/4!important;grid-row:2!imp
 </div>
 </div>
 <div id="proHud">
-<span id="proBadge">REAL POOL SIMULATOR <small>v8.67.0 · BILLIARDS LABO</small></span>
+<span id="proBadge">REAL POOL SIMULATOR <small>v8.68.0 · BILLIARDS LABO</small></span>
 <span aria-label="REAL ENGINE 6 稼働中" id="engineStatus" role="status"><i></i><b>REAL ENGINE 6</b><small>IMPACT · SPIN · POCKET · STRATEGY</small></span>
 <span class="hudLabel">GAME</span>
 <select aria-label="ゲーム種目" class="hudSelect" id="gameSelect">
@@ -2370,7 +2370,7 @@ body.v6-mode-spectator #scoreBoard.show{grid-column:1/4!important;grid-row:2!imp
 </div>
 </div>
 <div class="mobileHelp">普段は、①的球をタップ ②入れたいポケットをタップ ③スピードを決めてショット。空クッションやセーフティは盤面をなぞって自由に狙えます。手球はフリーボール時だけ直接動かせます。</div>
-<div class="appCredit"><b>REAL POOL SIMULATOR · Version 8.67.0</b><span>BILLIARDS LABO · produced by littlepond</span></div>
+<div class="appCredit"><b>REAL POOL SIMULATOR · Version 8.68.0</b><span>BILLIARDS LABO · produced by littlepond</span></div>
 </section>
 </div>
 <div aria-hidden="true" class="drawer" id="proShotDrawer">
@@ -2479,7 +2479,7 @@ body.v6-mode-spectator #scoreBoard.show{grid-column:1/4!important;grid-row:2!imp
 <div class="settingRow"><label>乱数シード</label><input id="seedInput" type="number" value="20260711"/></div>
 <div class="settingRow"><label>予測線</label><select id="guideMode"><option value="full">全軌道</option><option value="contact">接触まで</option><option value="none">非表示</option></select></div>
 </div>
-<div class="appCredit"><b>REAL POOL SIMULATOR · Version 8.67.0</b><span>BILLIARDS LABO · produced by littlepond</span></div>
+<div class="appCredit"><b>REAL POOL SIMULATOR · Version 8.68.0</b><span>BILLIARDS LABO · produced by littlepond</span></div>
 <div class="drawerActions"><button id="btnEnvStandard" type="button">競技標準・予測一致へ戻す</button><button class="primary" data-close="labDrawer" type="button">適用して閉じる</button></div>
 </section>
 </div>
@@ -15772,7 +15772,7 @@ if(typeof module!=='undefined')module.exports=RULES_DOMAIN;
 // DOM、描画、乱数、試合進行から独立したV6の意思決定契約。
 // AI、コーチ、実行直前監査、Node回帰試験は同じ判定を共有する。
 const STRATEGY_DOMAIN=(()=>{
-  const VERSION='8.67.0',MINIMUM_PLANNING_WINDOW=3;
+  const VERSION='8.68.0',MINIMUM_PLANNING_WINDOW=3;
   // 「理想値」は候補順位、「上限値」は物理的に不自然な線だけを落とす。
   // v6.0 は理想値をそのまま絶対上限にしていたため、合法で展開の良い線まで
   // 全滅し、弱い緊急ブレイクへ落ちることがあった。
@@ -27860,7 +27860,7 @@ globalThis.__BILLIARD_EXACT_ATTACK_WIDTH_CERTIFICATES__ = Object.freeze({
 'use strict';
 const D2R = Math.PI / 180, R2D = 180 / Math.PI;
 const $ = id => document.getElementById(id);
-const APP_VERSION='8.67.0';
+const APP_VERSION='8.68.0';
 const SUSPENDED_PLAY_MODES=Object.freeze(['lesson','puzzle']);
 const CLOTH_THEMES={
   blue:{label:'トーナメントブルー',cloth:'#1d6aa8',cushion:'#18598f'},
@@ -28114,6 +28114,12 @@ if(WEBGL_OK){
 const scene = new THREE.Scene();
 scene.background = new THREE.Color(0x0d1013);
 const camera = new THREE.PerspectiveCamera(42, 1, 0.02, 30);
+try{window.__cameraPose=()=>[camera.position.x,camera.position.y,camera.position.z];
+  // 画面に映る台（競技面の四隅）の位置と大きさ（CSS px）。表示の確認用。
+  window.__tableScreenRect=()=>{const r=glCanvas.getBoundingClientRect(),xs=[],ys=[];camera.updateMatrixWorld();
+    for(const [x,y] of [[-PH.TABLE_W/2,-PH.TABLE_H/2],[PH.TABLE_W/2,-PH.TABLE_H/2],[PH.TABLE_W/2,PH.TABLE_H/2],[-PH.TABLE_W/2,PH.TABLE_H/2]]){
+      const v=new THREE.Vector3(x,0,-y).project(camera);xs.push(r.left+(v.x+1)/2*r.width);ys.push(r.top+(1-v.y)/2*r.height);}
+    return [Math.min(...xs),Math.min(...ys),Math.max(...xs),Math.max(...ys)].map(v=>Math.round(v));};}catch(_){}
 scene.add(camera);
 
 scene.add(new THREE.HemisphereLight(0xd8e2ea, 0x1a140e, 0.22));
@@ -28980,9 +28986,15 @@ function playerCinematicPose(aspect){
 // 俯瞰：横長の画面は台を横に、縦長の画面は台を縦に（手前がヘッド側・奥がフット側）置いて画面いっぱいに見せる
 function topViewPortrait(aspect){return aspect<.92&&WEBGL_OK&&!ENV.carom;}
 // 盤面に重なる帯（種目の帯・下の情報帯）を避けて、台がその内側に収まるようにする（文字と台が被らない）
-let overlayInsetCache={t:0,top:0,bottom:0,h:1};
+// 帯が出たり消えたりするたびに台が拡大縮小しないよう、同じ画面（向き・大きさ・モード）の間は
+// 一番大きく出た帯の分を取ったまま戻さない。画面が変わった時だけ測り直す。
+let overlayInsetCache={t:0,top:0,bottom:0,h:1},overlayInsetSticky={key:'',top:0,bottom:0};
 function stageOverlayInsets(){
-  const now=performance.now();if(now-overlayInsetCache.t<400)return overlayInsetCache;
+  const now=performance.now();
+  if(now-overlayInsetCache.t<400){
+    // 帯の測り直しは0.4秒ごと。台を置く範囲（画面の座標）は毎コマ今の盤面の位置から計算する
+    try{const gl=glCanvas.getBoundingClientRect(),S2=overlayInsetSticky;
+      return {t:overlayInsetCache.t,top:Math.max(0,S2.topY-gl.top),bottom:Math.max(0,gl.bottom-S2.bottomY),h:Math.max(1,gl.height)};}catch(_){return overlayInsetCache;}}
   let top=0,bottom=0,h=1;
   try{const gl=glCanvas.getBoundingClientRect();h=Math.max(1,gl.height);
     // 盤面の上に浮いている横長の帯（種目の帯・情報帯・振り返り・思考中の帯など）を全部測る
@@ -28992,7 +29004,15 @@ function stageOverlayInsets(){
       if(q.bottom<=gl.top+2||q.top>=gl.bottom-2||q.width<gl.width*.5||q.height<12||q.height>gl.height*.30)continue;
       if(q.top-gl.top<gl.height*.35)top=Math.max(top,q.bottom-gl.top+12);else if(gl.bottom-q.bottom<gl.height*.35)bottom=Math.max(bottom,gl.bottom-q.top+14);}
   }catch(_){}
-  overlayInsetCache={t:now,top,bottom,h};return overlayInsetCache;}
+  // 台を置く範囲は「画面の座標」で覚える（帯の出入りで盤面の高さが変わっても、台の位置と大きさは変えない）
+  let gt=0,gb=h;try{const gl=glCanvas.getBoundingClientRect();gt=gl.top;gb=gl.bottom;}catch(_){}
+  const mode=(document.body.className.match(/v6-mode-[\w-]+/)||[''])[0],key=[window.innerWidth,window.innerHeight,mode,S.app].join('|');
+  if(overlayInsetSticky.key!==key){
+    // 縦画面の観戦は、下に「解説・振り返り・考え中」の帯が重なって出る。最初から画面の20%を空けておく。
+    const preBottom=window.innerHeight>window.innerWidth&&/spectator/.test(mode)?window.innerHeight*.80:Infinity;
+    overlayInsetSticky={key,topY:-Infinity,bottomY:preBottom};}
+  overlayInsetSticky.topY=Math.max(overlayInsetSticky.topY,gt+top);overlayInsetSticky.bottomY=Math.min(overlayInsetSticky.bottomY,gb-bottom);
+  overlayInsetCache={t:now,top:Math.max(0,overlayInsetSticky.topY-gt),bottom:Math.max(0,gb-overlayInsetSticky.bottomY),h};return overlayInsetCache;}
 function camPoseTop(aspect){const t=Math.tan(camera.fov*D2R/2),ins=stageOverlayInsets(),safe=Math.max(.45,(ins.h-ins.top-ins.bottom)/ins.h);
   const portrait=topViewPortrait(aspect),up=portrait?[1,0,0]:[0,0,-1],
     // 画面の縦方向に入れる長さ（縦置きは台の長辺）を、帯を除いた高さに収める
@@ -50889,10 +50909,25 @@ function aiTelemetryAudit(n=1){if(MATCH.aiBusy)AI_SEARCH_TELEMETRY.audited+=n;}
 globalThis.__billiardAISimulation=aiTelemetrySimulation;globalThis.__billiardAITelemetry=AI_SEARCH_TELEMETRY;
 let aiThinkTimer=null,aiThinkAutoCut=null,aiThinkStarted=0,aiThinkBudget=0,aiThinkToken=0;
 const AI_THINK_PHASES=['盤面・合法球を認識','直接入れとポジションを探索','バンク・キック・コンビを比較','セーフティと相手最善返球を評価','実球物理で再現性を監査','最終ショットを確定'];
+// 台は常に全体が見える：横画面では考え中の枠を台の上に出さず、右側の操作欄の上端に収める。
+// 縦画面は下の帯の中に固定表示（従来どおり）。
+function placeAIThinkingPanel(){const panel=$('aiThinkingPanel');if(!panel)return;
+  const landscape=window.innerWidth>window.innerHeight,st=$('stage');
+  const props=['position','left','right','top','bottom','width','max-width','transform','margin'];
+  if(!landscape||!st){props.forEach(k=>panel.style.removeProperty(k));return;}
+  const sr=st.getBoundingClientRect();
+  // 右側の欄（操作中は操作欄、観戦中は解説欄）のうち、台の横に見えている方の上端に置く
+  const col=['deck','advisor'].map(id=>$(id)).find(e=>{if(!e)return false;const q=e.getBoundingClientRect();return q.width>120&&q.left>=sr.right-4;});
+  if(!col){props.forEach(k=>panel.style.removeProperty(k));return;}
+  const d=col.getBoundingClientRect();
+  const set=(k,v)=>panel.style.setProperty(k,v,'important');
+  set('position','fixed');set('left',(d.left+6)+'px');set('right','auto');set('top',(d.top+6)+'px');set('bottom','auto');
+  set('width',Math.max(160,d.width-12)+'px');set('max-width','none');set('transform','none');set('margin','0');}
+window.addEventListener('resize',()=>{if($('aiThinkingPanel')?.classList.contains('show'))placeAIThinkingPanel();});
 function showAIThinking(actor,budget,token){const panel=$('aiThinkingPanel');if(!panel)return;clearInterval(aiThinkTimer);clearTimeout(aiThinkAutoCut);aiThinkStarted=performance.now();aiThinkBudget=Math.max(1,budget);aiThinkToken=token;aiTelemetryReset(token);
   Object.assign(AI_RUNTIME_CONTROL,{autoCutIssued:false,quickReason:'',lastProgressSignature:'',lastProgressAt:aiThinkStarted});
   $('btnAIQuick').disabled=false;$('btnAIQuick').textContent='現在候補で即決';$('btnAIStop').textContent=MATCH.mode==='spectator'?'一時停止':'中断';
-  $('aiThinkActor').textContent=(MATCH.names[actor]||'AI')+' · THINKING';panel.classList.add('show');panel.setAttribute('aria-hidden','false');updateAIThinking();aiThinkTimer=setInterval(updateAIThinking,120);
+  $('aiThinkActor').textContent=(MATCH.names[actor]||'AI')+' · THINKING';placeAIThinkingPanel();panel.classList.add('show');panel.setAttribute('aria-hidden','false');updateAIThinking();aiThinkTimer=setInterval(updateAIThinking,120);
   const autoCut=Math.max(650,budget*aiAutoCutFraction());aiThinkAutoCut=setTimeout(()=>{if(token===MATCH.aiToken&&MATCH.aiBusy)requestAIQuickDecision('deadline');},autoCut);
 }
 function updateAIThinking(){const panel=$('aiThinkingPanel');if(!panel||!panel.classList.contains('show'))return;const now=performance.now(),elapsed=now-aiThinkStarted,t=AI_SEARCH_TELEMETRY,
@@ -74508,7 +74543,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 <script data-v6-source="scripts/16-nine-world-class-test.js">
 (function(){
   const api=window.BILLIARD_LAB_TEST_API,core=window.__api;if(!api||!core)return;
-  api.version='8.67.0';
+  api.version='8.68.0';
   api.nineWorldClassDecisionGate=async function(){
     const saved={balls:core.S.balls,rules:core.S.rules,turn:core.MATCH.turn,mode:core.MATCH.mode,opp:core.MATCH.opponent,tempo:core.MATCH.matchTempo};
     const cases=[
