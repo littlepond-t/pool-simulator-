@@ -2011,7 +2011,7 @@ body.v6-mode-spectator #scoreBoard.show{grid-column:1/4!important;grid-row:2!imp
 <section class="noJsCard">
 <b>このプレビューではゲームを実行できません</b>
 <p>iPhoneの添付ファイル表示・クイックルックではJavaScriptが停止するため、盤面もボタンも動きません。SafariまたはGitHub Pagesの公開URLで開いてください。</p>
-<small>REAL POOL SIMULATOR · BILLIARDS LABO · Version 8.63.0</small>
+<small>REAL POOL SIMULATOR · BILLIARDS LABO · Version 8.64.0</small>
 </section>
 </div>
 </noscript>
@@ -2031,7 +2031,7 @@ body.v6-mode-spectator #scoreBoard.show{grid-column:1/4!important;grid-row:2!imp
 <div class="runtimeGateLogo">REAL POOL SIMULATOR</div>
 <h1>BILLIARDS LABO</h1>
 <p class="splashProducer">produced by littlepond</p>
-<p class="splashVersion">Version 8.63.0</p>
+<p class="splashVersion">Version 8.64.0</p>
 </section>
 </div>
 <script data-v6-source="scripts/00-boot-diagnostics.js">
@@ -2078,7 +2078,7 @@ body.v6-mode-spectator #scoreBoard.show{grid-column:1/4!important;grid-row:2!imp
 <div class="brandTitles">
 <h1>REAL POOL SIMULATOR</h1>
 <h2>BILLIARDS LABO</h2>
-<div class="brandMeta"><span>produced by littlepond</span><b>Ver. 8.63.0</b></div>
+<div class="brandMeta"><span>produced by littlepond</span><b>Ver. 8.64.0</b></div>
 </div>
 <div class="brandActions">
 <button aria-label="使い方" id="btnBrandHelp" type="button"><i>?</i><span>ヘルプ</span></button>
@@ -2111,7 +2111,7 @@ body.v6-mode-spectator #scoreBoard.show{grid-column:1/4!important;grid-row:2!imp
 </div>
 </div>
 <div id="proHud">
-<span id="proBadge">REAL POOL SIMULATOR <small>v8.63.0 · BILLIARDS LABO</small></span>
+<span id="proBadge">REAL POOL SIMULATOR <small>v8.64.0 · BILLIARDS LABO</small></span>
 <span aria-label="REAL ENGINE 6 稼働中" id="engineStatus" role="status"><i></i><b>REAL ENGINE 6</b><small>IMPACT · SPIN · POCKET · STRATEGY</small></span>
 <span class="hudLabel">GAME</span>
 <select aria-label="ゲーム種目" class="hudSelect" id="gameSelect">
@@ -2369,7 +2369,7 @@ body.v6-mode-spectator #scoreBoard.show{grid-column:1/4!important;grid-row:2!imp
 </div>
 </div>
 <div class="mobileHelp">普段は、①的球をタップ ②入れたいポケットをタップ ③スピードを決めてショット。空クッションやセーフティは盤面をなぞって自由に狙えます。手球はフリーボール時だけ直接動かせます。</div>
-<div class="appCredit"><b>REAL POOL SIMULATOR · Version 8.63.0</b><span>BILLIARDS LABO · produced by littlepond</span></div>
+<div class="appCredit"><b>REAL POOL SIMULATOR · Version 8.64.0</b><span>BILLIARDS LABO · produced by littlepond</span></div>
 </section>
 </div>
 <div aria-hidden="true" class="drawer" id="proShotDrawer">
@@ -2478,7 +2478,7 @@ body.v6-mode-spectator #scoreBoard.show{grid-column:1/4!important;grid-row:2!imp
 <div class="settingRow"><label>乱数シード</label><input id="seedInput" type="number" value="20260711"/></div>
 <div class="settingRow"><label>予測線</label><select id="guideMode"><option value="full">全軌道</option><option value="contact">接触まで</option><option value="none">非表示</option></select></div>
 </div>
-<div class="appCredit"><b>REAL POOL SIMULATOR · Version 8.63.0</b><span>BILLIARDS LABO · produced by littlepond</span></div>
+<div class="appCredit"><b>REAL POOL SIMULATOR · Version 8.64.0</b><span>BILLIARDS LABO · produced by littlepond</span></div>
 <div class="drawerActions"><button id="btnEnvStandard" type="button">競技標準・予測一致へ戻す</button><button class="primary" data-close="labDrawer" type="button">適用して閉じる</button></div>
 </section>
 </div>
@@ -15771,7 +15771,7 @@ if(typeof module!=='undefined')module.exports=RULES_DOMAIN;
 // DOM、描画、乱数、試合進行から独立したV6の意思決定契約。
 // AI、コーチ、実行直前監査、Node回帰試験は同じ判定を共有する。
 const STRATEGY_DOMAIN=(()=>{
-  const VERSION='8.63.0',MINIMUM_PLANNING_WINDOW=3;
+  const VERSION='8.64.0',MINIMUM_PLANNING_WINDOW=3;
   // 「理想値」は候補順位、「上限値」は物理的に不自然な線だけを落とす。
   // v6.0 は理想値をそのまま絶対上限にしていたため、合法で展開の良い線まで
   // 全滅し、弱い緊急ブレイクへ落ちることがあった。
@@ -27859,7 +27859,7 @@ globalThis.__BILLIARD_EXACT_ATTACK_WIDTH_CERTIFICATES__ = Object.freeze({
 'use strict';
 const D2R = Math.PI / 180, R2D = 180 / Math.PI;
 const $ = id => document.getElementById(id);
-const APP_VERSION='8.63.0';
+const APP_VERSION='8.64.0';
 const SUSPENDED_PLAY_MODES=Object.freeze(['lesson','puzzle']);
 const CLOTH_THEMES={
   blue:{label:'トーナメントブルー',cloth:'#1d6aa8',cushion:'#18598f'},
@@ -29711,6 +29711,15 @@ function schedulePred(ms,preserveReview=false) {
     computePred();
   }, ms === undefined ? 80 : ms);
 }
+// AIが決めた一打の線を、撞く前に盤面へ描く（考えている途中の古い予測線は消してある）。
+// 通常の予測はAI思考中は止めているので、決めた一打だけはここで本番の物理で描く。
+function showAIPlannedLine(plan,token,actor){
+  try{
+    if(S.app==='lesson'||ENV.guide==='none'||!plan?.prm||window.__BILLIARD_HEADLESS_AUDIT__){S.pred=null;updatePredVisuals();return;}
+    if(token!==MATCH.aiToken||MATCH.turn!==actor||S.mode!=='idle')return;
+    S.pred=simulateShot(S.balls,{...plan.prm,shaftKey:plan.prm.shaftKey||ENV.shaftKey},{maxT:7,dt:PH.DT});updatePredVisuals();
+  }catch(_){S.pred=null;try{updatePredVisuals();}catch(__){}}
+}
 function computePred() {
   if (S.app === 'lesson') return;
   if(globalThis.__billiardCooperativePhysicsBusy||
@@ -30214,6 +30223,8 @@ function aiIntentLine(plan,game,text=''){
   // 入る見込みのあるセーフティ（入れば続き、外れても相手に残さない）は「二刀流」と言う。
   if((plan.kind==='safety'||plan.safety||plan.kind==='kick'||plan.escape||plan.kind==='escape-contain')&&plan.proReadMake!=null&&plan.proReadMake>=.5)
     return '二刀流：入れば続き、外れても相手に残さない（入り'+pct(plan.proReadMake)+'%）';
+  if(isPot&&(plan.proReadCarry||plan.rackCarryBreakReady))return '攻め：ラストボールを入れて、手球をキッチンへ戻し次のラックもブレイク';
+  if(isPot&&plan.proReadPotSafe)return '攻め：入れて手番を持ち、次の球でしっかり守る形を作る'+(make!=null?'（入り'+pct(make)+'%）':'');
   const tid=plan.targetId??plan.potId??plan.tid,hiddenNow=tid!=null&&S.balls?.some(b=>b.id===tid&&!b.pocketed)&&CO.hidden(S.balls,tid);
   if((plan.escape||plan.kind==='escape-contain'||plan.kind==='kick')&&hiddenNow)return '脱出：隠されているので、当てて逃げる';
   if(plan.kind==='kick'||plan.escape||plan.kind==='escape-contain')return '守り：クッションを使って、相手に入れさせない配置へ';
@@ -30226,6 +30237,22 @@ function aiIntentLine(plan,game,text=''){
   if(run!=null&&run>=.6)return '攻め：取り切りを狙う'+(make!=null?'（入り'+pct(make)+'%）':'');
   if(make!=null&&make<.55)return '勝負：難しいが入れに行く（入り'+pct(make)+'%）';
   return '攻め：入れて次の球へ'+(make!=null?'（入り'+pct(make)+'%）':'');
+}
+// 出しの美しさ（プロが「理想的」と感じる形）：入るかどうかとは別に、
+// ・次の球に自然な角度（真っ直ぐ過ぎず厚過ぎず、10〜35°）と程よい距離（30〜90cm）が残る
+// ・手球のクッションは少なく、むやみに台を回らない
+// を0〜1で測る。神はこれと撞き方の素直さ（捻りや強打に頼らない）を、入りが並んだ時の決め手にする。
+function proReadLeaveShape(final,legal,sim){
+  const cue=final.find(b=>b.id===0&&!b.pocketed&&!b.off);if(!cue||!legal?.length)return 0;
+  let best=null;for(const id of legal.slice(0,3))for(const o of CO.potOptions(final,[cue.p[0],cue.p[1]],id)||[])if(!best||o.difficulty<best.difficulty)best=o;
+  if(!best)return .2;
+  const c=best.cut,d=best.cueDist,rails=(sim?.events||[]).filter(e=>e.type==='cushion'&&e.id===0).length,
+    angle=c<4?.78:c<10?.9:c<=35?1:c<=50?.82:.55,dist=d<.18?.62:d<.30?.86:d<=.90?1:d<=1.4?.84:.66,railF=rails<=1?1:rails===2?.9:rails===3?.8:.7;
+  return angle*dist*railF;
+}
+function proReadStrokeEase(prm,v0){
+  const sf=v0?prm.speed/v0:1,side=Math.min(1,Math.abs(prm.tipX||0)/.30),deep=Math.max(0,Math.abs(prm.tipY||0)-.30)/.18;
+  return clamp01(1-.30*side-.12*deep-.25*clamp01((sf-1.10)/.55));
 }
 function proReadShooterEquity(q,gameBall){return gameBall?Math.max(.52,.22+.76*q):Math.max(.58,.46+.38*q);}
 // 1本の撞きの結果を、撞いた側（actor）のラックの持ち分に換算する。
@@ -30249,9 +30276,21 @@ function proReadOutcome(plan,startBalls,sim,actor,legalNow){
     if(game==='rotation'&&oppLegal.length)bihQ=proReadRotationFoulReplyQ(final,oppLegal[0],opp,1-actor);
     return {eq:1-proReadShooterEquity(bihQ,proReadGameBall(game,oppLegal)),kind:'foul',potted,foul};}
   if(kept){const g=game==='eight'&&!group&&potted.length?GROUP_OF(potted.find(id=>id!==8)??potted[0]):group,
-      legal=proReadLegal(game,final,g),r=proReadBestMake(final,legal,me,actor);
-    if(!legal.length)return {eq:1,kind:'win',potted,foul};
-    return {eq:proReadShooterEquity(r.q,proReadGameBall(game,legal)),kind:'kept',q:r.q,potted,foul};}
+      legal=proReadLegal(game,final,g);
+    if(!legal.length){
+      // ローテーションのラックまたぎ：ラストボールを入れても試合が終わらない時は、同じショットで手球を
+      // キッチンへ戻した時だけ、止まった所から次ラックも自分がブレイクできる。戻せなければブレイクは相手。
+      if(game==='rotation'){const st=rotationRackCarryStatus(startBalls,final,actor,target);
+        if(st.required)return {eq:st.breakReady?.86+.12*st.breakQuality:st.inKitchen?.70:.50,kind:st.breakReady?'carry':'kept',q:st.breakQuality,potted,foul,rackCarry:st};}
+      return {eq:1,kind:'win',potted,foul};}
+    const r=proReadBestMake(final,legal,me,actor),gb=proReadGameBall(game,legal),raw=gb?.22+.76*r.q:.46+.38*r.q,
+      // 次が入らない形でも、手番を持ったまま次の球でしっかり守れる形なら価値がある（入れて、次で守る）。
+      // 次の球が直接見えていればセーフティを選べる。見えなければ自分が隠された形。
+      // ローテーションは入れた番号がそのまま得点なので、入れて手番を持つ価値はさらに大きい。
+      cueF=final.find(b=>b.id===0),nb=final.find(b=>b.id===legal[0]&&!b.pocketed&&!b.off),
+      visible=!!cueF&&!!nb&&CO.lineClear(final,[cueF.p[0],cueF.p[1]],[nb.p[0],nb.p[1]],new Set([0,nb.id])),
+      floor=gb?(visible?.52:.46):game==='rotation'?(visible?.64:.54):(visible?.58:.52);
+    return {eq:Math.max(raw,floor),kind:'kept',q:r.q,potted,foul,nextVisible:visible,shape:proReadLeaveShape(final,legal,sim)};}
   const oppLegal=proReadLegal(game,final,oppGroup),r=proReadBestMake(final,oppLegal,opp,1-actor),
     e=1-proReadShooterEquity(r.q,proReadGameBall(game,oppLegal));
   // 隠した時は相手がキック。プロのキックはファウルや甘い球も出る。
@@ -30292,7 +30331,7 @@ async function proReadEvaluate(plan,balls,actor,legalNow,rand,samples,yieldFn){
     const sim=proReadSimulate(balls,prm);if(!sim)continue;
     const o=plan.kind==='pushout'?proReadPushOutcome(balls,sim,actor):proReadOutcome(plan,balls,sim,actor,legalNow);rows.push(o);sum+=o.eq;await yieldFn();
   }
-  const n=rows.length||1,made=rows.filter(o=>o.kind==='kept'||o.kind==='win').length;
+  const n=rows.length||1,made=rows.filter(o=>o.kind==='kept'||o.kind==='win'||o.kind==='carry').length;
   return {eq:sum/n,n:rows.length,made,fouls:rows.filter(o=>o.foul).length,
     nextQ:rows.filter(o=>o.kind==='kept').reduce((a,o)=>a+(o.q||0),0)/Math.max(1,rows.filter(o=>o.kind==='kept').length),rows};
 }
@@ -30312,6 +30351,9 @@ function proReadPotCandidates(balls,actor,legalNow,deadline){
       o.push([tipY,sf,(tipY>.1?'押し':tipY<-.25?'引き':tipY<0?'軽い引き':'止め')+(tipX>0?'・右捻り':tipX<0?'・左捻り':'')+(sf<.7?'・弱く':sf>1.3?'・強く':''),tipX]);return o;})():
     [[-.34,1.08,'引き',0],[0,1,'止め',0],[.30,.92,'押し',0],[-.30,1.32,'強い引き',0],[.26,.78,'軽い押し',0],
         [-.34,.85,'軽い引き',0],[.30,1.25,'強い押し',0],[.20,1.0,'押し・右捻り',.24],[.20,1.0,'押し・左捻り',-.24],[-.26,1.05,'引き・右捻り',.22],[-.26,1.05,'引き・左捻り',-.22]];
+  // ローテーションのラストボール：入れた同じ一打で手球をキッチンへ戻す線（強い引き戻し・2〜3クッションで戻す押し）も撞き比べる
+  if(game==='rotation'&&rotationRackCarryNeeded(balls,actor))for(const sf of [1.5,1.85,2.25])for(const tipX of [0,.26,-.26]){
+    strokes.push([-.42,sf,'キッチンへ引き戻す'+(tipX?'・捻り':''),tipX]);strokes.push([.34,sf,'クッションでキッチンへ戻す'+(tipX>0?'・右捻り':tipX<0?'・左捻り':''),tipX]);}
   const out=[];
   for(let si=0;si<strokes.length;si++)for(const {id,opt} of picks){
     const lineAim=Math.atan2(opt.vin[1],opt.vin[0]),v0=clamp(1.05+.95*((opt.cueDist||.6)+(opt.objDist||.6)),1.25,4.0);
@@ -30324,7 +30366,7 @@ function proReadPotCandidates(balls,actor,legalNow,deadline){
       if(!t||!(t.pocketed)||!q||q.pocketed||q.off)continue;
       out.push({kind:'pot',tid:id,ball:id,potId:id,targetId:id,pk:opt.pk,pkN:CO.pkName(opt.pk),pocket:pocketKey(opt.pk),
         prm:{...cal.prm},lineAim,physicsVerified:true,robust:1,confidence:1,proReadStroke:label,proReadCandidate:true,
-        center:proReadOutcome({tid:id},balls,sim,actor,legalNow)});
+        center:proReadOutcome({tid:id},balls,sim,actor,legalNow),_opt:opt,_v0:v0});
     }
   }
   // 素直な入れが無い／薄い時は、1クッションのバンクも撞き比べる（プロは直接の線が無ければバンクを選ぶ）。
@@ -30336,6 +30378,34 @@ function proReadPotCandidates(balls,actor,legalNow,deadline){
 // ① 鏡の線で目安を付ける ② 実際の手球で一度撞いて、的球が出ていく速さを測る
 // ③ その速さで的球だけを送った時に入る送り角を物理で探す（クッションの返りは速さで変わり、鏡から数度ずれる）
 // ④ その送り角になる厚みを狙い、厚みで生じる投げの分を実撞きで詰めて、入る幅の中央を撞く。
+async function proReadGoalSeek(scored,balls,actor,legalNow,until,alive){
+  const val=a=>a.eq+.05*(a.beauty||0),better=(a,b)=>val(a)>val(b)+1e-6||(Math.abs(val(a)-val(b))<=1e-6&&(a.q||0)>(b.q||0)+1e-6);
+  const tops=scored.filter(x=>x.c?._opt&&x.r.made).sort((a,b)=>b.r.eq-a.r.eq||(b.r.nextQ||0)-(a.r.nextQ||0)).slice(0,3);
+  let lastYield=performance.now();
+  for(const row of tops){
+    const c=row.c,id=c.tid,opt=c._opt;let cur={speed:c.prm.speed,tipY:c.prm.tipY,tipX:c.prm.tipX||0},
+      best={eq:row.r.eq,q:row.r.nextQ||0,beauty:row.r.beauty||0,prm:c.prm,center:c.center},steps={speed:.10,tipY:.14,tipX:.14},moved=0;
+    for(let round=0;round<5&&performance.now()<until;round++){let improved=false;
+      for(const [k,sg] of [['speed',1],['speed',-1],['tipY',1],['tipY',-1],['tipX',1],['tipX',-1]]){
+        if(performance.now()>until||!alive())break;
+        if(performance.now()-lastYield>22){await new Promise(r=>setTimeout(r,0));lastYield=performance.now();}
+        const nx={...cur};nx[k]=k==='speed'?cur.speed*(1+sg*steps.speed):clamp(cur[k]+sg*steps[k],k==='tipY'?-.48:-.40,k==='tipY'?.48:.40);
+        if(k==='speed'&&(nx.speed<.45||nx.speed>7.5))continue;
+        const lineAim=Math.atan2(opt.vin[1],opt.vin[0]),
+          prm={speed:nx.speed,aim:tournamentCompensatedAim(lineAim,nx.tipX,S.pivot),elev:0,tipX:nx.tipX,tipY:nx.tipY,pivotLen:S.pivot,shaftKey:ENV.shaftKey},
+          cal=calibrateDirectPotAim(balls,id,opt,prm,{maxMs:30,maxIterations:5});if(!cal?.prm)continue;
+        const sim=proReadSimulate(balls,cal.prm),t=sim?.final?.find(b=>b.id===id),q=sim?.final?.find(b=>b.id===0);
+        if(!t?.pocketed||!q||q.pocketed||q.off)continue;
+        const o=proReadOutcome({tid:id},balls,sim,actor,legalNow);
+        const bt=o.kind==='kept'?(o.shape??.5)*proReadStrokeEase(cal.prm,c._v0):0;
+        if(better({eq:o.eq,q:o.q||0,beauty:bt},best)){best={eq:o.eq,q:o.q||0,beauty:bt,prm:{...cal.prm},center:o};cur=nx;improved=true;moved++;}
+      }
+      if(!improved){steps.speed/=2;steps.tipY/=2;steps.tipX/=2;}
+    }
+    if(moved){row.c={...c,prm:best.prm,center:best.center,proReadStroke:(c.proReadStroke||'')+'・ゴールシーク'+moved+'手',goalSeek:moved};
+      row.r={...row.r,eq:best.eq,nextQ:best.q,beauty:best.beauty,rows:[best.center]};}
+  }
+}
 function proReadBankCandidates(balls,actor,legalNow,deadline){
   const cue=balls.find(b=>b.id===0&&!b.pocketed&&!b.off);if(!cue)return [];
   const cp=[cue.p[0],cue.p[1]],lines=[],rails=[['y',PH.HY],['y',-PH.HY],['x',PH.HX],['x',-PH.HX]];
@@ -30542,8 +30612,13 @@ async function proShotSelect(plan,actor,token){
     pool.sort((a,b)=>b.center.eq-a.center.eq);
     const scored=[{c:plan,r:base,own:true}];
     // 神は撞き誤差が無いので、候補を作った時の1本（center）がそのまま結果。全候補をそのまま比べる。
-    if(god)for(const c of pool){const o=c.center||{eq:0};
-      scored.push({c,r:{eq:o.eq,n:1,made:o.kind==='kept'||o.kind==='win'?1:0,fouls:o.foul?1:0,nextQ:o.q||0,rows:[o]},own:false});}
+    const beautyOf=(o,prm,v0)=>o?.kind==='kept'?(o.shape??.5)*proReadStrokeEase(prm,v0):0;
+    if(god){scored[0].r.beauty=beautyOf(base.rows?.[0],plan.prm,null);
+      for(const c of pool){const o=c.center||{eq:0};
+      scored.push({c,r:{eq:o.eq,n:1,made:o.kind==='kept'||o.kind==='win'||o.kind==='carry'?1:0,fouls:o.foul?1:0,nextQ:o.q||0,rows:[o],beauty:beautyOf(o,c.prm,c._v0)},own:false});}}
+    // 神のゴールシーク：欲しい結果（次の球・次の次の球が一番撞きやすい手球の止まり位置）から逆算して、
+    // 上位の入れの線ごとに強さ・縦の撞点・捻りを少しずつ動かし、良くなる方へ詰めていく（Excelのゴールシークと同じ考え方）。
+    if(god&&scored.length)await proReadGoalSeek(scored,balls,actor,legalNow,started+(deadline-started)*.88,alive);
     for(const c of god?[]:pool.slice(0,5)){
       if(performance.now()>deadline||!alive())break;
       const r=await proReadEvaluate(c,balls,actor,legalNow,rand,PRO_READ.samples,yieldFn);scored.push({c,r,own:false});
@@ -30575,18 +30650,25 @@ async function proShotSelect(plan,actor,token){
         const cc={...c,prm:{...c.prm,shaftKey:shaft}},r=await proReadEvaluate(cc,balls,actor,legalNow,rand,PRO_READ.samples,yieldFn);scored.push({c:cc,r,own:false});}
     }
     if(!alive())return plan;
-    scored.sort((a,b)=>(b.r.eq+(b.own?PRO_READ.switchMargin:0))-(a.r.eq+(a.own?PRO_READ.switchMargin:0)));
+    // 持ち分が並んだら、次の球の撞きやすさ（次の次まで読んだ値）で決める
+    // 神は入りの持ち分が並ぶ時、出しの美しさ（自然な角度・距離・少ないクッション・素直な撞き方）を少しだけ足して決める
+    const key=x=>x.r.eq+(x.own&&!god?PRO_READ.switchMargin:0)+(god?.05*(x.r.beauty||0):0);
+    scored.sort((a,b)=>key(b)-key(a)||(b.r.nextQ||0)-(a.r.nextQ||0));
+    // 撞いた結果の中身（ラックまたぎで次もブレイク／入れて次で守る）を意図の言葉へ渡す
+    const flags=r=>{const rows=r.rows||[],kept=rows.filter(o=>o.kind==='kept'),q=kept.reduce((a,o)=>a+(o.q||0),0)/Math.max(1,kept.length);
+      return {proReadCarry:rows.length>0&&rows.filter(o=>o.kind==='carry').length*2>=rows.length,
+        proReadPotSafe:kept.length*2>=Math.max(1,rows.length)&&q<.35&&kept.filter(o=>o.nextVisible).length*2>=kept.length};};
     const best=scored[0],ownRow=scored.find(x=>x.own),fmt=x=>proReadLabel(x.c)+' 持ち分'+Math.round(x.r.eq*100)+'%（入り'+x.r.made+'/'+x.r.n+
-      (x.r.made?'・次球'+Math.round(x.r.nextQ*100)+'%':'')+'）';
+      (x.r.made?'・次球'+Math.round(x.r.nextQ*100)+'%':'')+(god&&x.r.made&&x.r.beauty!=null?'・出しの形'+Math.round(x.r.beauty*100)+'%':'')+'）';
     PRO_READ.last={ms:Math.round(performance.now()-started),own:ownRow?.r.eq,best:best.r.eq,switched:!best.own,
       rows:scored.map(x=>({label:proReadLabel(x.c),eq:+x.r.eq.toFixed(3),made:x.r.made,n:x.r.n,own:x.own}))};
     if(best.own){
       addEventLog('プロの読み：'+fmt(ownRow)+(scored.length>1?' ／ 次点 '+fmt(scored[1]):'')+' → 探索の一手で撞く','PRO READ');
-      return {...plan,proReadMake:ownRow.r.n?ownRow.r.made/ownRow.r.n:null,proRead:{text:'PRO READ 持ち分'+Math.round(ownRow.r.eq*100)+'%（入り'+ownRow.r.made+'/'+ownRow.r.n+'）',switched:false}};
+      return {...plan,...flags(ownRow.r),proReadMake:ownRow.r.n?ownRow.r.made/ownRow.r.n:null,proRead:{text:'PRO READ 持ち分'+Math.round(ownRow.r.eq*100)+'%（入り'+ownRow.r.made+'/'+ownRow.r.n+'）',switched:false}};
     }
     addEventLog('プロの読み：'+fmt(ownRow)+' → '+fmt(best)+' に切替（'+PRO_READ.last.ms+'ms）','PRO READ');
-    return {...best.c,proReadMake:best.r.n?best.r.made/best.r.n:null,proRead:{text:'PRO READ '+proReadLabel(best.c)+' 持ち分'+Math.round(best.r.eq*100)+'%（入り'+best.r.made+'/'+best.r.n+
-      (best.r.made?'・次球'+Math.round(best.r.nextQ*100)+'%':'')+'）← 探索案 '+Math.round(ownRow.r.eq*100)+'%',switched:true}};
+    return {...best.c,...flags(best.r),proReadMake:best.r.n?best.r.made/best.r.n:null,proRead:{text:'PRO READ '+proReadLabel(best.c)+' 持ち分'+Math.round(best.r.eq*100)+'%（入り'+best.r.made+'/'+best.r.n+
+      (best.r.made?'・次球'+Math.round(best.r.nextQ*100)+'%':'')+(god&&best.r.made&&best.r.beauty!=null?'・出しの形'+Math.round(best.r.beauty*100)+'%':'')+'）← 探索案 '+Math.round(ownRow.r.eq*100)+'%',switched:true}};
   }catch(err){console.error('pro read',err);return plan;}
 }
 // ブレイクの読み：同じ立ち位置で、厚み・引き・強さの違うブレイクを段位のぶれで撞き比べ、
@@ -30614,8 +30696,9 @@ async function proReadBreakSelect(plan,actor,token){
     shaft=currentShaftKey(actor),balls=tournamentAuditPlanState(plan,S.balls),
     rand=proReadRand((MATCH.rackSerial||0)*977+actor*131+7),alive=()=>token===MATCH.aiToken&&MATCH.turn===actor&&S.mode==='idle';
   let last=performance.now();const yieldFn=async()=>{if(performance.now()-last>22){await new Promise(r=>setTimeout(r,0));last=performance.now();}};
+  const god=shooterGradeKey(actor)==='god';
   try{
-    syncActiveShaft(actor);AI_SEARCH_TELEMETRY.phase='プロの読み：ブレイクを自分の撞きで撞き比べ';updateAIThinking();
+    syncActiveShaft(actor);AI_SEARCH_TELEMETRY.phase=god?'神の読み：ブレイクをゴールシーク（1球入れて手球を残し、次が撞ける形）':'プロの読み：ブレイクを自分の撞きで撞き比べ';updateAIThinking();
     const p0={...plan.prm,shaftKey:shaft},head=S.balls.find(b=>b.id===(plan.targetId??plan.ball??1)&&!b.pocketed)||S.balls.filter(b=>b.id&&!b.pocketed).sort((a,b)=>a.p[0]-b.p[0])[0],
       variants=[['探索のブレイク',p0,plan.breakCuePlacement],['少し強く・引き',{...p0,speed:p0.speed*1.05,tipY:(p0.tipY||0)-.10},plan.breakCuePlacement],
         ['抑えて・止め',{...p0,speed:p0.speed*.94,tipY:Math.max(-.08,(p0.tipY||0))},plan.breakCuePlacement],['同じ強さ・引き',{...p0,tipY:(p0.tipY||0)-.14},plan.breakCuePlacement]],rows=[];
@@ -30627,14 +30710,42 @@ async function proReadBreakSelect(plan,actor,token){
     if(head&&proReadGame()==='ten')for(const y of [.12,-.12]){const raw=[-.69,y];
       if(Math.abs(raw[1]-plan.breakCuePlacement[1])<.02||!breakCuePlacementOpen(S.balls,raw))continue;
       variants.splice(1,0,['小オフセット・①へ正面',{...p0,aim:Math.atan2(head.p[1]-raw[1],head.p[0]-raw[0]),tipX:0,tipY:-.20,speed:8.8},raw]);break;}
-    for(const [label,prm,place] of variants){if(performance.now()>deadline||!alive())break;let sum=0,n=0,made=0,fouls=0;
+    const runVariant=async(label,prm,place)=>{let sum=0,n=0,made=0,fouls=0;
+      const vb=tournamentAuditPlanState({breakCuePlacement:place},S.balls);
+      for(let i=0;i<(god?1:6);i++){const p=gradedStroke(prm,shooterGradeKey(actor),{actor,plan:{kind:'break'},balls:vb,rand,silent:true}),
+          sim=simulateShot(vb,p,{maxT:14,dt:PH.DT,pathMode:'none'});if(!sim)continue;
+        const o=proReadBreakOutcome(plan,vb,sim,actor);sum+=o.eq;n++;if(o.kind==='made'||o.kind==='win')made++;if(o.kind==='foul')fouls++;await yieldFn();}
+      return {label,prm,place,eq:n?sum/n:0,n,made,fouls};};
+    // 神のブレイク・ゴールシーク：撞き誤差が無いので、このラックで「1球入れて、手球が残って、次が撞ける」形を
+    // 立ち位置・当て所・強さ・引きで広く撞いてみて、一番良い形の周りをさらに詰める。
+    if(god&&head){const gDeadline=started+5200,seen=new Set(),cands=[];
+      const ownRow=await runVariant(...variants[0]);cands.push(ownRow);   // 探索のブレイク（そのまま撞く場合）
+      const pts=[];for(const x of [-.72,-.66,-.60])for(const y of [0,.12,-.12,.26,-.26,.40,-.40])pts.push([x,y]);
+      let k=0;
+      outer:for(const sp of [1,.94,1.06])for(const [x,y] of pts)for(const off of [0,.45,-.45]){
+        if(performance.now()>gDeadline-1800||!alive())break outer;
+        const raw=[x,y];if(!breakCuePlacementOpen(S.balls,raw))continue;
+        if((k++)%2&&off!==0)continue; // 当て所ずらしは半分だけ撞いて広さを優先
+        const aim=Math.atan2(head.p[1]-raw[1],head.p[0]-raw[0])+off*D2R,prm={...p0,aim,tipX:0,tipY:-.12,speed:p0.speed*sp},
+          key=[x,y,off,sp].join('|');if(seen.has(key))continue;seen.add(key);
+        cands.push(await runVariant('神のブレイク（'+(y===0?'中央':y>0?'左寄り':'右寄り')+'・'+(off===0?'正面':'少し厚め外し')+'）',prm,raw));}
+      cands.sort((a,b)=>b.eq-a.eq);
+      // 上位3つの周りで、強さ・引き・当て所を少しずつ動かして良くなる方へ詰める
+      for(const top of cands.slice(0,3)){let cur=top;
+        for(const [dk,dv] of [['speed',.03],['speed',-.03],['tipY',-.10],['tipY',.10],['aim',.15*D2R],['aim',-.15*D2R]]){
+          if(performance.now()>gDeadline||!alive())break;
+          const prm={...cur.prm};if(dk==='speed')prm.speed=cur.prm.speed*(1+dv);else if(dk==='tipY')prm.tipY=clamp((cur.prm.tipY||0)+dv,-.45,.2);else prm.aim=cur.prm.aim+dv;
+          const r=await runVariant(top.label.replace('）','・ゴールシーク）'),prm,cur.place);if(r.eq>cur.eq+1e-6)cur=r;}
+        if(cur!==top)cands.push(cur);}
+      cands.sort((a,b)=>b.eq-a.eq);rows.push(ownRow);if(cands[0]!==ownRow)rows.push(cands[0]);}
+    for(const [label,prm,place] of god?[]:variants){if(performance.now()>deadline||!alive())break;let sum=0,n=0,made=0,fouls=0;
       const vb=tournamentAuditPlanState({breakCuePlacement:place},S.balls);
       for(let i=0;i<6;i++){const p=gradedStroke(prm,shooterGradeKey(actor),{actor,plan:{kind:'break'},balls:vb,rand,silent:true}),
           sim=simulateShot(vb,p,{maxT:14,dt:PH.DT,pathMode:'none'});if(!sim)continue;
         const o=proReadBreakOutcome(plan,vb,sim,actor);sum+=o.eq;n++;if(o.kind==='made'||o.kind==='win')made++;if(o.kind==='foul')fouls++;await yieldFn();}
       rows.push({label,prm,place,eq:n?sum/n:0,n,made,fouls});}
     if(!alive()||!rows.length)return plan;
-    const own=rows[0];rows.sort((a,b)=>(b.eq+(b===own?PRO_READ.switchMargin:0))-(a.eq+(a===own?PRO_READ.switchMargin:0)));const best=rows[0],
+    const own=rows[0],margin=god?0:PRO_READ.switchMargin;rows.sort((a,b)=>(b.eq+(b===own?margin:0))-(a.eq+(a===own?margin:0)));const best=rows[0],
       fmt=x=>x.label+' 持ち分'+Math.round(x.eq*100)+'%（入り'+x.made+'/'+x.n+(x.fouls?'・ファウル'+x.fouls:'')+'）';
     if(best===own){addEventLog('プロの読み：'+fmt(own)+(rows[1]?' ／ 次点 '+fmt(rows[1]):''),'PRO READ');
       return {...plan,proRead:{text:'PRO READ '+fmt(own),switched:false}};}
@@ -50312,7 +50423,9 @@ function executeAIPlan(plan,token,recovered=false,actor=MATCH.turn){
       placementMoved=!!(plannedCuePlaced&&cueBeforePlace&&cueAfterPlace&&
         Math.hypot(cueAfterPlace[0]-cueBeforePlace[0],cueAfterPlace[1]-cueBeforePlace[1])>.01),
       // 画面の無い監査用実行環境では見せる相手がいないので、同じ処理の中で撞く（従来どおり）。
-      placementShowMs=placementMoved&&!window.__BILLIARD_HEADLESS_AUDIT__?(MATCH.matchTempo==='fast'?650:1100)/Math.max(1,Number(window.__auditTimeScale)||1):0;
+      placementShowMs=placementMoved&&!window.__BILLIARD_HEADLESS_AUDIT__?(MATCH.matchTempo==='fast'?650:1100)/Math.max(1,Number(window.__auditTimeScale)||1):0,
+      // 撞く前に、AIが考えた線（手球と的球の通り道）を見せてから撞く。ガイド表示がオフなら待たない。
+      linePreviewMs=!window.__BILLIARD_HEADLESS_AUDIT__&&ENV.guide!=='none'?(MATCH.matchTempo==='fast'?450:850)/Math.max(1,Number(window.__auditTimeScale)||1):0;
     // A ball-in-hand plan whose placement the rules refuse must never reach
     // the address: its commit key describes a cue position the live table
     // does not have, and the mismatch used to re-plan without end. Switch once
@@ -50356,8 +50469,10 @@ function executeAIPlan(plan,token,recovered=false,actor=MATCH.turn){
     // optional DOM, event-log or telemetry work.  From this line onward a
     // presentation exception must still execute this exact audited plan in
     // the same task; it may never reopen search or leave the cue at address.
+    const showMs=Math.max(placementShowMs,linePreviewMs);
     committedTicket=armCommittedAIShot(plan,token,actor,placementShowMs);
-    if(placementShowMs>0)setTimeout(()=>serviceCommittedAIShot(performance.now(),'placement-shown'),placementShowMs+16);
+    if(showMs>placementShowMs&&committedTicket)committedTicket.dueAt=committedTicket.armedAt+showMs;
+    if(showMs>0)setTimeout(()=>serviceCommittedAIShot(performance.now(),'placement-shown'),showMs+16);
     recordWorldClassDecision(plan,actor);
     $('spd').value=S.speed;$('elv').value=S.elev;$('pv').value=Math.round(S.pivot*100);uiOuts();drawPad();
     const aiWin=plan.winProb??tournamentCandidateWin(plan,aiRole),confidence=gradeAwareRobust(plan,aiRole,{display:true});
@@ -50444,8 +50559,7 @@ function executeAIPlan(plan,token,recovered=false,actor=MATCH.turn){
     if(MATCH.mode==='spectator')MATCH.aiDecision=MATCH.aiDecision+' / '+(currentGame==='kairun'?'接触順と、停止後の次STEPを比較':profile.intent);
     addEventLog(MATCH.aiDecision,MATCH.mode==='spectator'?profile.tag:'AI');$('advMsg').textContent=MATCH.names[actor]+' — '+MATCH.aiDecision;
     showAIShotTelemetry(plan,actor);finishAIThinking('狙いを決めてショットへ');
-    MATCH.aiBusy=true;if(MATCH.matchTempo!=='fast')setTimeout(()=>{if(token===MATCH.aiToken&&MATCH.turn===actor&&S.mode==='idle')computePred();},40);
-    else{S.pred=null;updatePredVisuals();}
+    MATCH.aiBusy=true;showAIPlannedLine(plan,token,actor);
   }catch(err){
     if(committedTicket&&MATCH.aiCommitTicket===committedTicket){
       committedTicket.presentationError=recordShotLaunchSideEffectError('committed-presentation',err);
@@ -50561,7 +50675,10 @@ $('btnAIStop')?.addEventListener('click',()=>{if(MATCH.mode==='spectator'&&MATCH
 function scheduleAI(delayOverride=null){
   if(MATCH.judgePending){MATCH.judgePending.afterJudge=true;return false;}
   if(!aiControlsTurn()||MATCH.rackOver||S.app!=='practice'||S.mode!=='idle'||SHOT_HISTORY.reviewing||(MATCH.mode==='spectator'&&MATCH.spectatorPaused))return;
-  cancelCoach(true);clearAIWatchdog();clearCommittedAIShot('new-decision');resetShotTargetSelection();clearDisplayedObjectTarget('AIが配置を解析中');Object.assign(AI_RUNTIME_CONTROL,{quick:false,cancelled:false,autoCutIssued:false,quickReason:'',lastProgressSignature:'',lastProgressAt:performance.now(),baseline:null,baselineKey:'',baselineAt:0,safetyBaseline:null,safetyBaselineKey:'',safetyBaselineAt:0,watchdogStage:0,recoveryActive:false});const actor=MATCH.turn,token=++MATCH.aiToken,budget=aiThinkingBudget(),profile=AI_STYLE_PROFILES[activeAIStyleKey(actor)];
+  cancelCoach(true);clearAIWatchdog();clearCommittedAIShot('new-decision');resetShotTargetSelection();clearDisplayedObjectTarget('AIが配置を解析中');
+  // 考え始めたら、前の構えや人の狙いで描いた古い予測線は消す（意味の分からない線が残らないように）
+  try{if(predTimer){clearTimeout(predTimer);predTimer=null;}S.pred=null;updatePredVisuals();}catch(_){}
+ Object.assign(AI_RUNTIME_CONTROL,{quick:false,cancelled:false,autoCutIssued:false,quickReason:'',lastProgressSignature:'',lastProgressAt:performance.now(),baseline:null,baselineKey:'',baselineAt:0,safetyBaseline:null,safetyBaselineKey:'',safetyBaselineAt:0,watchdogStage:0,recoveryActive:false});const actor=MATCH.turn,token=++MATCH.aiToken,budget=aiThinkingBudget(),profile=AI_STYLE_PROFILES[activeAIStyleKey(actor)];
   aiEnsureRecoveryState(actor);
   MATCH.aiBusy=true;updateHUD();showAIThinking(actor,budget,token);hint(MATCH.names[actor]+(MATCH.mode==='spectator'?'［'+profile.label+'］':'')+' が全攻撃・ポジション・守備を比較中…');
   armAIWatchdog(token,actor,Math.min(5000,budget+Math.max(180,budget*.05)));
@@ -74149,7 +74266,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 <script data-v6-source="scripts/16-nine-world-class-test.js">
 (function(){
   const api=window.BILLIARD_LAB_TEST_API,core=window.__api;if(!api||!core)return;
-  api.version='8.63.0';
+  api.version='8.64.0';
   api.nineWorldClassDecisionGate=async function(){
     const saved={balls:core.S.balls,rules:core.S.rules,turn:core.MATCH.turn,mode:core.MATCH.mode,opp:core.MATCH.opponent,tempo:core.MATCH.matchTempo};
     const cases=[
