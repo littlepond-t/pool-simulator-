@@ -2019,7 +2019,7 @@ html body #mobileMenuDrawer .drawerHead>div{min-height:0!important}
 <section class="noJsCard">
 <b>このプレビューではゲームを実行できません</b>
 <p>iPhoneの添付ファイル表示・クイックルックではJavaScriptが停止するため、盤面もボタンも動きません。SafariまたはGitHub Pagesの公開URLで開いてください。</p>
-<small>REAL POOL SIMULATOR · BILLIARDS LABO · Version 8.71.0</small>
+<small>REAL POOL SIMULATOR · BILLIARDS LABO · Version 8.72.0</small>
 </section>
 </div>
 </noscript>
@@ -2039,7 +2039,7 @@ html body #mobileMenuDrawer .drawerHead>div{min-height:0!important}
 <div class="runtimeGateLogo">REAL POOL SIMULATOR</div>
 <h1>BILLIARDS LABO</h1>
 <p class="splashProducer">produced by littlepond</p>
-<p class="splashVersion">Version 8.71.0</p>
+<p class="splashVersion">Version 8.72.0</p>
 </section>
 </div>
 <script data-v6-source="scripts/00-boot-diagnostics.js">
@@ -2086,7 +2086,7 @@ html body #mobileMenuDrawer .drawerHead>div{min-height:0!important}
 <div class="brandTitles">
 <h1>REAL POOL SIMULATOR</h1>
 <h2>BILLIARDS LABO</h2>
-<div class="brandMeta"><span>produced by littlepond</span><b>Ver. 8.71.0</b></div>
+<div class="brandMeta"><span>produced by littlepond</span><b>Ver. 8.72.0</b></div>
 </div>
 <div class="brandActions">
 <button aria-label="使い方" id="btnBrandHelp" type="button"><i>?</i><span>使い方</span></button>
@@ -2119,7 +2119,7 @@ html body #mobileMenuDrawer .drawerHead>div{min-height:0!important}
 </div>
 </div>
 <div id="proHud">
-<span id="proBadge">REAL POOL SIMULATOR <small>v8.71.0 · BILLIARDS LABO</small></span>
+<span id="proBadge">REAL POOL SIMULATOR <small>v8.72.0 · BILLIARDS LABO</small></span>
 <span aria-label="REAL ENGINE 6 稼働中" id="engineStatus" role="status"><i></i><b>REAL ENGINE 6</b><small>IMPACT · SPIN · POCKET · STRATEGY</small></span>
 <span class="hudLabel">GAME</span>
 <select aria-label="ゲーム種目" class="hudSelect" id="gameSelect">
@@ -2383,7 +2383,7 @@ html body #mobileMenuDrawer .drawerHead>div{min-height:0!important}
 <p class="mobileMenuNote">試合の設定＝相手・腕前・ルールの細かい決まり／台と道具＝ラシャ・ポケット・球・キュー・あなたの腕前</p>
 </div>
 <div class="mobileHelp">普段は、①的球をタップ ②入れたいポケットをタップ ③スピードを決めてショット。空クッションやセーフティは盤面をなぞって自由に狙えます。手球はフリーボール時だけ直接動かせます。</div>
-<div class="appCredit"><b>REAL POOL SIMULATOR · Version 8.71.0</b><span>BILLIARDS LABO · produced by littlepond</span></div>
+<div class="appCredit"><b>REAL POOL SIMULATOR · Version 8.72.0</b><span>BILLIARDS LABO · produced by littlepond</span></div>
 </section>
 </div>
 <div aria-hidden="true" class="drawer" id="proShotDrawer">
@@ -2492,7 +2492,7 @@ html body #mobileMenuDrawer .drawerHead>div{min-height:0!important}
 <div class="settingRow"><label>乱数シード</label><input id="seedInput" type="number" value="20260711"/></div>
 <div class="settingRow"><label>予測線</label><select id="guideMode"><option value="full">全軌道</option><option value="contact">接触まで</option><option value="none">非表示</option></select></div>
 </div>
-<div class="appCredit"><b>REAL POOL SIMULATOR · Version 8.71.0</b><span>BILLIARDS LABO · produced by littlepond</span></div>
+<div class="appCredit"><b>REAL POOL SIMULATOR · Version 8.72.0</b><span>BILLIARDS LABO · produced by littlepond</span></div>
 <div class="drawerActions"><button id="btnEnvStandard" type="button">競技標準・予測一致へ戻す</button><button class="primary" data-close="labDrawer" type="button">適用して閉じる</button></div>
 </section>
 </div>
@@ -15785,7 +15785,7 @@ if(typeof module!=='undefined')module.exports=RULES_DOMAIN;
 // DOM、描画、乱数、試合進行から独立したV6の意思決定契約。
 // AI、コーチ、実行直前監査、Node回帰試験は同じ判定を共有する。
 const STRATEGY_DOMAIN=(()=>{
-  const VERSION='8.71.0',MINIMUM_PLANNING_WINDOW=3;
+  const VERSION='8.72.0',MINIMUM_PLANNING_WINDOW=3;
   // 「理想値」は候補順位、「上限値」は物理的に不自然な線だけを落とす。
   // v6.0 は理想値をそのまま絶対上限にしていたため、合法で展開の良い線まで
   // 全滅し、弱い緊急ブレイクへ落ちることがあった。
@@ -27873,7 +27873,7 @@ globalThis.__BILLIARD_EXACT_ATTACK_WIDTH_CERTIFICATES__ = Object.freeze({
 'use strict';
 const D2R = Math.PI / 180, R2D = 180 / Math.PI;
 const $ = id => document.getElementById(id);
-const APP_VERSION='8.71.0';
+const APP_VERSION='8.72.0';
 const SUSPENDED_PLAY_MODES=Object.freeze(['lesson','puzzle']);
 const CLOTH_THEMES={
   blue:{label:'トーナメントブルー',cloth:'#1d6aa8',cushion:'#18598f'},
@@ -31024,7 +31024,7 @@ async function proShotSelect(plan,actor,token){
       return {...plan,...flags(ownRow.r),proReadMake:ownRow.r.n?ownRow.r.made/ownRow.r.n:null,proRead:{text:'PRO READ 持ち分'+Math.round(ownRow.r.eq*100)+'%（入り'+ownRow.r.made+'/'+ownRow.r.n+'）'+patText,switched:false},proReadPattern:patOrder};
     }
     addEventLog('プロの読み：'+fmt(ownRow)+' → '+fmt(best)+' に切替（'+PRO_READ.last.ms+'ms）','PRO READ');
-    return {...best.c,...flags(best.r),proReadMake:best.r.n?best.r.made/best.r.n:null,proRead:{text:'PRO READ '+proReadLabel(best.c)+' 持ち分'+Math.round(best.r.eq*100)+'%（入り'+best.r.made+'/'+best.r.n+
+    return {...best.c,...flags(best.r),runoutProb:best.c.runoutProb??(best.r.made&&best.r.rows?.[0]?.kind==='kept'?(best.r.deep??best.r.eq):null),proReadMake:best.r.n?best.r.made/best.r.n:null,proRead:{text:'PRO READ '+proReadLabel(best.c)+' 持ち分'+Math.round(best.r.eq*100)+'%（入り'+best.r.made+'/'+best.r.n+
       (best.r.made?'・次球'+Math.round(best.r.nextQ*100)+'%':'')+(god&&best.r.made&&best.r.beauty!=null?'・出しの形'+Math.round(best.r.beauty*100)+'%':'')+(best.r.deep!=null?'・2つ先'+Math.round(best.r.deep*100)+'%':'')+'）← 探索案 '+Math.round(ownRow.r.eq*100)+'%'+patText,switched:true},proReadPattern:patOrder};
   }catch(err){console.error('pro read',err);return plan;}
 }
@@ -50912,7 +50912,10 @@ function executeAIPlan(plan,token,recovered=false,actor=MATCH.turn){
     // 表示する熟考時間は、この手番で考え始めてから決断までの実時間。
     // 部分探索の計測値だけを出すと、長く待たせた手番が「0.0秒」と表示されていた。
     const thinkWall=(typeof aiThinkStarted==='number'&&aiThinkStarted>0&&aiThinkToken===MATCH.aiToken)?performance.now()-aiThinkStarted:0;
-    if(plan.proRead?.text)MATCH.aiDecision=plan.proRead.text+(plan.proRead.switched?' / ':' / ')+MATCH.aiDecision;
+    // 読みで撞き方を切り替えた時は、切替前の探索の説明（別の撞き方の話）を出さず、実際に撞く一手の説明だけにする。
+    // 表示は日本語にそろえ、全部入る時の「入り1/1」や、切替前の比較値は省く（読む量を増やさない）。
+    if(plan.proRead?.text){const t=String(plan.proRead.text).replace(/^PRO READ /,'読み ').replace(/入り(\d+)\/\1・?/,'').replace(/（）/,'').replace(/\s*←.*$/,'').trim();
+      MATCH.aiDecision=plan.proRead.switched?t:t+' / '+MATCH.aiDecision;}
     // 見ている人に意図が伝わるよう、先頭に「攻め／守り…」と自信の度合いを一言で出す。
     // エイトの神は、決めた取り出し順を意図のすぐ後ろに出す（パネルの2行目で必ず見える位置）
     if(currentGame==='eight'&&Array.isArray(plan.proReadPattern)&&plan.proReadPattern.length&&!(plan.kind==='safety'||plan.safety||plan.escape))
@@ -74650,7 +74653,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 <script data-v6-source="scripts/16-nine-world-class-test.js">
 (function(){
   const api=window.BILLIARD_LAB_TEST_API,core=window.__api;if(!api||!core)return;
-  api.version='8.71.0';
+  api.version='8.72.0';
   api.nineWorldClassDecisionGate=async function(){
     const saved={balls:core.S.balls,rules:core.S.rules,turn:core.MATCH.turn,mode:core.MATCH.mode,opp:core.MATCH.opponent,tempo:core.MATCH.matchTempo};
     const cases=[
