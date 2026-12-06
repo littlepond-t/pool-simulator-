@@ -2249,7 +2249,7 @@ html body #mobileMenuDrawer .drawerHead>div{min-height:0!important}
 <section class="noJsCard">
 <b>このプレビューではゲームを実行できません</b>
 <p>iPhoneの添付ファイル表示・クイックルックではJavaScriptが停止するため、盤面もボタンも動きません。SafariまたはGitHub Pagesの公開URLで開いてください。</p>
-<small>REAL POOL SIMULATOR · BILLIARDS LABO · Version 8.78.0</small>
+<small>REAL POOL SIMULATOR · BILLIARDS LABO · Version 8.79.0</small>
 </section>
 </div>
 </noscript>
@@ -2269,7 +2269,7 @@ html body #mobileMenuDrawer .drawerHead>div{min-height:0!important}
 <div class="runtimeGateLogo">REAL POOL SIMULATOR</div>
 <h1>BILLIARDS LABO</h1>
 <p class="splashProducer">produced by littlepond</p>
-<p class="splashVersion">Version 8.78.0</p>
+<p class="splashVersion">Version 8.79.0</p>
 </section>
 </div>
 <script data-v6-source="scripts/00-boot-diagnostics.js">
@@ -2316,7 +2316,7 @@ html body #mobileMenuDrawer .drawerHead>div{min-height:0!important}
 <div class="brandTitles">
 <h1>REAL POOL SIMULATOR</h1>
 <h2>BILLIARDS LABO</h2>
-<div class="brandMeta"><span>produced by littlepond</span><b>Ver. 8.78.0</b></div>
+<div class="brandMeta"><span>produced by littlepond</span><b>Ver. 8.79.0</b></div>
 </div>
 <div class="brandActions">
 <button aria-label="使い方" id="btnBrandHelp" type="button"><i>?</i><span>使い方</span></button>
@@ -2349,7 +2349,7 @@ html body #mobileMenuDrawer .drawerHead>div{min-height:0!important}
 </div>
 </div>
 <div id="proHud">
-<span id="proBadge">REAL POOL SIMULATOR <small>v8.78.0 · BILLIARDS LABO</small></span>
+<span id="proBadge">REAL POOL SIMULATOR <small>v8.79.0 · BILLIARDS LABO</small></span>
 <span aria-label="REAL ENGINE 6 稼働中" id="engineStatus" role="status"><i></i><b>REAL ENGINE 6</b><small>IMPACT · SPIN · POCKET · STRATEGY</small></span>
 <span class="hudLabel">GAME</span>
 <select aria-label="ゲーム種目" class="hudSelect" id="gameSelect">
@@ -2613,7 +2613,7 @@ html body #mobileMenuDrawer .drawerHead>div{min-height:0!important}
 <p class="mobileMenuNote">試合の設定＝相手・腕前・ルールの細かい決まり／台と道具＝ラシャ・ポケット・球・キュー・あなたの腕前</p>
 </div>
 <div class="mobileHelp">普段は、①的球をタップ ②入れたいポケットをタップ ③スピードを決めてショット。空クッションやセーフティは盤面をなぞって自由に狙えます。手球はフリーボール時だけ直接動かせます。</div>
-<div class="appCredit"><b>REAL POOL SIMULATOR · Version 8.78.0</b><span>BILLIARDS LABO · produced by littlepond</span></div>
+<div class="appCredit"><b>REAL POOL SIMULATOR · Version 8.79.0</b><span>BILLIARDS LABO · produced by littlepond</span></div>
 </section>
 </div>
 <div aria-hidden="true" class="drawer" id="proShotDrawer">
@@ -2722,7 +2722,7 @@ html body #mobileMenuDrawer .drawerHead>div{min-height:0!important}
 <div class="settingRow"><label>乱数シード</label><input id="seedInput" type="number" value="20260711"/></div>
 <div class="settingRow"><label>予測線</label><select id="guideMode"><option value="full">全軌道</option><option value="contact">接触まで</option><option value="none">非表示</option></select></div>
 </div>
-<div class="appCredit"><b>REAL POOL SIMULATOR · Version 8.78.0</b><span>BILLIARDS LABO · produced by littlepond</span></div>
+<div class="appCredit"><b>REAL POOL SIMULATOR · Version 8.79.0</b><span>BILLIARDS LABO · produced by littlepond</span></div>
 <div class="drawerActions"><button id="btnEnvStandard" type="button">競技標準・予測一致へ戻す</button><button class="primary" data-close="labDrawer" type="button">適用して閉じる</button></div>
 </section>
 </div>
@@ -16016,7 +16016,7 @@ if(typeof module!=='undefined')module.exports=RULES_DOMAIN;
 // DOM、描画、乱数、試合進行から独立したV6の意思決定契約。
 // AI、コーチ、実行直前監査、Node回帰試験は同じ判定を共有する。
 const STRATEGY_DOMAIN=(()=>{
-  const VERSION='8.78.0',MINIMUM_PLANNING_WINDOW=3;
+  const VERSION='8.79.0',MINIMUM_PLANNING_WINDOW=3;
   // 「理想値」は候補順位、「上限値」は物理的に不自然な線だけを落とす。
   // v6.0 は理想値をそのまま絶対上限にしていたため、合法で展開の良い線まで
   // 全滅し、弱い緊急ブレイクへ落ちることがあった。
@@ -28104,7 +28104,7 @@ globalThis.__BILLIARD_EXACT_ATTACK_WIDTH_CERTIFICATES__ = Object.freeze({
 'use strict';
 const D2R = Math.PI / 180, R2D = 180 / Math.PI;
 const $ = id => document.getElementById(id);
-const APP_VERSION='8.78.0';
+const APP_VERSION='8.79.0';
 const SUSPENDED_PLAY_MODES=Object.freeze(['lesson','puzzle']);
 const CLOTH_THEMES={
   blue:{label:'トーナメントブルー',cloth:'#1d6aa8',cushion:'#18598f'},
@@ -30967,9 +30967,11 @@ function proReadStraightBreakCandidates(balls,actor,breakId,legalNow,deadline){
 async function proReadStraightRerackRead(scored,balls,actor,until,alive){
   if(proReadGame()!=='straight'||window.__noDeepRead)return 0;
   const val=x=>x.r.eq+.10*(x.r.beauty||0),kept=x=>x.r.made&&x.c?.prm&&x.r.rows?.[0]?.kind==='kept';
-  const pool=scored.filter(kept).sort((a,b)=>val(b)-val(a)),cands=pool.slice(0,6);
+  // 2回目の呼び出し（想像力の線が後から足された時）は、まだ読んでいない線だけを読む
+  const all=scored.filter(kept).sort((a,b)=>val(b)-val(a)),already=all.filter(x=>x.r.rerackRead),
+    pool=already.length?all.filter(x=>!x.r.rerackRead):all,cands=pool.slice(0,already.length?3:6);
   if(!cands.length)return 0;
-  let done=0,best=-1,lastYield=performance.now();
+  let done=0,best=already.length?Math.max(...already.map(x=>x.r.deep)):-1,lastYield=performance.now();
   for(const x of cands){
     if(performance.now()>until||!alive())break;
     const sim=proReadSimulate(balls,x.own?finalizeStrokeContact({...x.c.prm}):x.c.prm);if(!sim?.final)continue;
@@ -30997,7 +30999,7 @@ async function proReadStraightRerackRead(scored,balls,actor,until,alive){
     const next={length:tried};
     x.r={...x.r,eq1:x.r.eq,eq:v2,deep:v2,deepN:next.length,rerackRead:true};done++;if(v2>best)best=v2;
   }
-  if(done)for(const x of pool)if(x.r.deep==null)x.r={...x.r,eq:Math.min(x.r.eq,best-.001)};
+  if(done||already.length)for(const x of pool)if(!x.r.rerackRead)x.r={...x.r,eq:Math.min(x.r.eq,best-.001)};
   return done;
 }
 async function proReadDeepRead(scored,balls,actor,legalNow,until,alive){
@@ -31279,7 +31281,11 @@ async function proShotSelect(plan,actor,token){
     // 継続ブレイクの場面（専用の手が守りを返した時も）、神はブレイクボールを強く入れてラックを割る線も撞き比べる
     if(god&&proReadGame()==='straight'&&S.rules?.straightContinuationBreak){try{const cue=S.balls.find(b=>b.id===0),
         bid=plan.straightContinuationBreak?(plan.ball??plan.tid??plan.potId):straightPatternContext(S.balls,cue?[cue.p[0],cue.p[1]]:null).breakBall;
-      if(bid!=null)pool.push(...proReadStraightBreakCandidates(balls,actor,bid,legalNow,performance.now()+Math.min(2600,(deadline-performance.now())*.5)));}catch(e){console.error('break probe',e);}}
+      if(bid!=null){
+        // ブレイクの場面で撞けるのは「割れて次の球がある形」を実走で示した線だけ（それ以外は撞く前の役割監査で守りに差し戻される）。
+        // 普通の入れの候補は外し、割れる線を撞き比べる。
+        pool=pool.filter(c=>c.tid!==bid);
+        pool.push(...proReadStraightBreakCandidates(balls,actor,bid,legalNow,performance.now()+Math.min(2600,(deadline-performance.now())*.5)));}}catch(e){console.error('break probe',e);}}
     // 14-1：キーボール／ブレイクボールの役割を壊す線は、確定前の役割監査で差し替えられるので最初から外す。
     if(proReadGame()==='straight'&&!(plan.straightContinuationBreak||S.rules?.straightContinuationBreak)){try{const cue=S.balls.find(b=>b.id===0);straightEnsureEndPlan(S.balls,cue?[cue.p[0],cue.p[1]]:null);
       const rolePlan=straightPatternContext(S.balls,cue?[cue.p[0],cue.p[1]]:null);
@@ -31309,6 +31315,9 @@ async function proShotSelect(plan,actor,token){
     if(god&&scored.length&&alive()){AI_SEARCH_TELEMETRY.phase='神の読み：上位の入れを、次の一打まで撞いて比べる（2つ先まで）';updateAIThinking();
       // 2つ先の読みは、前の段（候補作り・ゴールシーク）が混んで延びても最低1.5秒は取る（読めずに決めると出しが崩れる）
       try{await proReadDeepRead(scored,balls,actor,legalNow,Math.max(started+(deadline-started)*.97,performance.now()+1500),alive);}catch(e){console.error('deep read',e);}}
+    // 14-1の14個目は、守り・想像力の探索に入る前に組み直し後のブレイクまで読む（良い出しが読めたら、その探索は要らない）
+    if(god&&alive()&&proReadGame()==='straight'){
+      try{await proReadStraightRerackRead(scored,balls,actor,Math.max(started+(deadline-started)*.80,performance.now()+1500),alive);}catch(e){console.error('rerack read',e);}}
     for(const c of god?[]:pool.slice(0,5)){
       if(performance.now()>deadline||!alive())break;
       const r=await proReadEvaluate(c,balls,actor,legalNow,rand,PRO_READ.samples,yieldFn);scored.push({c,r,own:false});
@@ -51153,7 +51162,10 @@ function executeAIPlan(plan,token,recovered=false,actor=MATCH.turn){
   if(!recovered&&plan&&!plan.proReadDone&&proReadBreakApplies(plan,actor)){
     proReadBreakSelect(plan,actor,token).then(p=>executeAIPlan({...(p||plan),proReadDone:true},token,false,actor),
       ()=>executeAIPlan({...plan,proReadDone:true},token,false,actor));return;}
-  if(!recovered&&plan&&!plan.proReadDone&&proReadApplies(plan,actor)){
+  // 神は、探索が早く空振りして復旧の一手になった時も、考える時間が残っていれば撞き比べる（14-1でブレイクの形が無い時に、
+  // 0.2〜0.8秒の復旧の手ばかりが続いていた）。時間切れで来た復旧はそのまま撞く。
+  const godRecoveryRead=recovered&&shooterGradeKey(actor)==='god'&&aiThinkStarted>0&&performance.now()-aiThinkStarted<4500;
+  if((!recovered||godRecoveryRead)&&plan&&!plan.proReadDone&&proReadApplies(plan,actor)){
     proShotSelect(plan,actor,token).then(p=>executeAIPlan({...(p||plan),proReadDone:true},token,false,actor),
       ()=>executeAIPlan({...plan,proReadDone:true},token,false,actor));return;}
   if(!plan){aiAuditTrace('exec-null');plan=cachedAIRecoveryPlan();}
@@ -75149,7 +75161,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 <script data-v6-source="scripts/16-nine-world-class-test.js">
 (function(){
   const api=window.BILLIARD_LAB_TEST_API,core=window.__api;if(!api||!core)return;
-  api.version='8.78.0';
+  api.version='8.79.0';
   api.nineWorldClassDecisionGate=async function(){
     const saved={balls:core.S.balls,rules:core.S.rules,turn:core.MATCH.turn,mode:core.MATCH.mode,opp:core.MATCH.opponent,tempo:core.MATCH.matchTempo};
     const cases=[
