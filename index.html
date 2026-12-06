@@ -2249,7 +2249,7 @@ html body #mobileMenuDrawer .drawerHead>div{min-height:0!important}
 <section class="noJsCard">
 <b>このプレビューではゲームを実行できません</b>
 <p>iPhoneの添付ファイル表示・クイックルックではJavaScriptが停止するため、盤面もボタンも動きません。SafariまたはGitHub Pagesの公開URLで開いてください。</p>
-<small>REAL POOL SIMULATOR · BILLIARDS LABO · Version 8.82.0</small>
+<small>REAL POOL SIMULATOR · BILLIARDS LABO · Version 8.83.0</small>
 </section>
 </div>
 </noscript>
@@ -2269,7 +2269,7 @@ html body #mobileMenuDrawer .drawerHead>div{min-height:0!important}
 <div class="runtimeGateLogo">REAL POOL SIMULATOR</div>
 <h1>BILLIARDS LABO</h1>
 <p class="splashProducer">produced by littlepond</p>
-<p class="splashVersion">Version 8.82.0</p>
+<p class="splashVersion">Version 8.83.0</p>
 </section>
 </div>
 <script data-v6-source="scripts/00-boot-diagnostics.js">
@@ -2316,7 +2316,7 @@ html body #mobileMenuDrawer .drawerHead>div{min-height:0!important}
 <div class="brandTitles">
 <h1>REAL POOL SIMULATOR</h1>
 <h2>BILLIARDS LABO</h2>
-<div class="brandMeta"><span>produced by littlepond</span><b>Ver. 8.82.0</b></div>
+<div class="brandMeta"><span>produced by littlepond</span><b>Ver. 8.83.0</b></div>
 </div>
 <div class="brandActions">
 <button aria-label="使い方" id="btnBrandHelp" type="button"><i>?</i><span>使い方</span></button>
@@ -2342,6 +2342,9 @@ html body #mobileMenuDrawer .drawerHead>div{min-height:0!important}
 <button id="btnRules">ルール</button>
 <button id="btnProShots" hidden disabled aria-hidden="true" tabindex="-1">世界の名ショット</button>
 <button id="btnPlace">配置</button>
+<button id="btnPhoto" type="button">写真を敷く</button>
+<button id="btnSaveImage" type="button">画像を保存</button>
+<input accept="image/*" hidden id="photoInput" type="file"/>
 <button id="btnSlow">スロー</button>
 <button id="btnUndo" type="button">一手戻す</button>
 <button disabled="" id="btnRedo" type="button">やり直す</button>
@@ -2349,7 +2352,7 @@ html body #mobileMenuDrawer .drawerHead>div{min-height:0!important}
 </div>
 </div>
 <div id="proHud">
-<span id="proBadge">REAL POOL SIMULATOR <small>v8.82.0 · BILLIARDS LABO</small></span>
+<span id="proBadge">REAL POOL SIMULATOR <small>v8.83.0 · BILLIARDS LABO</small></span>
 <span aria-label="REAL ENGINE 6 稼働中" id="engineStatus" role="status"><i></i><b>REAL ENGINE 6</b><small>IMPACT · SPIN · POCKET · STRATEGY</small></span>
 <span class="hudLabel">GAME</span>
 <select aria-label="ゲーム種目" class="hudSelect" id="gameSelect">
@@ -2604,6 +2607,12 @@ html body #mobileMenuDrawer .drawerHead>div{min-height:0!important}
 <button data-mobile-target="btnHowTo" type="button">使い方</button>
 </div>
 </div>
+<div class="mobileMenuGroup"><h3>写真</h3>
+<div class="mobileMenuGrid">
+<button data-mobile-target="btnPhoto" type="button">写真を敷く</button>
+<button data-mobile-target="btnSaveImage" type="button">画像を保存</button>
+</div>
+</div>
 <div class="mobileMenuGroup"><h3>設定</h3>
 <div class="mobileMenuGrid">
 <button data-mobile-target="btnMatchSetup" type="button">試合の設定</button>
@@ -2613,7 +2622,7 @@ html body #mobileMenuDrawer .drawerHead>div{min-height:0!important}
 <p class="mobileMenuNote">試合の設定＝相手・腕前・ルールの細かい決まり／台と道具＝ラシャ・ポケット・球・キュー・あなたの腕前</p>
 </div>
 <div class="mobileHelp">普段は、①的球をタップ ②入れたいポケットをタップ ③スピードを決めてショット。空クッションやセーフティは盤面をなぞって自由に狙えます。手球はフリーボール時だけ直接動かせます。</div>
-<div class="appCredit"><b>REAL POOL SIMULATOR · Version 8.82.0</b><span>BILLIARDS LABO · produced by littlepond</span></div>
+<div class="appCredit"><b>REAL POOL SIMULATOR · Version 8.83.0</b><span>BILLIARDS LABO · produced by littlepond</span></div>
 </section>
 </div>
 <div aria-hidden="true" class="drawer" id="proShotDrawer">
@@ -2722,7 +2731,7 @@ html body #mobileMenuDrawer .drawerHead>div{min-height:0!important}
 <div class="settingRow"><label>乱数シード</label><input id="seedInput" type="number" value="20260711"/></div>
 <div class="settingRow"><label>予測線</label><select id="guideMode"><option value="full">全軌道</option><option value="contact">接触まで</option><option value="none">非表示</option></select></div>
 </div>
-<div class="appCredit"><b>REAL POOL SIMULATOR · Version 8.82.0</b><span>BILLIARDS LABO · produced by littlepond</span></div>
+<div class="appCredit"><b>REAL POOL SIMULATOR · Version 8.83.0</b><span>BILLIARDS LABO · produced by littlepond</span></div>
 <div class="drawerActions"><button id="btnEnvStandard" type="button">競技標準・予測一致へ戻す</button><button class="primary" data-close="labDrawer" type="button">適用して閉じる</button></div>
 </section>
 </div>
@@ -16016,7 +16025,7 @@ if(typeof module!=='undefined')module.exports=RULES_DOMAIN;
 // DOM、描画、乱数、試合進行から独立したV6の意思決定契約。
 // AI、コーチ、実行直前監査、Node回帰試験は同じ判定を共有する。
 const STRATEGY_DOMAIN=(()=>{
-  const VERSION='8.82.0',MINIMUM_PLANNING_WINDOW=3;
+  const VERSION='8.83.0',MINIMUM_PLANNING_WINDOW=3;
   // 「理想値」は候補順位、「上限値」は物理的に不自然な線だけを落とす。
   // v6.0 は理想値をそのまま絶対上限にしていたため、合法で展開の良い線まで
   // 全滅し、弱い緊急ブレイクへ落ちることがあった。
@@ -28104,7 +28113,7 @@ globalThis.__BILLIARD_EXACT_ATTACK_WIDTH_CERTIFICATES__ = Object.freeze({
 'use strict';
 const D2R = Math.PI / 180, R2D = 180 / Math.PI;
 const $ = id => document.getElementById(id);
-const APP_VERSION='8.82.0';
+const APP_VERSION='8.83.0';
 const SUSPENDED_PLAY_MODES=Object.freeze(['lesson','puzzle']);
 const CLOTH_THEMES={
   blue:{label:'トーナメントブルー',cloth:'#1d6aa8',cushion:'#18598f'},
@@ -29759,6 +29768,14 @@ function applyGhostPhi(phi){
   ghostAimState.phi=phi;const gx=ob.p[0]+Math.cos(phi)*2*PH.R,gy=ob.p[1]+Math.sin(phi)*2*PH.R;
   S.aim=Math.atan2(gy-cue.p[1],gx-cue.p[0]);S.aimTarget=ob.id;uiOuts();drawGhostAim();schedulePred(20);
 }
+// 厚みの言い方を全画面でそろえる：重なりの分数（1/2・3/8…）と、重なりの幅（mm）。球の直径は物理の値から。
+const THICKNESS_FRACTIONS=[[1,'1'],[7/8,'7/8'],[3/4,'3/4'],[5/8,'5/8'],[1/2,'1/2'],[3/8,'3/8'],[1/4,'1/4'],[3/16,'3/16'],[1/8,'1/8'],[1/16,'1/16']];
+function thicknessText(fullness){
+  if(fullness==null||!Number.isFinite(fullness))return '—';const f=Math.max(0,Math.min(1,fullness)),mm=f*PH.R*2000;
+  if(f<.03)return '極薄（'+mm.toFixed(1)+'mm）';
+  let best=THICKNESS_FRACTIONS[0];for(const x of THICKNESS_FRACTIONS)if(Math.abs(x[0]-f)<Math.abs(best[0]-f))best=x;
+  return (Math.abs(best[0]-f)>.02?'約':'')+best[1]+'（'+mm.toFixed(1)+'mm）';
+}
 function drawGhostAim(){
   const g=ghostAimCtx,c=ghostAimCanvas.width/2,ring=ghostAimCanvas.width*.30,br=ring/2;g.clearRect(0,0,ghostAimCanvas.width,ghostAimCanvas.height);
   g.fillStyle='#0e2230';g.fillRect(0,0,ghostAimCanvas.width,ghostAimCanvas.height);
@@ -29772,7 +29789,7 @@ function drawGhostAim(){
   g.fillStyle='#10151a';g.font='900 '+Math.round(br*.72)+'px '+getComputedStyle(document.documentElement).getPropertyValue('--mono');g.textAlign='center';g.textBaseline='middle';g.fillText(ob.id,c,c);
   const travel=phi+Math.PI,base=Math.atan2(ob.p[1]-cue.p[1],ob.p[0]-cue.p[0]);let cut=Math.abs((travel-base)*R2D);while(cut>180)cut=Math.abs(cut-360);
   $('ghostAimTitle').textContent=ob.id+'番を拡大 — 白いイメージ球をドラッグ';
-  $('ghostAimOut').textContent='カット '+cut.toFixed(1)+'° / 狙い '+(S.aim*R2D).toFixed(2)+'° / 接触中心 '+(phi*R2D).toFixed(1)+'°';
+  $('ghostAimOut').textContent='厚み '+thicknessText(1-Math.sin(Math.min(90,cut)*D2R))+' / カット '+cut.toFixed(1)+'° / 狙い '+(S.aim*R2D).toFixed(2)+'°';
 }
 function setGhostAimPointer(e){
   const r=ghostAimCanvas.getBoundingClientRect(),dx=e.clientX-r.left-r.width/2,dy=e.clientY-r.top-r.height/2;if(Math.hypot(dx,dy)<8)return;
@@ -29936,7 +29953,7 @@ function showAIShotTelemetry(plan,actor=MATCH.turn){const card=$('aiShotPlan');i
   $('aiShotActor').textContent=(MATCH.names?.[actor]||('AI '+(actor+1)+'P'))+' · '+aiShotKindLabel(plan);
   setDisplayedObjectTarget(target,(target!=null?target+'番':'手球')+(pocket?' → '+pocket:''));
   $('aiShotTip').textContent=aiTipReadout(prm.tipX||0,prm.tipY||0);$('aiShotAim').textContent=aiSignedDegrees(prm.aim||0);
-  $('aiShotCut').textContent=full!=null?full+'%':cut!=null?'cut '+cut.toFixed(1)+'°':'—';
+  $('aiShotCut').textContent=full!=null?thicknessText(full/100):cut!=null?thicknessText(1-Math.sin(Math.min(90,Math.abs(cut))*D2R)):'—';
   $('aiShotSpeed').textContent=(prm.speed||0).toFixed(1)+' m/s';$('aiShotElev').textContent=((prm.elev||0)*R2D).toFixed(1)+'°';
   const proStatus=kairun?((plan.verifiedFutureSteps||0)>0?
       '続く'+plan.verifiedFutureSteps+' ステップの中心入力を実走確認 · 許容幅は未確認':'次ステップの成立は未確認'):
@@ -30005,6 +30022,57 @@ function exitPlace() {
   updateHUD();
 }
 $('btnPlace').addEventListener('click', () => S.mode === 'place' ? exitPlace() : enterPlace());
+// ---------- 画像を保存：いま見えている台をそのまま PNG にする ----------
+function saveTableImage(){
+  try{
+    if(WEBGL_OK&&renderer){renderer.render(scene,camera);}
+    const src=WEBGL_OK?glCanvas:document.getElementById('compat2d')||glCanvas;
+    src.toBlob(async blob=>{
+      if(!blob){hint('画像を作れませんでした');return;}
+      const d=new Date(),pad=n=>String(n).padStart(2,'0'),
+        name='BILLIARD_LAB_'+d.getFullYear()+pad(d.getMonth()+1)+pad(d.getDate())+'_'+pad(d.getHours())+pad(d.getMinutes())+pad(d.getSeconds())+'.png',
+        file=new File([blob],name,{type:'image/png'});
+      // スマホは共有シートから「画像を保存」、パソコンはそのままダウンロード
+      if(navigator.canShare&&navigator.canShare({files:[file]})){try{await navigator.share({files:[file],title:'BILLIARD LAB'});return;}catch(e){if(e&&e.name==='AbortError')return;}}
+      const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();
+      setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},1500);hint('画像を保存しました');
+    },'image/png');
+  }catch(e){console.error('save image',e);hint('画像を作れませんでした');}
+}
+$('btnSaveImage').addEventListener('click',saveTableImage);
+
+// ---------- 写真を敷く：本物の台の写真を布の上に半透明で重ね、その上で球を並べる ----------
+// 台の真上から撮り、クッションの内側で切り抜いた写真が一番ぴったり重なる（布の四隅に合わせて伸ばす）。
+const PHOTO_UNDERLAY={mesh:null,texture:null};
+function clearPhotoUnderlay(){
+  if(PHOTO_UNDERLAY.mesh){scene.remove(PHOTO_UNDERLAY.mesh);PHOTO_UNDERLAY.mesh.geometry.dispose();PHOTO_UNDERLAY.mesh.material.dispose();PHOTO_UNDERLAY.mesh=null;}
+  if(PHOTO_UNDERLAY.texture){PHOTO_UNDERLAY.texture.dispose();PHOTO_UNDERLAY.texture=null;}
+  $('btnPhoto').textContent='写真を敷く';$('btnPhoto').classList.remove('on');
+}
+function showPhotoUnderlay(img){
+  clearPhotoUnderlay();if(!WEBGL_OK){hint('この端末では写真を重ねられません');return;}
+  const tex=new THREE.Texture(img);tex.needsUpdate=true;tex.minFilter=THREE.LinearFilter;tex.generateMipmaps=false;
+  if('encoding' in tex)tex.encoding=THREE.sRGBEncoding;
+  // 縦長の写真は台に合わせて90°回す
+  const portrait=img.naturalHeight>img.naturalWidth;
+  if(portrait){tex.center.set(.5,.5);tex.rotation=Math.PI/2;}
+  const mat=new THREE.MeshBasicMaterial({map:tex,transparent:true,opacity:.55,depthWrite:false}),
+    mesh=new THREE.Mesh(new THREE.PlaneGeometry(PH.TABLE_W,PH.TABLE_H),mat);
+  mesh.rotation.x=-Math.PI/2;mesh.position.set(0,.0011,0);mesh.renderOrder=1;scene.add(mesh);
+  PHOTO_UNDERLAY.mesh=mesh;PHOTO_UNDERLAY.texture=tex;
+  $('btnPhoto').textContent='写真を外す';$('btnPhoto').classList.add('on');
+  if(S.mode!=='place')enterPlace();
+  hint('写真の球の上へ、同じ番号の球を指で動かして並べてください');
+}
+$('btnPhoto').addEventListener('click',()=>{
+  if(PHOTO_UNDERLAY.mesh){clearPhotoUnderlay();hint('写真を外しました');return;}
+  if(S.mode==='running')return;$('photoInput').value='';$('photoInput').click();
+});
+$('photoInput').addEventListener('change',e=>{
+  const f=e.target.files&&e.target.files[0];if(!f)return;const url=URL.createObjectURL(f),img=new Image();
+  img.onload=()=>{showPhotoUnderlay(img);URL.revokeObjectURL(url);};img.onerror=()=>{URL.revokeObjectURL(url);hint('写真を読み込めませんでした');};img.src=url;
+});
+
 $('btnSlow').addEventListener('click', () => {
   S.slow = !S.slow;
   $('btnSlow').classList.toggle('on', S.slow);
@@ -30248,6 +30316,7 @@ function computePred() {
   // verification still run at 1/600 s.
   S.pred = simulateShot(S.balls, prm(), { maxT: 7, dt:PH.DT });
   updatePredVisuals();
+  if(S.app==='practice'&&!aiControlsTurn())scheduleShotTolerance();
 }
 function updatePredVisuals() {
   if (S.app === 'lesson') return;
@@ -30298,6 +30367,37 @@ function updatePredVisuals() {
   }
 }
 function pocketName(t) { return t === 'corner' ? 'コーナー' : 'サイド'; }
+// 入る幅：今の構えのまま狙いだけを左右にずらして撞き、的球が同じポケットに入り続ける幅を実球で測る。
+// 的球の上での当て点のずれ（mm）で言う。構えが止まって0.35秒たってから測る（構えている間は重くしない）。
+const SHOT_TOLERANCE={timer:0,key:'',result:null,run:0};
+function shotToleranceKey(){const c=cueBall();return c?[c.p[0].toFixed(4),c.p[1].toFixed(4),S.aim.toFixed(5),(+S.speed||0).toFixed(3),S.tipX.toFixed(3),S.tipY.toFixed(3),S.elev.toFixed(3),S.balls.filter(b=>!b.pocketed).map(b=>b.id+':'+b.p[0].toFixed(4)+':'+b.p[1].toFixed(4)).join('|')].join(','):'';}
+function scheduleShotTolerance(){
+  clearTimeout(SHOT_TOLERANCE.timer);const key=shotToleranceKey();
+  if(key===SHOT_TOLERANCE.key&&SHOT_TOLERANCE.result)return;
+  SHOT_TOLERANCE.result=null;SHOT_TOLERANCE.key='';
+  SHOT_TOLERANCE.timer=setTimeout(()=>{const run=SHOT_TOLERANCE.run=(SHOT_TOLERANCE.run||0)+1;measureShotTolerance(key,run).catch(e=>console.error('tolerance',e));},350);
+}
+async function measureShotTolerance(key,run){
+  if(key!==shotToleranceKey()||S.mode!=='idle'||!S.pred?.firstHit||(typeof MATCH!=='undefined'&&MATCH.aiBusy))return;
+  const fh=S.pred.firstHit,id=fh.obId,center=S.pred.final.find(b=>b.id===id),cueF=S.pred.final.find(b=>b.id===0);
+  if(!center?.pocketed||cueF?.pocketed){SHOT_TOLERANCE.key=key;SHOT_TOLERANCE.result={pots:false};buildAdvisor();return;}
+  // 1回ずつ間を空けて計算し、指で狙いを動かしている間の引っかかりを出さない。途中で狙いが変われば打ち切る。
+  const base=prm(),pk=center.pocketKey,stale=()=>run!==SHOT_TOLERANCE.run||key!==shotToleranceKey()||S.mode!=='idle'||MATCH.aiBusy||aiControlsTurn(),
+    pots=async d=>{await new Promise(r=>setTimeout(r,0));if(stale())throw 0;const sim=simulateShot(S.balls,{...base,aim:base.aim+d},{maxT:7,dt:PH.DT,pathMode:'none'}),
+      b=sim.final.find(x=>x.id===id),c=sim.final.find(x=>x.id===0);return !!b?.pocketed&&b.pocketKey===pk&&!c?.pocketed&&sim.firstHit?.obId===id;};
+  const edge=async sign=>{let lo=0,hi=.0005;while(hi<.06&&await pots(sign*hi)){lo=hi;hi*=2;}if(hi>=.06)return lo;for(let i=0;i<6;i++){const m=(lo+hi)/2;if(await pots(sign*m))lo=m;else hi=m;}return lo;};
+  let left,right;try{left=await edge(1);right=await edge(-1);}catch(e){if(e===0)return;throw e;}
+  const cue=cueBall(),ob=S.balls.find(b=>b.id===id),
+    dist=cue&&ob?Math.max(.05,Math.hypot(ob.p[0]-cue.p[0],ob.p[1]-cue.p[1])-2*PH.R):.5,
+    // 狙いの角度のずれを、的球の位置での当て点のずれ（mm）に直す
+    mm=(left+right)/2*dist*1000;
+  SHOT_TOLERANCE.key=key;SHOT_TOLERANCE.result={pots:true,mm,deg:(left+right)/2*R2D};buildAdvisor();
+}
+function shotToleranceText(){
+  const r=SHOT_TOLERANCE.key===shotToleranceKey()?SHOT_TOLERANCE.result:null;
+  if(!r)return '入る幅 計測中';if(!r.pots)return '入る幅 —';
+  return '入る幅 ±'+(r.mm<1?r.mm.toFixed(2):r.mm.toFixed(1))+'mm';
+}
 function buildAdvisor() {
   if (S.app === 'lesson') return;
   const dataEl = $('advData'), msgEl = $('advMsg');
@@ -30363,7 +30463,7 @@ function buildAdvisor() {
   const ss = fh.sideSpin;
   const ssTxt = Math.abs(ss) < 8 ? 'ほぼ無し' : (ss > 0 ? '右' : '左') + (Math.abs(ss) > 45 ? '強' : '弱');
   dataEl.innerHTML = rulePfx +
-    '厚み ' + Math.round(fh.fullness * 100) + '%' +
+    '厚み ' + thicknessText(fh.fullness) + ' <em>|</em> ' + shotToleranceText() +
     ' <em>|</em> カット ' + fh.cutDeg.toFixed(1) + '°' +
     ' <em>|</em> 分離角 ' + (pr.sepDeg === null ? '—' : Math.round(pr.sepDeg) + '°') +
     ' <em>|</em> 見越し ' + sqTxt +
@@ -52512,7 +52612,7 @@ function enterLesson() {
   };
   $('deck').style.display = 'none';
   $('ldeck').classList.add('show');
-  $('btnPlace').style.display = 'none';
+  $('btnPlace').style.display = 'none';$('btnPhoto').style.display = 'none';clearPhotoUnderlay();
   $('btnSlow').style.display = 'none';
   $('btnReset').style.display = 'none';
   document.querySelectorAll('#modeSeg button').forEach(b => b.classList.toggle('on', b.dataset.m === 'lesson'));
@@ -52530,7 +52630,7 @@ function exitLesson() {
   $('ccard').classList.remove('show');
   $('deck').style.display = '';
   $('ldeck').classList.remove('show');
-  $('btnPlace').style.display = '';
+  $('btnPlace').style.display = '';$('btnPhoto').style.display = '';
   $('btnSlow').style.display = '';
   $('btnReset').style.display = '';
   document.querySelectorAll('#modeSeg button').forEach(b => b.classList.toggle('on', b.dataset.m === 'practice'));
@@ -52907,7 +53007,7 @@ function enterPuzzle(){
   // これをしないと、古い探索完了通知がTRICK配置へ割り込み、発射を止める場合がある。
   clearAIWatchdog();MATCH.aiToken++;cancelCoach(true);MATCH.aiBusy=false;MATCH.aiPlan=null;
   S.app='puzzle';MATCH.mode='puzzle';MATCH.rackOver=false;PUZZLE.active=true;$('proHud').style.display='none';$('eventLog').style.display='none';
-  $('advisor').classList.add('puzzleMode');$('puzzlePanel').classList.add('show');$('btnPlace').style.display='none';$('btnReset').style.display='none';$('btnCoach').style.display='none';
+  $('advisor').classList.add('puzzleMode');$('puzzlePanel').classList.add('show');$('btnPlace').style.display='none';$('btnPhoto').style.display='none';clearPhotoUnderlay();$('btnReset').style.display='none';$('btnCoach').style.display='none';
   $('pv').disabled=true;$('btnShot').textContent='パズルショット';document.querySelectorAll('#modeSeg button').forEach(b=>b.classList.toggle('on',b.dataset.m==='puzzle'));
   let last=0;try{last=+localStorage.getItem('billiard-side-pocket-puzzle-last-v12')||0;}catch(_){ }loadPuzzle(last,true,false);
 }
@@ -52916,7 +53016,7 @@ function exitPuzzle(){
   puzzleNgRings.forEach(x=>x.ring.visible=false);puzzleObstacleRings.forEach(x=>x.visible=false);
   puzzleGateRings.forEach(x=>x.visible=false);puzzleAirHoops.forEach(x=>x.visible=false);puzzleFinishRing.visible=false;clearPuzzleProps();$('stage').classList.remove('showtime');trailLine.material.color.set(0xa06c33);hideShowOverlays();
   $('advisor').classList.remove('puzzleMode');$('puzzlePanel').classList.remove('show');$('proHud').style.display='';$('eventLog').style.display='';
-  $('btnPlace').style.display='';$('btnReset').style.display='';$('btnCoach').style.display='';$('btnShot').textContent='ショット';
+  $('btnPlace').style.display='';$('btnPhoto').style.display='';$('btnReset').style.display='';$('btnCoach').style.display='';$('btnShot').textContent='ショット';
   const x=PUZZLE.save;if(x){MATCH.mode=x.matchMode||'free';MATCH.rackOver=!!x.rackOver;currentGame=x.currentGame;practiceDefs=x.defs;practiceLayout=x.layout;setBallSet(practiceDefs);S.balls=x.balls;S.rules=x.rules;
     S.aim=x.aim;S.speed=x.speed;S.elev=x.elev;S.tipX=x.tipX;S.tipY=x.tipY;S.pivot=x.pivot;S.slow=!!x.slow;Object.assign(ENV,x.environment||{});MATCH.humanError=x.humanError||0;syncCompatCanvasDisplay();
     $('gameSelect').value=currentGame;$('spd').value=S.speed;$('elv').value=Math.round(S.elev);$('pv').value=Math.round(S.pivot*100);$('btnSlow').classList.toggle('on',S.slow);}
@@ -53088,7 +53188,7 @@ function tryFromLesson() {
   $('eventLog').innerHTML = '';
   $('deck').style.display = '';
   $('ldeck').classList.remove('show');
-  $('btnPlace').style.display = '';
+  $('btnPlace').style.display = '';$('btnPhoto').style.display = '';
   $('btnSlow').style.display = '';
   $('btnReset').style.display = '';
   document.querySelectorAll('#modeSeg button').forEach(b => b.classList.toggle('on', b.dataset.m === 'practice'));
@@ -64482,7 +64582,7 @@ function renderCoach(sel) {
     }
   } else if (kind === 'breakout-attack') {
     $('ccTitle').textContent=(r.tid||ctx.targetId)+'番からクラスターを開く攻撃';
-    $('ccData').textContent='合法接触幅 '+coachProb(r)+'%  |  厚み '+r.full+'%  |  撞点 '+tipStr(r.prm)+'  |  '+r.prm.speed.toFixed(1)+' m/s';
+    $('ccData').textContent='合法接触幅 '+coachProb(r)+'%  |  厚み '+thicknessText(r.full/100)+'  |  撞点 '+tipStr(r.prm)+'  |  '+r.prm.speed.toFixed(1)+' m/s';
     lines.push('<div class="whyLine"><b>◆ フリーボール攻撃:</b> 直接ポケットの再現幅が残らない例外配置でもセーフティへ戻さず、合法な先球へ入れて問題球を動かすラインです。</div>');
     lines.push('<div class="whyLine"><b>◆ 目的:</b> '+(r.breakoutBall?r.breakoutBall+'番周辺':'途中のクラスター')+'へ運動量を伝え、次の手番以降にポケット線が増える配置を作ります。空クッションへの逃避ではありません。</div>');
     lines.push('<div class="whyLine"><b>◆ 取り切り構想:</b> 崩した後の予定順は <b>'+(routeLabel(r)||'再計算中')+'</b>。現在球だけでなく、崩れた後の手球位置から再帰評価しています。</div>');
@@ -64503,7 +64603,7 @@ function renderCoach(sel) {
     if(r.cueRest){restMark.position.set(r.cueRest[0],.0016,-r.cueRest[1]);restMark.visible=true;}
   } else if (kind === 'pot') {
     $('ccTitle').textContent = (r.tid || ctx.targetId) + '番 → ' + r.pkN;
-    $('ccData').textContent = '成功幅 ' + coachProb(r) + '%  |  厚み ' + r.full + '%  |  カット ' + r.cut.toFixed(0)
+    $('ccData').textContent = '成功幅 ' + coachProb(r) + '%  |  厚み ' + thicknessText(r.full/100) + '  |  カット ' + r.cut.toFixed(0)
       + '°  |  撞点 ' + tipStr(r.prm) + '  |  ' + r.prm.speed.toFixed(1) + ' m/s';
     lines.push('<div class="whyLine"><b>◆ シュート:</b> 狙い±0.11°・力±4%で <b>' + coachProb(r)
       + '%</b> 成立。入るだけでなく、次球の選択肢を残したラインです。</div>');
@@ -65193,6 +65293,7 @@ function syncMobileMenu() {
     const target = $(b.dataset.mobileTarget);
     b.classList.toggle('on', !!target && target.classList.contains('on'));
     b.disabled = S.app === 'lesson' && ['btnPlace','btnSlow','btnReset'].includes(b.dataset.mobileTarget);
+    if(b.dataset.mobileTarget==='btnPhoto'){b.textContent=target.textContent;if(target.style.display==='none')b.disabled=true;}
   });
 }
 $('btnMobileMenu').addEventListener('click', () => {
@@ -65691,7 +65792,7 @@ requestAnimationFrame(() => {
 });
 
 // テスト用フック
-window.__api = { S, PH, ENV, MATCH, POCKETS, CO, proReadPatternAccess, proReadPotCandidates, proReadDeepRead, proReadOutcome, proReadSimulate, legalTargets, proReadBestMake, proReadFollowUpQuality, proReadRotationFoulReplyQ, proReadBankCandidates, proReadImagination, coachBank, coachKick, coachSpecial, coachThink, coachSafety,
+window.__api = { S, PH, computePred, shotToleranceText, SHOT_TOLERANCE, thicknessText, ENV, MATCH, POCKETS, CO, proReadPatternAccess, proReadPotCandidates, proReadDeepRead, proReadOutcome, proReadSimulate, legalTargets, proReadBestMake, proReadFollowUpQuality, proReadRotationFoulReplyQ, proReadBankCandidates, proReadImagination, coachBank, coachKick, coachSpecial, coachThink, coachSafety,
   tournamentBreakProfileAim,breakContinuationFutureIds,tournamentBreakOpeningQuality,tournamentBreakRouteIds,tournamentBreakPostSpotState,breakEightGroupRoutes,kairunOpeningGather,simulateShotWithSparseComponentCertificate,
   aiPhysicsStateKey,ANTI_CONCESSION_POLICY_VERSION,tournamentLegalTargetSignature,
   tournamentIntentionalFoulLastResortProof,tournamentIntentionalFoulProofMatches,
@@ -75171,7 +75272,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 <script data-v6-source="scripts/16-nine-world-class-test.js">
 (function(){
   const api=window.BILLIARD_LAB_TEST_API,core=window.__api;if(!api||!core)return;
-  api.version='8.82.0';
+  api.version='8.83.0';
   api.nineWorldClassDecisionGate=async function(){
     const saved={balls:core.S.balls,rules:core.S.rules,turn:core.MATCH.turn,mode:core.MATCH.mode,opp:core.MATCH.opponent,tempo:core.MATCH.matchTempo};
     const cases=[
