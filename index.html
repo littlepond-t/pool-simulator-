@@ -2249,7 +2249,7 @@ html body #mobileMenuDrawer .drawerHead>div{min-height:0!important}
 <section class="noJsCard">
 <b>このプレビューではゲームを実行できません</b>
 <p>iPhoneの添付ファイル表示・クイックルックではJavaScriptが停止するため、盤面もボタンも動きません。SafariまたはGitHub Pagesの公開URLで開いてください。</p>
-<small>REAL POOL SIMULATOR · BILLIARDS LABO · Version 8.80.0</small>
+<small>REAL POOL SIMULATOR · BILLIARDS LABO · Version 8.81.0</small>
 </section>
 </div>
 </noscript>
@@ -2269,7 +2269,7 @@ html body #mobileMenuDrawer .drawerHead>div{min-height:0!important}
 <div class="runtimeGateLogo">REAL POOL SIMULATOR</div>
 <h1>BILLIARDS LABO</h1>
 <p class="splashProducer">produced by littlepond</p>
-<p class="splashVersion">Version 8.80.0</p>
+<p class="splashVersion">Version 8.81.0</p>
 </section>
 </div>
 <script data-v6-source="scripts/00-boot-diagnostics.js">
@@ -2316,7 +2316,7 @@ html body #mobileMenuDrawer .drawerHead>div{min-height:0!important}
 <div class="brandTitles">
 <h1>REAL POOL SIMULATOR</h1>
 <h2>BILLIARDS LABO</h2>
-<div class="brandMeta"><span>produced by littlepond</span><b>Ver. 8.80.0</b></div>
+<div class="brandMeta"><span>produced by littlepond</span><b>Ver. 8.81.0</b></div>
 </div>
 <div class="brandActions">
 <button aria-label="使い方" id="btnBrandHelp" type="button"><i>?</i><span>使い方</span></button>
@@ -2349,7 +2349,7 @@ html body #mobileMenuDrawer .drawerHead>div{min-height:0!important}
 </div>
 </div>
 <div id="proHud">
-<span id="proBadge">REAL POOL SIMULATOR <small>v8.80.0 · BILLIARDS LABO</small></span>
+<span id="proBadge">REAL POOL SIMULATOR <small>v8.81.0 · BILLIARDS LABO</small></span>
 <span aria-label="REAL ENGINE 6 稼働中" id="engineStatus" role="status"><i></i><b>REAL ENGINE 6</b><small>IMPACT · SPIN · POCKET · STRATEGY</small></span>
 <span class="hudLabel">GAME</span>
 <select aria-label="ゲーム種目" class="hudSelect" id="gameSelect">
@@ -2613,7 +2613,7 @@ html body #mobileMenuDrawer .drawerHead>div{min-height:0!important}
 <p class="mobileMenuNote">試合の設定＝相手・腕前・ルールの細かい決まり／台と道具＝ラシャ・ポケット・球・キュー・あなたの腕前</p>
 </div>
 <div class="mobileHelp">普段は、①的球をタップ ②入れたいポケットをタップ ③スピードを決めてショット。空クッションやセーフティは盤面をなぞって自由に狙えます。手球はフリーボール時だけ直接動かせます。</div>
-<div class="appCredit"><b>REAL POOL SIMULATOR · Version 8.80.0</b><span>BILLIARDS LABO · produced by littlepond</span></div>
+<div class="appCredit"><b>REAL POOL SIMULATOR · Version 8.81.0</b><span>BILLIARDS LABO · produced by littlepond</span></div>
 </section>
 </div>
 <div aria-hidden="true" class="drawer" id="proShotDrawer">
@@ -2722,7 +2722,7 @@ html body #mobileMenuDrawer .drawerHead>div{min-height:0!important}
 <div class="settingRow"><label>乱数シード</label><input id="seedInput" type="number" value="20260711"/></div>
 <div class="settingRow"><label>予測線</label><select id="guideMode"><option value="full">全軌道</option><option value="contact">接触まで</option><option value="none">非表示</option></select></div>
 </div>
-<div class="appCredit"><b>REAL POOL SIMULATOR · Version 8.80.0</b><span>BILLIARDS LABO · produced by littlepond</span></div>
+<div class="appCredit"><b>REAL POOL SIMULATOR · Version 8.81.0</b><span>BILLIARDS LABO · produced by littlepond</span></div>
 <div class="drawerActions"><button id="btnEnvStandard" type="button">競技標準・予測一致へ戻す</button><button class="primary" data-close="labDrawer" type="button">適用して閉じる</button></div>
 </section>
 </div>
@@ -16016,7 +16016,7 @@ if(typeof module!=='undefined')module.exports=RULES_DOMAIN;
 // DOM、描画、乱数、試合進行から独立したV6の意思決定契約。
 // AI、コーチ、実行直前監査、Node回帰試験は同じ判定を共有する。
 const STRATEGY_DOMAIN=(()=>{
-  const VERSION='8.80.0',MINIMUM_PLANNING_WINDOW=3;
+  const VERSION='8.81.0',MINIMUM_PLANNING_WINDOW=3;
   // 「理想値」は候補順位、「上限値」は物理的に不自然な線だけを落とす。
   // v6.0 は理想値をそのまま絶対上限にしていたため、合法で展開の良い線まで
   // 全滅し、弱い緊急ブレイクへ落ちることがあった。
@@ -28104,7 +28104,7 @@ globalThis.__BILLIARD_EXACT_ATTACK_WIDTH_CERTIFICATES__ = Object.freeze({
 'use strict';
 const D2R = Math.PI / 180, R2D = 180 / Math.PI;
 const $ = id => document.getElementById(id);
-const APP_VERSION='8.80.0';
+const APP_VERSION='8.81.0';
 const SUSPENDED_PLAY_MODES=Object.freeze(['lesson','puzzle']);
 const CLOTH_THEMES={
   blue:{label:'トーナメントブルー',cloth:'#1d6aa8',cushion:'#18598f'},
@@ -35972,7 +35972,10 @@ function fujiyamaCandidateValue(r){
   const safetyWeight=.12+phase.safetyBias*.16,winningBonus=r.winningShot?(phase.attackBias*.08+phase.tension*.06):0,
     clutchBonus=r.clutchShot?.055:0,creativeBonus=(bank?.018:0)+(spin?.022:0)+(tactical?.018:0),
     riskPenalty=!r.winningShot&&!tactical?(1-robust)*phase.safetyBias*.10:0;
-  return clamp01(base+robust*.22+home*.045+advance*.075+development*.085+brake*.02+next*.065+control*safetyWeight+block*.04
+  // 神：入れて手番が続く一打は、次の一打で自球を入れられる形（手球の位置から見た自分の直接の得点線）を強く見る。
+  // 神同士の記録で、ゴールの後の次の一打が再びゴールになったのは34回中9回だけだった（出しが考えられていない）。
+  const godNext=r.continuation&&shooterGradeKey(r.turn??MATCH.turn)==='god'&&(window.__fujiAB==null||window.__fujiAB===(r.turn??MATCH.turn))?next*.20:0;
+  return clamp01(base+robust*.22+home*.045+advance*.075+development*.085+brake*.02+next*.065+godNext+control*safetyWeight+block*.04
     +safety*.08+pressureGain*.13+purpose*.055+goalProximity*.07+potEase*(goals ? .09 : .015)+(r.snookered?.06:0)+winningBonus+clutchBonus+creativeBonus
     +clearance*.15+threatBefore*.08+threatDrop*.12+threatTotalDrop*.12+ownFrontGain*.08+(forkCreated?.045:0)+cueContainment*.085
     +missControl*(goals?.055:.025)+strategicSwing*.10+(r.emergencyResolved?.09:0)+(r.forceful?.018:0)+initiativeGain*(tactical||clearanceKind ? .12 : .05)
@@ -75165,7 +75168,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 <script data-v6-source="scripts/16-nine-world-class-test.js">
 (function(){
   const api=window.BILLIARD_LAB_TEST_API,core=window.__api;if(!api||!core)return;
-  api.version='8.80.0';
+  api.version='8.81.0';
   api.nineWorldClassDecisionGate=async function(){
     const saved={balls:core.S.balls,rules:core.S.rules,turn:core.MATCH.turn,mode:core.MATCH.mode,opp:core.MATCH.opponent,tempo:core.MATCH.matchTempo};
     const cases=[
