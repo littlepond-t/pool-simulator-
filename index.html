@@ -575,7 +575,7 @@ html[data-render-continuity="2d"] #renderContinuityBadge{display:block}
 }
 
 /* ---- SMARTPHONE: thumb-first controls, safe areas, no horizontal dependency ---- */
-@media (max-width:720px), (max-height:520px) and (max-width:950px){
+@media (max-width:720px), (max-height:520px) and (max-width:950px), (orientation:landscape) and (min-aspect-ratio:23/20){
   #app{grid-template-rows:minmax(0,1fr) auto auto auto}
   #stage{display:grid;grid-template-rows:auto auto minmax(0,1fr)}
   #playfield{position:relative;inset:auto;grid-column:1;grid-row:3;min-width:0;min-height:0}
@@ -739,7 +739,7 @@ html[data-render-continuity="2d"] #renderContinuityBadge{display:block}
 }
 
 /* Short landscape phones keep the table large while all controls remain thumb reachable. */
-@media (max-height:520px) and (max-width:950px){
+@media (max-height:520px) and (max-width:950px), (orientation:landscape) and (min-aspect-ratio:23/20){
   #advisor{display:none}
   #advisor.puzzleMode{display:block;max-height:48px;padding:4px 7px;overflow:hidden}
   #advisor.puzzleMode .puzzleHead{display:none}
@@ -948,7 +948,7 @@ button:disabled{cursor:not-allowed}
 }
 
 /* Phone landscape: the table and console no longer fight for vertical space. */
-@media (orientation:landscape) and (max-height:520px) and (max-width:950px){
+@media (orientation:landscape) and (max-height:520px) and (max-width:950px), (orientation:landscape) and (min-aspect-ratio:23/20){
   #app{height:100dvh;grid-template-columns:minmax(0,1fr) clamp(286px,38vw,360px);grid-template-rows:minmax(0,1fr)}
   #stage{grid-column:1;grid-row:1;grid-template-rows:auto auto minmax(0,1fr);border-right:1px solid var(--line)}
   #advisor{display:none!important}
@@ -1129,7 +1129,7 @@ body.v6-mode-spectator #btnSpectatorPause.show{display:inline-flex!important;ali
 body.v6-ai-thinking #shotReadout{display:none!important}
 body:not(.v6-ai-thinking) #aiThinkingPanel{display:none!important}
 
-@media (max-width:1024px) and (orientation:portrait) and (min-height:521px){
+@media (orientation:portrait) and (min-height:521px){
  html,body{height:100%;overflow:hidden!important;background:#06170f}
  body{position:fixed!important;inset:0!important}
  #app{height:100dvh!important;min-height:0!important;display:grid!important;grid-template-columns:minmax(0,1fr)!important;
@@ -1232,7 +1232,7 @@ body:not(.v6-ai-thinking) #aiThinkingPanel{display:none!important}
  #stage{grid-template-rows:38px 44px minmax(210px,1fr)!important}body.v6-mode-lesson #stage,body.v6-mode-puzzle #stage{grid-template-rows:38px minmax(220px,1fr)!important}
  #right{height:50px!important}#btnCoach,#btnShot,#btnStop{height:46px!important;min-height:46px!important}
 }
-@media (orientation:landscape) and (max-height:520px){
+@media (orientation:landscape) and (max-height:520px), (orientation:landscape) and (min-aspect-ratio:23/20){
  html,body{overflow:hidden!important}
  #brandHeader{height:48px!important;min-height:48px!important;max-height:48px!important}
  #app{height:100dvh!important;grid-template-rows:48px minmax(0,1fr)!important;grid-template-columns:minmax(0,64%) minmax(280px,36%)!important;grid-template-areas:"brand brand" "stage side"!important}
@@ -1243,7 +1243,7 @@ body:not(.v6-ai-thinking) #aiThinkingPanel{display:none!important}
 body.v6-ai-thinking #aiThinkBar{position:relative!important;overflow:hidden!important}body.v6-ai-thinking #aiThinkBar::after{content:"";position:absolute;inset:0;width:38%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.55),transparent);animation:v6Pulse .7s linear infinite}@keyframes v6Pulse{from{transform:translateX(-120%)}to{transform:translateX(360%)}}
 
 /* V6 migrated style layer 04 */
-@media (max-width:1024px) and (orientation:portrait) and (min-height:521px){
+@media (orientation:portrait) and (min-height:521px){
   /* scoreboard: setup button belongs to the fourth scoreboard column, never the pro-HUD top row */
   body.v6-mode-spectator #nineFootQuick,body.v6-mode-match #nineFootQuick{display:none!important}
   body.v6-mode-spectator #proHud{grid-template-columns:minmax(0,1fr) 64px!important;grid-template-rows:36px 36px!important}
@@ -1263,7 +1263,7 @@ body.v6-ai-thinking #aiThinkBar{position:relative!important;overflow:hidden!impo
 }
 
 /* V6 migrated style layer 05 */
-@media (orientation:landscape) and (max-height:520px){
+@media (orientation:landscape) and (max-height:520px), (orientation:landscape) and (min-aspect-ratio:23/20){
   #app{height:100dvh!important;min-height:0!important;display:grid!important;grid-template-columns:minmax(0,64%) minmax(280px,36%)!important;grid-template-rows:48px minmax(0,1fr)!important;grid-template-areas:"brand brand" "stage side"!important;overflow:hidden!important}
   #brandHeader{grid-area:brand!important;height:48px!important;min-height:48px!important;max-height:48px!important;padding:3px 10px!important}
   #stage{grid-area:stage!important;width:100%!important;height:100%!important;min-height:0!important;max-height:100%!important;display:grid!important;grid-template-columns:minmax(0,1fr)!important;grid-template-rows:38px 44px minmax(0,1fr)!important;overflow:hidden!important}
@@ -1284,7 +1284,7 @@ body.v6-ai-thinking #aiThinkBar{position:relative!important;overflow:hidden!impo
 }
 
 /* V6 migrated style layer 06 */
-@media (orientation:landscape) and (max-height:520px){
+@media (orientation:landscape) and (max-height:520px), (orientation:landscape) and (min-aspect-ratio:23/20){
   #mobileControlTabs{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr)) 38px!important;height:40px!important;gap:3px!important;padding:3px!important}
   #mid{height:82px!important;min-height:0!important;overflow:hidden!important}
   #right{display:grid!important;grid-template-columns:88px minmax(0,1fr)!important;grid-template-rows:54px!important;gap:5px!important;height:54px!important;width:100%!important}
@@ -1305,10 +1305,10 @@ body.v6-mode-puzzle .puzzleShowline,body.v6-mode-puzzle .puzzleMission,body.v6-m
 body.v6-mode-puzzle #puzzleTitle{display:none!important}
 body.v6-mode-puzzle #advisor.puzzleMode{max-height:92px!important;overflow:hidden!important}
 #aimOut{font-size:12px!important;overflow:hidden!important;text-overflow:ellipsis!important;white-space:nowrap!important}
-@media (min-width:721px) and (max-width:1024px) and (orientation:portrait){
+@media (min-width:721px) and (orientation:portrait){
   :root{--v6-head:60px;--v6-mode:48px;--v6-hud:56px;--v6-info:40px;--v6-tabs:48px;--v6-actions:60px;--v6-controls:96px}
   .brandTitles h1{font-size:19px!important}.brandMeta{font-size:10px!important}.brandActions button{width:44px!important;height:44px!important}
-  #modeSeg button{font-size:13px!important}#btnMobileMenu{width:52px!important;min-width:52px!important;font-size:11px!important}
+  #modeSeg button{font-size:13px!important}#btnMobileMenu{flex:0 0 auto!important;width:auto!important;min-width:64px!important;padding:0 12px!important;font-size:13px!important;white-space:nowrap!important}
   #gameSelect{font-size:12px!important}.playerPlate span{font-size:10px!important}.playerPlate strong{font-size:16px!important}
   #mobileControlTabs button{font-size:13px!important}#btnCoach{font-size:11px!important}#btnShot{font-size:17px!important}
   body.v6-mode-lesson #ldeck.show{max-height:190px!important}
@@ -1324,14 +1324,14 @@ body.v6-mode-puzzle #advisor.puzzleMode{max-height:92px!important;overflow:hidde
 
 /* V6 migrated style layer 08 */
 body.v6-mode-spectator #nineFootQuick,body.v6-mode-match #nineFootQuick{display:none!important}
-@media (min-width:721px) and (max-width:1024px) and (orientation:portrait){
+@media (min-width:721px) and (orientation:portrait){
   body.v6-mode-spectator #scoreBoard.show{grid-template-columns:minmax(150px,1fr) 54px minmax(150px,1fr) 44px!important}
   #lessonChips button{min-height:36px!important;height:auto!important;padding:6px 10px!important;line-height:1.2!important;white-space:nowrap!important;overflow:visible!important}
   body.v6-mode-lesson #ldeck.show{max-height:212px!important}
 }
 
 /* V6 migrated style layer 09 */
-@media (max-width:1024px) and (orientation:portrait) and (min-height:521px){
+@media (orientation:portrait) and (min-height:521px){
   /* Bottom action row must remain wholly inside the viewport in collapsed mode. */
   #deck{--v6-actions:50px!important}
   #deck.v6-collapsed{grid-template-rows:var(--v6-tabs) 0 50px!important;max-height:calc(var(--v6-tabs) + 50px + 9px + env(safe-area-inset-bottom,0px))!important}
@@ -1381,7 +1381,7 @@ body.v6-mode-spectator #nineFootQuick,body.v6-mode-match #nineFootQuick{display:
 }
 
 /* V6 migrated style layer 10 */
-@media (max-width:1024px) and (orientation:portrait) and (min-height:521px){
+@media (orientation:portrait) and (min-height:521px){
   #deck{--v6-actions:46px!important}
   #deck.v6-collapsed{grid-template-rows:var(--v6-tabs) 0 46px!important;max-height:calc(var(--v6-tabs) + 46px + 8px + env(safe-area-inset-bottom,0px))!important}
   #right{grid-template-rows:46px!important;height:46px!important;min-height:46px!important;max-height:46px!important}
@@ -1391,7 +1391,7 @@ body.v6-mode-spectator #nineFootQuick,body.v6-mode-match #nineFootQuick{display:
 }
 
 /* V6 migrated style layer 11 */
-@media (max-width:1024px) and (orientation:portrait) and (min-height:521px){
+@media (orientation:portrait) and (min-height:521px){
   #deck.v6-collapsed{height:95px!important;min-height:95px!important;max-height:95px!important}
 }
 
@@ -1416,7 +1416,7 @@ body.v6-mode-spectator #nineFootQuick,body.v6-mode-match #nineFootQuick{display:
  #shotPaneCue input[type=range]{height:20px!important}
  .cuePresetRow button{height:25px!important;min-height:25px!important;font-size:6.7px!important;padding:2px!important}
 }
-@media (max-height:520px) and (max-width:950px){
+@media (max-height:520px) and (max-width:950px), (orientation:landscape) and (min-aspect-ratio:23/20){
  #mobileControlTabs{grid-template-rows:repeat(4,1fr)!important}
  #cueSetupGrid{grid-template-columns:1fr 1fr!important}
 }
@@ -1440,12 +1440,12 @@ body.v6-ai-thinking .modalLayer.show,body.v6-ai-thinking .modalLayer.show *,body
  #cueSetupGrid{grid-template-columns:1fr 1fr!important;gap:4px!important}.cuePresetRow button{font-size:6.4px!important}
 }
 
-@media (max-width:1024px) and (orientation:portrait) and (min-height:521px){
+@media (orientation:portrait) and (min-height:521px){
  #deck.v6-collapsed{height:108px!important;min-height:108px!important;max-height:108px!important}
 }
 
 /* V6 migrated style layer 14 */
-@media (orientation:landscape) and (max-height:520px){
+@media (orientation:landscape) and (max-height:520px), (orientation:landscape) and (min-aspect-ratio:23/20){
   /* Four real panes plus the collapse toggle: never wrap a fifth child below the 40px tab row. */
   #mobileControlTabs{grid-template-columns:repeat(4,minmax(0,1fr)) 38px!important;grid-template-rows:40px!important;overflow:hidden!important}
   #mobileControlTabs button{min-width:0!important;height:34px!important;min-height:34px!important;padding:2px!important;font-size:9px!important}
@@ -1544,7 +1544,7 @@ body.shot-running #shotReviewDock{opacity:.48;pointer-events:none}
   #shotLearningPanel{bottom:var(--learn-bottom,95px);padding:8px 11px 10px;max-height:min(53vh,270px,var(--learn-room,270px))}
   #shotLearningPanel dl{grid-template-columns:54px minmax(0,1fr);gap:5px 7px}
 }
-@media(max-height:520px) and (orientation:landscape){
+@media (max-height:520px) and (orientation:landscape), (orientation:landscape) and (min-aspect-ratio:23/20){
   #shotLearningPanel{bottom:var(--learn-bottom,95px);max-height:min(62vh,250px,var(--learn-room,250px))}
 }
 /* 停止は実際のショット実行中だけ。旧横画面層でコーチと同じセルへ
@@ -1575,9 +1575,9 @@ body.shot-running #shotReviewDock{opacity:.48;pointer-events:none}
   .cuePresetRow button{min-height:38px!important;height:auto!important;white-space:normal!important;text-overflow:clip!important}
 }
 
-@media (max-width:1024px) and (orientation:portrait) and (min-height:521px){
+@media (orientation:portrait) and (min-height:521px){
   .brandActions button{width:44px!important;height:44px!important;min-height:44px!important}
-  #modeSeg button,#btnMobileMenu{min-height:38px!important;font-size:max(10px,2.55vw)!important}
+  #modeSeg button,#btnMobileMenu{min-height:38px!important;font-size:clamp(10px,2.55vw,14px)!important}
   #right #btnCoach,#right #btnShot,#right #btnStop{min-height:48px!important}
   /* TRICKも通常ショットと同じ操作面を使う。v5互換層の常時非表示を
      上書きし、ユーザーが折り畳んだ時だけ操作面を隠す。 */
@@ -1597,7 +1597,7 @@ body.shot-running #shotReviewDock{opacity:.48;pointer-events:none}
   body.v6-mode-lesson #lessonChips{height:38px!important;min-height:38px!important}body.v6-mode-lesson #lessonChips button{height:37px!important;min-height:37px!important;max-height:none!important;font-size:10px!important}
 }
 
-@media (orientation:landscape) and (max-height:520px){
+@media (orientation:landscape) and (max-height:520px), (orientation:landscape) and (min-aspect-ratio:23/20){
   #app{grid-template-columns:minmax(0,62%) minmax(310px,38%)!important}
   #mobileControlTabs{grid-template-columns:repeat(4,minmax(0,1fr)) 34px!important}
   #mobileControlTabs [data-pane-button]{padding-inline:1px!important}
@@ -1652,7 +1652,7 @@ body.v6-ai-shot-plan:not(.v6-ai-thinking) #aiShotPlan{
 .aiShotPlanFoot{display:grid!important;grid-template-columns:minmax(0,1fr) auto!important;gap:8px!important;align-items:center!important;min-width:0!important}
 .aiShotPlanFoot span{display:block!important;min-width:0!important;color:#c7d8ce!important;font:700 9px/1.2 var(--sans)!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important}
 .aiShotPlanFoot b{color:#8fe3ad!important;font:800 9px/1.2 var(--sans)!important;white-space:nowrap!important}
-@media (max-width:1024px) and (orientation:portrait) and (min-height:521px){
+@media (orientation:portrait) and (min-height:521px){
   body.v6-ai-shot-plan:not(.v6-ai-thinking):not(.v6-coach-open) #advisor{height:66px!important;min-height:66px!important;max-height:66px!important;padding:3px 6px!important;align-items:stretch!important}
   body.v6-ai-shot-plan:not(.v6-ai-thinking) #aiShotPlan{height:58px!important;padding:4px 6px!important;gap:2px!important;border-radius:8px!important}
   .aiShotPlanBody{grid-template-columns:25px repeat(5,minmax(0,1fr))!important;gap:2px!important}.aiShotTipBall{width:23px!important;height:23px!important}
@@ -1663,13 +1663,13 @@ body.v6-ai-shot-plan:not(.v6-ai-thinking) #aiShotPlan{
   #aiShotPlan span{display:block!important}.aiShotPlanBody{grid-template-columns:22px repeat(5,minmax(0,1fr))!important}
   .aiShotTipBall{width:21px!important;height:21px!important}.aiShotMetric{padding-left:2px!important}.aiShotMetric strong{font-size:7.6px!important}
 }
-@media (orientation:landscape) and (max-height:520px){
+@media (orientation:landscape) and (max-height:520px), (orientation:landscape) and (min-aspect-ratio:23/20){
   body.v6-ai-shot-plan:not(.v6-ai-thinking):not(.v6-coach-open) #advisor{min-height:72px!important;max-height:94px!important;padding:5px!important;overflow:hidden!important}
   body.v6-ai-shot-plan:not(.v6-ai-thinking) #aiShotPlan{padding:5px 7px!important;gap:3px!important}.aiShotMetric strong{font-size:9px!important}
 }
 
 /* v6.7 — iPhoneの縦長余白を情報面として使う。盤面を塞がず、上に試合情報、下にAIショット票を置く。 */
-@media (max-width:1024px) and (orientation:portrait) and (min-height:521px){
+@media (orientation:portrait) and (min-height:521px){
   body.v6-mode-practice #stage,body.v6-mode-match #stage,body.v6-mode-spectator #stage{
     grid-template-rows:var(--v6-mode) minmax(220px,1fr)!important
   }
@@ -1777,7 +1777,7 @@ body.v6-mode-spectator #scoreBoard.show{grid-column:1/4!important;grid-row:2!imp
 #scoreBoard .playerPlate strong{flex:0 0 auto!important}
 #scoreBoard #gameStateWrap{min-width:0!important;max-width:none!important;width:100%!important}
 #scoreBoard #gameState{min-width:0!important;max-width:100%!important;width:100%!important}
-@media (max-width:1024px) and (orientation:portrait) and (min-height:521px){
+@media (orientation:portrait) and (min-height:521px){
   body.v6-mode-match #proHud{
     grid-template-columns:minmax(0,1fr) 52px!important;
     grid-template-rows:38px 42px!important
@@ -1871,7 +1871,7 @@ body.v6-mode-spectator #scoreBoard.show{grid-column:1/4!important;grid-row:2!imp
    得点板（常時表示）→ AI思考・案内 → 操作盤／観戦時はショット振り返り。
    旧層では得点板と新ラックが盤面の下に隠れ、狙い欄が82px枠で切れ、
    ヘッダー文字が上端で欠け、観戦時は右列が空白だった。 */
-@media (orientation:landscape) and (max-height:520px){
+@media (orientation:landscape) and (max-height:520px), (orientation:landscape) and (min-aspect-ratio:23/20){
   :root{--v8545-hdr:30px;--v8545-side:max(310px,38vw);--v8545-score:44px;--v8545-gap:6px;
     --v8545-side-in:calc(var(--v8545-side) - 10px - env(safe-area-inset-right,0px))}
   html body #app{grid-template-rows:var(--v8545-hdr) minmax(0,1fr)!important;grid-template-columns:minmax(0,1fr) var(--v8545-side)!important}
@@ -1992,7 +1992,7 @@ body.v6-mode-spectator #scoreBoard.show{grid-column:1/4!important;grid-row:2!imp
 }
 
 /* v8.59.0 縦向き：AI推奨ボタン（例「ブレイク 成功—%・勝率30%」）の2行目が42px枠から落ちていた */
-@media (max-width:1024px) and (orientation:portrait) and (min-height:521px){
+@media (orientation:portrait) and (min-height:521px){
   html body #app .qcChoice{overflow:hidden!important;line-height:1.08!important;padding-top:2px!important;padding-bottom:2px!important}
   html body #app .qcChoice *{line-height:1.08!important}
   html body #app .qcChoice span,html body #app .qcChoice small,html body #app .qcChoice em{font-size:9px!important}
@@ -2092,8 +2092,11 @@ html body.ios:not(#_i1):not(#_i2):not(#_i3):not(#_i4) #aiShotPlan .aiShotPlanFoo
 </style>
 <style data-v873-table-max>
 /* 台を一番大きく：横向きのスマホは、台を画面の高さいっぱいに置き、操作は右の細い列（台に被せない）へまとめる。 */
-html body.tableMax{--sideW:clamp(200px,25vw,236px);overflow:hidden}
-html body.tableMax #app{display:grid!important;grid-template-columns:minmax(0,1fr) var(--sideW)!important;grid-template-rows:minmax(0,1fr)!important;
+html body.tableMax{--sideW:calc(clamp(200px,25vw,236px) * var(--sideZ,1));overflow:hidden}
+/* 背の高い画面（パソコン・タブレット）は右の列を同じ形のまま拡大する（字が小さくならない）。台はその残りいっぱい。 */
+html body.tableMax #app #sideCol{zoom:var(--sideZ,1)}
+html body.tableMax #app #sideCol #deck #mid{align-content:start!important}
+html body.tableMax #app{display:grid!important;grid-template-columns:minmax(0,1fr) var(--sideW)!important;grid-template-rows:minmax(0,1fr)!important;grid-template-areas:none!important;
   height:100dvh!important;min-height:0!important;padding:0 env(safe-area-inset-right,0px) 0 env(safe-area-inset-left,0px)!important;box-sizing:border-box!important;gap:0!important}
 html body.tableMax #app #brandHeader{display:none!important}
 html body.tableMax #app #stage{display:block!important;padding:0!important;grid-column:1!important;grid-row:1!important;position:relative!important;inset:auto!important;left:auto!important;top:auto!important;right:auto!important;bottom:auto!important;
@@ -2131,6 +2134,18 @@ html body.tableMax #app #sideCol #deck #right #btnShot{flex:1 1 auto!important;m
 html body.tableMax #app #sideCol #deck .paneTitle span{display:none!important}
 html body.tableMax #app #sideCol #deck #aimRow{gap:4px!important}
 html body.tableMax #app #sideCol #deck #aimRow #aimStepBtn{flex:0 0 auto!important;padding:0 8px!important;font-size:12px!important}
+/* 狙いの角度は「-180.0°」まで切れずに出す（細い列では±ボタンを少し細くする） */
+html body.tableMax #app #sideCol #deck #aimRow #aimOut{flex:1 1 auto!important;min-width:3.9em!important;width:auto!important;text-align:center!important;white-space:nowrap!important;overflow:visible!important;font-variant-numeric:tabular-nums!important}
+html body.tableMax #app #sideCol #deck #aimRow .aimNudge{flex:0 0 34px!important;width:34px!important;min-width:0!important}
+/* 背の高い横長の画面（パソコン・タブレット）は、空いている所に「方向ロック・指でなぞる微調整」と「的球拡大」も出す（前の並びにあった機能を残す） */
+@media (orientation:landscape) and (min-height:600px){
+  html body.tableMax #app #sideCol #deck[data-pane="aim"] #precisionAim{display:grid!important;grid-template-columns:auto minmax(0,1fr)!important;gap:6px!important;height:44px!important;margin-top:6px!important}
+  html body.tableMax #app #sideCol #deck[data-pane="aim"] #precisionAim #btnAimLock{height:44px!important;padding:0 10px!important;font-size:12px!important;white-space:nowrap!important}
+  html body.tableMax #app #sideCol #deck[data-pane="aim"] #precisionAim #aimScrub{height:44px!important;min-width:0!important;padding:0 6px!important;justify-items:center!important;box-sizing:border-box!important}
+  html body.tableMax #app #sideCol #deck[data-pane="aim"] #precisionAim #aimScrub span{font-size:11px!important;white-space:nowrap!important;text-align:center!important}
+  html body.tableMax #app #sideCol #deck[data-pane="aim"] #aimScrubOut{display:none!important}
+  html body.tableMax #app #sideCol #deck[data-pane="aim"] #btnGhostAim{display:block!important;width:100%!important;height:40px!important;margin-top:6px!important;font-size:12px!important;white-space:nowrap!important}
+}
 html body.tableMax #app #sideCol #proHud #btnMatchSetup{display:none!important} /* 試合の設定はメニューから（選んだ種目名を省略させない） */
 html body.tableMax #app #sideCol #proHud #scoreBoard .playerPlate{padding-left:6px!important;padding-right:6px!important}
 html body.tableMax #app #sideCol #proHud #scoreBoard.show{flex-direction:column!important}
@@ -2221,8 +2236,8 @@ html body.tableMax #app #sideCol #shotPaneCue .controlBlock{width:auto!important
 html body.tableMax #app #sideCol #shotPaneCue .cuePresetRow{display:grid!important;grid-template-columns:repeat(auto-fit,minmax(0,1fr))!important;grid-auto-flow:column!important;gap:3px!important}
 html body.tableMax #app #sideCol #shotPaneCue .cuePresetRow button{min-width:0!important;padding:0 2px!important;font-size:11px!important;white-space:nowrap!important;writing-mode:horizontal-tb!important;height:30px!important}
 html body.tableMax #app #sideCol .shotPane{width:auto!important;max-width:100%!important;min-width:0!important;padding:6px!important;box-sizing:border-box!important}
-/* 縦向きのスマホ：種目の選択欄をモード切替のすぐ下へ詰め、台を上へ広げる（空いていた46ptの隙間を無くす） */
-@media (orientation:portrait) and (max-width:520px){html body #app #stage #proHud{top:4px!important}
+/* 縦向き（スマホ・タブレット）：種目の選択欄をモード切替のすぐ下へ詰め、台を上へ広げる */
+@media (orientation:portrait){html body #app #stage #proHud{top:4px!important}
   /* 縦向きも台を最大に：タイトルの段を外し（使い方・バージョンはメニューの中）、種目欄の枠を外して詰める */
   html body.ios #app #brandHeader{display:none!important}
   html body.ios #app{grid-template-rows:auto minmax(0,1fr) auto!important;padding-top:env(safe-area-inset-top,0px)!important}
@@ -2237,6 +2252,10 @@ html body #app #brandHeader .brandActions #btnBrandSettings,html body #app #bran
 .mobileMenuNote{margin:8px 2px 0;color:#9fb3ab;font-size:12px;line-height:1.5}
 html body #mobileMenuDrawer .drawerHead{min-height:0!important;height:auto!important;padding-bottom:8px!important;margin-bottom:0!important}
 html body #mobileMenuDrawer .drawerHead>div{min-height:0!important}
+/* 見出しと×ボタンがシートの上で切れないようにする（上へずらす指定が残っていた） */
+html body .drawerHead{top:0!important}
+/* 広い画面のメニューは iPad の設定シートのように中央に寄せる（横いっぱいに伸ばさない） */
+@media (min-width:700px){html body #mobileMenuDrawer .drawerPanel{width:min(600px,100%)!important;max-width:600px!important;margin-left:auto!important;margin-right:auto!important;box-sizing:border-box!important}}
 </style>
 <style data-v845-suspended-modes>
 /* Temporarily withdrawn; retain source and progress for future redesign. */
@@ -2250,7 +2269,7 @@ html body #mobileMenuDrawer .drawerHead>div{min-height:0!important}
 <section class="noJsCard">
 <b>このプレビューではゲームを実行できません</b>
 <p>iPhoneの添付ファイル表示・クイックルックではJavaScriptが停止するため、盤面もボタンも動きません。SafariまたはGitHub Pagesの公開URLで開いてください。</p>
-<small>REAL POOL SIMULATOR · BILLIARDS LABO · Version 8.83.1</small>
+<small>REAL POOL SIMULATOR · BILLIARDS LABO · Version 8.84.0</small>
 </section>
 </div>
 </noscript>
@@ -2270,7 +2289,7 @@ html body #mobileMenuDrawer .drawerHead>div{min-height:0!important}
 <div class="runtimeGateLogo">REAL POOL SIMULATOR</div>
 <h1>BILLIARDS LABO</h1>
 <p class="splashProducer">produced by littlepond</p>
-<p class="splashVersion">Version 8.83.1</p>
+<p class="splashVersion">Version 8.84.0</p>
 </section>
 </div>
 <script data-v6-source="scripts/00-boot-diagnostics.js">
@@ -2317,7 +2336,7 @@ html body #mobileMenuDrawer .drawerHead>div{min-height:0!important}
 <div class="brandTitles">
 <h1>REAL POOL SIMULATOR</h1>
 <h2>BILLIARDS LABO</h2>
-<div class="brandMeta"><span>produced by littlepond</span><b>Ver. 8.83.1</b></div>
+<div class="brandMeta"><span>produced by littlepond</span><b>Ver. 8.84.0</b></div>
 </div>
 <div class="brandActions">
 <button aria-label="使い方" id="btnBrandHelp" type="button"><i>?</i><span>使い方</span></button>
@@ -2353,7 +2372,7 @@ html body #mobileMenuDrawer .drawerHead>div{min-height:0!important}
 </div>
 </div>
 <div id="proHud">
-<span id="proBadge">REAL POOL SIMULATOR <small>v8.83.1 · BILLIARDS LABO</small></span>
+<span id="proBadge">REAL POOL SIMULATOR <small>v8.84.0 · BILLIARDS LABO</small></span>
 <span aria-label="REAL ENGINE 6 稼働中" id="engineStatus" role="status"><i></i><b>REAL ENGINE 6</b><small>IMPACT · SPIN · POCKET · STRATEGY</small></span>
 <span class="hudLabel">GAME</span>
 <select aria-label="ゲーム種目" class="hudSelect" id="gameSelect">
@@ -2494,7 +2513,7 @@ html body #mobileMenuDrawer .drawerHead>div{min-height:0!important}
 <div aria-label="相対式の精密エイム" class="mobilePane" id="precisionAim" role="group">
 <button aria-pressed="false" id="btnAimLock" type="button">方向ロック</button>
 <div aria-label="指を左右へ動かして狙いを微調整" aria-valuemax="180" aria-valuemin="-180" aria-valuenow="0" id="aimScrub" role="slider" tabindex="0">
-<span>← 指を左右へ・相対微調整 →</span><i id="aimScrubThumb"></i>
+<span>↔ なぞって微調整</span><i id="aimScrubThumb"></i>
 </div>
 <output id="aimScrubOut">1px = 0.02°</output>
 </div>
@@ -2623,7 +2642,7 @@ html body #mobileMenuDrawer .drawerHead>div{min-height:0!important}
 <p class="mobileMenuNote">試合の設定＝相手・腕前・ルールの細かい決まり／台と道具＝ラシャ・ポケット・球・キュー・あなたの腕前</p>
 </div>
 <div class="mobileHelp">普段は、①的球をタップ ②入れたいポケットをタップ ③スピードを決めてショット。空クッションやセーフティは盤面をなぞって自由に狙えます。手球はフリーボール時だけ直接動かせます。</div>
-<div class="appCredit"><b>REAL POOL SIMULATOR · Version 8.83.1</b><span>BILLIARDS LABO · produced by littlepond</span></div>
+<div class="appCredit"><b>REAL POOL SIMULATOR · Version 8.84.0</b><span>BILLIARDS LABO · produced by littlepond</span></div>
 </section>
 </div>
 <div aria-hidden="true" class="drawer" id="proShotDrawer">
@@ -2650,7 +2669,7 @@ html body #mobileMenuDrawer .drawerHead>div{min-height:0!important}
 <p class="guideLead">最初はこれだけで遊べます。細かな調整は後からで大丈夫です。</p>
 <ol class="guideSteps">
 <li><strong>1</strong><span>的球をタップし、続けて狙うポケットをタップ。正しいゴーストラインへ自動で構えます</span></li>
-<li><strong>2</strong><span>画面下で<b>撞点・スピード・相対微調整</b>を設定。「方向ロック」で盤面タッチのズレを防げます</span></li>
+<li><strong>2</strong><span>画面下で<b>撞点・スピード・なぞって微調整</b>を設定。「方向ロック」で盤面タッチのズレを防げます</span></li>
 <li><strong>3</strong><span>右下の大きな<b>ショット</b>をタップ。自由なセーフティは盤面をなぞって狙えます</span></li>
 </ol>
 <p class="guideLead">PCでは ←／→ で狙い、↑／↓ で速度、Spaceでショット。Shift＋←／→ は0.01°の精密調整です。</p>
@@ -2732,7 +2751,7 @@ html body #mobileMenuDrawer .drawerHead>div{min-height:0!important}
 <div class="settingRow"><label>乱数シード</label><input id="seedInput" type="number" value="20260711"/></div>
 <div class="settingRow"><label>予測線</label><select id="guideMode"><option value="full">全軌道</option><option value="contact">接触まで</option><option value="none">非表示</option></select></div>
 </div>
-<div class="appCredit"><b>REAL POOL SIMULATOR · Version 8.83.1</b><span>BILLIARDS LABO · produced by littlepond</span></div>
+<div class="appCredit"><b>REAL POOL SIMULATOR · Version 8.84.0</b><span>BILLIARDS LABO · produced by littlepond</span></div>
 <div class="drawerActions"><button id="btnEnvStandard" type="button">競技標準・予測一致へ戻す</button><button class="primary" data-close="labDrawer" type="button">適用して閉じる</button></div>
 </section>
 </div>
@@ -16026,7 +16045,7 @@ if(typeof module!=='undefined')module.exports=RULES_DOMAIN;
 // DOM、描画、乱数、試合進行から独立したV6の意思決定契約。
 // AI、コーチ、実行直前監査、Node回帰試験は同じ判定を共有する。
 const STRATEGY_DOMAIN=(()=>{
-  const VERSION='8.83.1',MINIMUM_PLANNING_WINDOW=3;
+  const VERSION='8.84.0',MINIMUM_PLANNING_WINDOW=3;
   // 「理想値」は候補順位、「上限値」は物理的に不自然な線だけを落とす。
   // v6.0 は理想値をそのまま絶対上限にしていたため、合法で展開の良い線まで
   // 全滅し、弱い緊急ブレイクへ落ちることがあった。
@@ -28114,7 +28133,7 @@ globalThis.__BILLIARD_EXACT_ATTACK_WIDTH_CERTIFICATES__ = Object.freeze({
 'use strict';
 const D2R = Math.PI / 180, R2D = 180 / Math.PI;
 const $ = id => document.getElementById(id);
-const APP_VERSION='8.83.1';
+const APP_VERSION='8.84.0';
 const SUSPENDED_PLAY_MODES=Object.freeze(['lesson','puzzle']);
 const CLOTH_THEMES={
   blue:{label:'トーナメントブルー',cloth:'#1d6aa8',cushion:'#18598f'},
@@ -29726,7 +29745,7 @@ const aimScrub=$('aimScrub'),aimScrubThumb=$('aimScrubThumb');let aimScrubDrag=n
 function setAimLock(locked){
   S.aimLocked=!!locked;$('btnAimLock').classList.toggle('on',S.aimLocked);$('btnAimLock').setAttribute('aria-pressed',String(S.aimLocked));
   $('btnAimLock').textContent=S.aimLocked?'ロック中':'方向ロック';
-  if(S.aimLocked)hint('盤面を触ってもキュー方向を保持します。相対微調整と −／＋ はそのまま使えます');
+  if(S.aimLocked)hint('盤面を触ってもキュー方向を保持します。なぞって微調整と −／＋ はそのまま使えます');
 }
 $('btnAimLock').addEventListener('click',()=>setAimLock(!S.aimLocked));
 aimScrub.addEventListener('pointerdown',e=>{
@@ -74868,7 +74887,7 @@ function setMode(mode){
  requestAnimationFrame(()=>{syncInfoDocks();syncRenderer();});
 }
 function syncInfoDocks(){
- const advisor=q('advisor'),read=q('shotReadout'),play=q('playfield'),portrait=matchMedia('(max-width:1024px) and (orientation:portrait) and (min-height:521px)').matches;
+ const advisor=q('advisor'),read=q('shotReadout'),play=q('playfield'),portrait=matchMedia('(orientation:portrait) and (min-height:521px)').matches;
  if(!advisor||!read||!play)return;
  const log=q('eventLog');if(log&&log.parentElement!==advisor)advisor.append(log);
  if(portrait){if(read.parentElement!==play)play.append(read);body.classList.add('v6-table-shot-dock');}
@@ -75277,7 +75296,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 <script data-v6-source="scripts/16-nine-world-class-test.js">
 (function(){
   const api=window.BILLIARD_LAB_TEST_API,core=window.__api;if(!api||!core)return;
-  api.version='8.83.1';
+  api.version='8.84.0';
   api.nineWorldClassDecisionGate=async function(){
     const saved={balls:core.S.balls,rules:core.S.rules,turn:core.MATCH.turn,mode:core.MATCH.mode,opp:core.MATCH.opponent,tempo:core.MATCH.matchTempo};
     const cases=[
@@ -75306,13 +75325,15 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 
 <script>document.body.classList.add('ios');</script>
 <script data-v873-table-max>
-// 横向きのスマホ：台を画面の高さいっぱいにして、上の段・試合の表示・操作を右の細い列へ移す（台には何も被せない）。
+// 横向き：台を画面の高さいっぱいにして、上の段・試合の表示・操作を右の細い列へ移す（台には何も被せない）。
 // 向きが縦に戻ったら、元の場所へそのまま戻す（id もイベントも変えない）。
 (function(){
   const ids=['topbar','proHud','advisor','aiThinkingPanel','shotReviewDock','deck'],marks=new Map();let side=null,on=false;
-  const want=()=>matchMedia('(orientation: landscape) and (max-height: 520px)').matches;
+  // 横長の画面はどれも（スマホ・タブレット・パソコン）台を高さいっぱいに置く。ほぼ正方形の窓だけ元の並び。
+  const want=()=>innerWidth>innerHeight*1.15;
+  function zoom(){const z=on?Math.min(1.2,Math.max(1,innerHeight/600)):1;document.body.style.setProperty('--sideZ',z.toFixed(3));}
   function apply(){
-    const w=want();if(w===on)return;on=w;
+    const w=want();if(w===on){zoom();return;}on=w;zoom();
     const app=document.getElementById('app');if(!app)return;
     if(w){if(!side){side=document.createElement('div');side.id='sideCol';side.setAttribute('role','region');side.setAttribute('aria-label','操作');}
       app.appendChild(side);
