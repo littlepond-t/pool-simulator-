@@ -2277,7 +2277,7 @@ html body .drawerHead{top:0!important}
 <section class="noJsCard">
 <b>このプレビューではゲームを実行できません</b>
 <p>iPhoneの添付ファイル表示・クイックルックではJavaScriptが停止するため、盤面もボタンも動きません。SafariまたはGitHub Pagesの公開URLで開いてください。</p>
-<small>REAL POOL SIMULATOR · BILLIARDS LABO · Version 8.85.0</small>
+<small>REAL POOL SIMULATOR · BILLIARDS LABO · Version 8.85.1</small>
 </section>
 </div>
 </noscript>
@@ -2297,7 +2297,7 @@ html body .drawerHead{top:0!important}
 <div class="runtimeGateLogo">REAL POOL SIMULATOR</div>
 <h1>BILLIARDS LABO</h1>
 <p class="splashProducer">produced by littlepond</p>
-<p class="splashVersion">Version 8.85.0</p>
+<p class="splashVersion">Version 8.85.1</p>
 </section>
 </div>
 <script data-v6-source="scripts/00-boot-diagnostics.js">
@@ -2344,7 +2344,7 @@ html body .drawerHead{top:0!important}
 <div class="brandTitles">
 <h1>REAL POOL SIMULATOR</h1>
 <h2>BILLIARDS LABO</h2>
-<div class="brandMeta"><span>produced by littlepond</span><b>Ver. 8.85.0</b></div>
+<div class="brandMeta"><span>produced by littlepond</span><b>Ver. 8.85.1</b></div>
 </div>
 <div class="brandActions">
 <button aria-label="使い方" id="btnBrandHelp" type="button"><i>?</i><span>使い方</span></button>
@@ -2380,7 +2380,7 @@ html body .drawerHead{top:0!important}
 </div>
 </div>
 <div id="proHud">
-<span id="proBadge">REAL POOL SIMULATOR <small>v8.85.0 · BILLIARDS LABO</small></span>
+<span id="proBadge">REAL POOL SIMULATOR <small>v8.85.1 · BILLIARDS LABO</small></span>
 <span aria-label="REAL ENGINE 6 稼働中" id="engineStatus" role="status"><i></i><b>REAL ENGINE 6</b><small>IMPACT · SPIN · POCKET · STRATEGY</small></span>
 <span class="hudLabel">GAME</span>
 <select aria-label="ゲーム種目" class="hudSelect" id="gameSelect">
@@ -2650,7 +2650,7 @@ html body .drawerHead{top:0!important}
 <p class="mobileMenuNote">試合の設定＝相手・腕前・ルールの細かい決まり／台と道具＝ラシャ・ポケット・球・キュー・あなたの腕前</p>
 </div>
 <div class="mobileHelp">普段は、①的球をタップ ②入れたいポケットをタップ ③スピードを決めてショット。空クッションやセーフティは盤面をなぞって自由に狙えます。手球はフリーボール時だけ直接動かせます。</div>
-<div class="appCredit"><b>REAL POOL SIMULATOR · Version 8.85.0</b><span>BILLIARDS LABO · produced by littlepond</span></div>
+<div class="appCredit"><b>REAL POOL SIMULATOR · Version 8.85.1</b><span>BILLIARDS LABO · produced by littlepond</span></div>
 </section>
 </div>
 <div aria-hidden="true" class="drawer" id="proShotDrawer">
@@ -2759,7 +2759,7 @@ html body .drawerHead{top:0!important}
 <div class="settingRow"><label>乱数シード</label><input id="seedInput" type="number" value="20260711"/></div>
 <div class="settingRow"><label>予測線</label><select id="guideMode"><option value="full">全軌道</option><option value="contact">接触まで</option><option value="none">非表示</option></select></div>
 </div>
-<div class="appCredit"><b>REAL POOL SIMULATOR · Version 8.85.0</b><span>BILLIARDS LABO · produced by littlepond</span></div>
+<div class="appCredit"><b>REAL POOL SIMULATOR · Version 8.85.1</b><span>BILLIARDS LABO · produced by littlepond</span></div>
 <div class="drawerActions"><button id="btnEnvStandard" type="button">競技標準・予測一致へ戻す</button><button class="primary" data-close="labDrawer" type="button">適用して閉じる</button></div>
 </section>
 </div>
@@ -16053,7 +16053,7 @@ if(typeof module!=='undefined')module.exports=RULES_DOMAIN;
 // DOM、描画、乱数、試合進行から独立したV6の意思決定契約。
 // AI、コーチ、実行直前監査、Node回帰試験は同じ判定を共有する。
 const STRATEGY_DOMAIN=(()=>{
-  const VERSION='8.85.0',MINIMUM_PLANNING_WINDOW=3;
+  const VERSION='8.85.1',MINIMUM_PLANNING_WINDOW=3;
   // 「理想値」は候補順位、「上限値」は物理的に不自然な線だけを落とす。
   // v6.0 は理想値をそのまま絶対上限にしていたため、合法で展開の良い線まで
   // 全滅し、弱い緊急ブレイクへ落ちることがあった。
@@ -28141,7 +28141,7 @@ globalThis.__BILLIARD_EXACT_ATTACK_WIDTH_CERTIFICATES__ = Object.freeze({
 'use strict';
 const D2R = Math.PI / 180, R2D = 180 / Math.PI;
 const $ = id => document.getElementById(id);
-const APP_VERSION='8.85.0';
+const APP_VERSION='8.85.1';
 const SUSPENDED_PLAY_MODES=Object.freeze(['lesson','puzzle']);
 const CLOTH_THEMES={
   blue:{label:'トーナメントブルー',cloth:'#1d6aa8',cushion:'#18598f'},
@@ -33676,7 +33676,9 @@ function judgeFujiyamaPro(R,A,scratch){
   };
   // The rightful chooser controls every returned ball, including invalid own goals.
   const returnOpponents=()=>oppReturn.length?beginFujiyamaReturnChoice(oppReturn,shooter,finalize):finalize(),
-    returnObjects=()=>ownReturn.length?beginFujiyamaReturnChoice(ownReturn,chooser,returnOpponents):returnOpponents();
+    // 自球の無効ポケットと自殺点が同時なら、その自球は手番に関係なく相手が戻す点を決める（規則・自殺点の注）。
+    ownChooser=continuation&&!oppScore.length?shooter:incoming,
+    returnObjects=()=>ownReturn.length?beginFujiyamaReturnChoice(ownReturn,ownChooser,returnOpponents):returnOpponents();
   if(eightMoved)return beginFujiyamaEightReturn(chooser,returnObjects);
   return returnObjects();
 }
@@ -35837,7 +35839,7 @@ function fujiyamaShotOutcome(before,sim,turn=MATCH.turn,legalIds=null){
     home=fujiyamaCueHomeMetrics(cue?.p,turn),
     progress=fujiyamaGoalProgress(before,final,turn),development=fujiyamaDevelopmentMetrics(before,final,turn),brakes=fujiyamaBrakeContacts(events,turn),
     normalized=eightMoved?fujiyamaContinuationState(final,continuation?turn:1-turn):final.map(cloneBall);
-  const ownReturnChoices=[];for(const id of ownReturns){const pointIndex=fujiyamaSnapshotReturnBall(normalized,id,continuation?turn:1-turn);
+  const ownReturnChoices=[];for(const id of ownReturns){const pointIndex=fujiyamaSnapshotReturnBall(normalized,id,continuation&&!opponentScores.length?turn:1-turn);
     ownReturnChoices.push({id,pointIndex,label:pointIndex==null?'規定線上':fujiyamaReturnPointLabel(pointIndex)});}
   // ❽を第一的球にして自球を自陣の穴などへ落とし、手番を続けたまま自分で戻す一打（合法・継続）。
   const ownReset=!foul&&eightFirst&&continuation&&ownReturns.length>0&&!opponentScores.length&&fujiyamaHangerOn(turn);
@@ -75428,7 +75430,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 <script data-v6-source="scripts/16-nine-world-class-test.js">
 (function(){
   const api=window.BILLIARD_LAB_TEST_API,core=window.__api;if(!api||!core)return;
-  api.version='8.85.0';
+  api.version='8.85.1';
   api.nineWorldClassDecisionGate=async function(){
     const saved={balls:core.S.balls,rules:core.S.rules,turn:core.MATCH.turn,mode:core.MATCH.mode,opp:core.MATCH.opponent,tempo:core.MATCH.matchTempo};
     const cases=[
